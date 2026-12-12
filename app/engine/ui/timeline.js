@@ -6,7 +6,7 @@ import { $, arr, icon, pct, short } from '../core/format.js';
 import { goldMark, refScore, tier } from '../core/settings.js';
 import { buildViews } from '../core/views.js';
 import { liveRun, runPts } from '../quiz/run.js';
-import { openChapterQuiz } from './zoom.js';
+import { openChapterQuiz, reduce } from './zoom.js';
 
 export const chapters = arr(document.querySelectorAll('.chapter'));
 
@@ -106,6 +106,25 @@ export function setupTimeline() {
       if (r.left < v.left + pad) sc.scrollLeft -= (v.left + pad - r.left);
       else if (r.right > v.right - pad) sc.scrollLeft += (r.right - (v.right - pad));
     });
+
+    // Téléphone : un point par chapitre sous la frise (où on est, et aller à un chapitre)
+    var dots = document.createElement('div');
+    dots.className = 'tl-dots';
+    dots.setAttribute('aria-label', 'Chapitres');
+    chapters.forEach(function (ch, k) {
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.setAttribute('aria-label', ch.querySelector('.kicker').textContent + ' : ' + ch.querySelector('.chapter-title').textContent);
+      d.addEventListener('click', function () { ch.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); });
+      dots.appendChild(d);
+    });
+    sc.before(dots);
+    function cur() {
+      var mid = sc.getBoundingClientRect().left + sc.clientWidth / 2, best = 0, bd = Infinity;
+      chapters.forEach(function (ch, k) { var r = ch.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = k; } });
+      Array.prototype.forEach.call(dots.children, function (b, k) { b.setAttribute('aria-current', k === best ? 'true' : 'false'); });
+    }
+    sc.addEventListener('scroll', cur, { passive: true }); cur();
   })();
 
   // Barres de progression, bouton « Quiz du chapitre », badges de quiz

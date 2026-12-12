@@ -1,0 +1,87 @@
+/* Téléphones et petites tablettes (moins de 700 px de large).
+   La frise devient un carrousel : un chapitre par écran, on glisse pour passer au suivant.
+   Le panneau prend tout l'écran. */
+
+@media (max-width: 700px) {
+  /* Page et en-tête */
+  .page { padding: 20px 0 32px; }
+  .page > header { margin-left: 16px; margin-right: 16px; gap: 16px; margin-bottom: 20px; }
+  header > div:first-child { flex: 1 1 100%; min-width: 0; }
+  h1 { font-size: 26px; line-height: 32px; }
+  .subtitle { font-size: 14px; }
+  .hud { flex: 1 1 100%; min-width: 0; padding: 14px; }
+  .hud-stats { gap: 14px; }
+  .stat-v b { font-size: 20px; }
+  /* Boutons : [Composer un quiz] [⚙] puis [Test complet] sur toute la largeur */
+  .hud .tools { grid-template-columns: minmax(0, 1fr) 44px; }
+  .hud .reset.builder { grid-column: 1; grid-row: 1; }
+  .hud .reset.icon { grid-column: 2; grid-row: 1; }
+  .hud .reset.suite { grid-column: 1 / -1; grid-row: 2; }
+  .hud .tools .reset { min-height: 44px; font-size: 14px; padding: 0 8px; }
+  .hud .reset.icon { width: 44px; }
+
+  /* Frise : un chapitre par écran, aimanté */
+  .timeline { --col: calc(100vw - 56px); --gap: 16px; }
+  .tl-scroll {
+    padding: 8px 28px 20px;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 28px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .tl-scroll::-webkit-scrollbar { display: none; }
+  .tl-scroll.fl, .tl-scroll.fr, .tl-scroll.fl.fr { -webkit-mask-image: none; mask-image: none; }
+  .chapter { scroll-snap-align: center; scroll-snap-stop: always; }
+  .concept .open { min-height: 52px; }
+
+  /* Points sous la frise : où on en est dans les chapitres */
+  .tl-dots { display: flex; justify-content: center; gap: 4px; margin: 0 16px 4px; }
+  .tl-dots button { width: 28px; height: 28px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
+  .tl-dots button::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--line); transition: transform 150ms, background 150ms; }
+  .tl-dots button[aria-current="true"]::before { background: var(--accent); transform: scale(1.4); }
+
+  /* Panneau : plein écran */
+  .zoom {
+    left: 0; top: 0; margin-left: 0;
+    width: 100vw; height: 100dvh; max-height: 100dvh;
+    border-radius: 0;
+  }
+  .zoom-body { padding-left: 16px !important; padding-right: 16px !important; }
+  .exam-strip { font-size: 12px; padding-left: 16px !important; padding-right: 16px !important; gap: 8px; }
+  .exam-strip > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .exam-strip #exam-timer { flex: none; white-space: nowrap; }
+  .rd-go { margin-left: -16px !important; margin-right: -16px !important; padding-left: 16px !important; padding-right: 16px !important; }
+
+  /* Examen : le cadre et le bandeau rouge suffisent ; cadre plus fin, panneau juste à l'intérieur */
+  body.exam-on .exam-badge { display: none; }
+  body.exam-on::after { box-shadow: inset 0 0 0 3px #0B0F19, inset 0 0 0 5px rgba(239, 68, 68, 0.75); }
+  body.exam-on .zoom { left: 5px; top: 5px; width: calc(100vw - 10px); height: calc(100dvh - 10px); max-height: calc(100dvh - 10px); }
+
+  /* Écran « Prêt ? » */
+  .mode-sw { width: 100%; }
+  .mode-sw button { min-width: 0; padding: 10px 8px; }
+  .shm { padding: 8px; gap: 4px; }
+  .shm-col { font-size: 11px; }
+  .shm-row { font-size: 13px; }
+
+  /* Fenêtres de confirmation */
+  .modal { width: calc(100vw - 24px) !important; max-height: calc(100dvh - 24px); overflow: auto; }
+
+  /* Liste des matières */
+  .picker-head h1 { font-size: 30px; line-height: 36px; }
+
+  /* Champs : 16 px minimum, sinon iOS zoome sur la page en tapant */
+  input, select, textarea { font-size: 16px !important; }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  .tl-dots button::before { transition: none; }
+}
+@media (min-width: 701px) {
+  .tl-dots { display: none; }
+}
+
+/* Écrans tactiles : pas d'aide clavier */
+@media (hover: none) and (pointer: coarse) {
+  .zoom .hint { display: none !important; }
+}

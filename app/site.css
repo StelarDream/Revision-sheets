@@ -134,3 +134,6 @@ body.loading main {
     margin-right: 20px;
   }
 }
+/* La frise a autant de colonnes que la matière a de chapitres (--nch, posé par loader.js) */
+.timeline { grid-template-columns: repeat(var(--nch, 7), var(--col)); }
+.page > header { max-width: calc(var(--nch, 7) * var(--col) + (var(--nch, 7) - 1) * var(--gap)); }

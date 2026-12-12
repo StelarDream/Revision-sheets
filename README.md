@@ -37,6 +37,7 @@ index.html              la coquille de la page (en-tête, panneau, fenêtre de c
 app/
   loader.js             lit les TOML, vérifie les données, construit la frise, puis lance le moteur
   style.css, site.css   l'apparence
+  mobile.css            téléphones : frise en carrousel (un chapitre par écran), panneau plein écran
   vendor/               bibliothèques incluses (marked, smol-toml)
   engine/               le moteur, en modules ES
     main.js             démarrage : état de départ → frise → événements → premier affichage

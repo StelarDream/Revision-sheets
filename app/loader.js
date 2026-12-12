@@ -166,7 +166,9 @@ async function subjectPage(dir) {
   document.getElementById('subj-title').textContent = subject.title + ' — le fil du cours';
   document.getElementById('subj-sub').innerHTML = (subject.subtitle ? esc(subject.subtitle) + ' · ' : '') +
     'un chapitre par colonne · cliquer sur une carte pour zoomer dessus, puis tester avec le quiz';
-  document.getElementById('timeline').innerHTML = timelineHTML(chapters);
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = timelineHTML(chapters);
+  document.querySelector('main').style.setProperty('--nch', chapters.length);   // nombre de colonnes de la frise
   await mathRender(document.querySelector('main'));
   window.SUBJECT = { id: subject.id, title: subject.title, dir };
   const engine = await import('./engine/main.js');   // le moteur : voir app/engine/
