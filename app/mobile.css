@@ -47,8 +47,11 @@
     border-radius: 0;
   }
   .zoom-body { padding-left: 16px !important; padding-right: 16px !important; }
-  .exam-strip { font-size: 12px; padding-left: 16px !important; padding-right: 16px !important; gap: 8px; }
-  .exam-strip > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Bandeau du haut : bords droits (plein écran), seul le titre est coupé, jamais le point */
+  .zoom.quiz-live .exam-strip { border-radius: 0; font-size: 12px; gap: 8px; }
+  .exam-strip > span:first-child { display: flex; align-items: center; gap: 8px; min-width: 0; padding-left: 4px; }
+  .exam-strip .dotlive { flex: none; }
+  .exam-strip #strip-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .exam-strip #exam-timer { flex: none; white-space: nowrap; }
   .rd-go { margin-left: -16px !important; margin-right: -16px !important; padding-left: 16px !important; padding-right: 16px !important; }
 
