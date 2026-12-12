@@ -18,7 +18,7 @@ Pour changer d'ordinateur : ⚙ Réglages › Sauvegarde › Exporter, puis Impo
 
 ```
 index.html                 la page (liste des matières, ou une matière avec ?m=<dossier>)
-app/                       le moteur : ne pas toucher pour ajouter du contenu
+app/                       le moteur (voir « Architecture du code »)
 matieres/
   index.toml               la liste des matières de la page d'accueil
   meca-analytique/
@@ -27,6 +27,50 @@ matieres/
 schema/                    les schémas (autocomplétion et erreurs dans VS Code)
 tools/                     scripts annexes
 ```
+
+## Architecture du code
+
+Pour ajouter du contenu, pas besoin de lire cette partie. Elle sert à modifier le site lui-même.
+
+```
+index.html              la coquille de la page (en-tête, panneau, fenêtre de confirmation)
+app/
+  loader.js             lit les TOML, vérifie les données, construit la frise, puis lance le moteur
+  style.css, site.css   l'apparence
+  vendor/               bibliothèques incluses (marked, smol-toml)
+  engine/               le moteur, en modules ES
+    main.js             démarrage : état de départ → frise → événements → premier affichage
+    state.js            TOUT ce qui change pendant que la page tourne (un seul objet : S)
+    events.js           clics et clavier
+    core/               le fond, sans affichage
+      storage.js        localStorage (rev:<matière>:progression / tentatives / reglages)
+      views.js          scores par concept, chapitre et test, calculés depuis les tentatives
+      settings.js       réglages et paliers (★ ✓ ✗)
+      format.js         petits outils : %, temps, mélange, échappement HTML
+    ui/                 ce qu'on voit hors des tests
+      timeline.js       la frise : cartes, pastilles, barres, compteurs (refresh)
+      zoom.js           le panneau : ouvrir, fermer, onglets, flèches
+      modal.js          fenêtres de confirmation
+      settings-panel.js ⚙ Réglages, export / import
+      builder.js        « Composer un quiz »
+      legend.js         la fenêtre « Légende »
+    quiz/               les tests
+      run.js            la vie d'un test : démarrer, pause, reprendre, enregistrer, abandonner
+      prep.js           réglages de « Prêt ? » et matrice de mélange
+      ready.js          l'écran « Prêt ? »
+      question.js       une question : affichage, vérification, barème
+      live.js           pendant le test : chrono, bandeau, cadre de l'examen
+      guard.js          verrou de l'examen (confirmer avant de quitter)
+      recap.js          récapitulatif concepts › questions › détails, suggestions de statut
+      results.js        l'écran de fin
+      history.js        graphique de l'historique, détail d'une tentative, « Refaire »
+```
+
+**Quelques règles :**
+- Une valeur qui change (le test en cours, la progression…) vit dans `state.js`, et on l'écrit `S.nom` partout.
+- Les autres fichiers ne contiennent que des fonctions et des constantes. Chacun commence par une phrase qui dit à quoi il sert.
+- Chaque fichier importe exactement ce qu'il utilise : pour savoir d'où vient une fonction, regarde les `import` en haut.
+- Les données d'une tentative (`S.log.attempts`) sont la seule source : les scores par concept, chapitre et test sont recalculés à partir d'elles (`core/views.js`).
 
 ## Ajouter une matière
 

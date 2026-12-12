@@ -1,5 +1,5 @@
 // Chargeur : lit les fichiers TOML d'une matière, vérifie les données,
-// construit la frise, puis lance le moteur (engine.js).
+// construit la frise, puis lance le moteur (app/engine/main.js).
 // Sans paramètre dans l'adresse : affiche la liste des matières.
 import { parse as parseToml } from './vendor/smol-toml/index.js';
 import { marked } from './vendor/marked.esm.js';
@@ -169,9 +169,8 @@ async function subjectPage(dir) {
   document.getElementById('timeline').innerHTML = timelineHTML(chapters);
   await mathRender(document.querySelector('main'));
   window.SUBJECT = { id: subject.id, title: subject.title, dir };
-  const s = document.createElement('script');
-  s.src = 'app/engine.js';
-  document.body.appendChild(s);
+  const engine = await import('./engine/main.js');   // le moteur : voir app/engine/
+  engine.start();
   document.body.classList.remove('loading');
 }
 
