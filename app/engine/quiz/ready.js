@@ -87,6 +87,7 @@ export function renderReady() {
   if ($('rd-hist')) wireHist($('rd-hist'), S.run.key, rh);
   if ($('rd-back')) $('rd-back').addEventListener('click', function () {
     var b = S.run.back; $('zoom-kicker').textContent = b.head.k; $('zoom-title').innerHTML = b.head.t;
+    if (b.builder) { S.run = null; renderBuilder(); return; }
     startQuiz(b.key, b.base, b.chapter);
   });
   if ($('qz-edit')) $('qz-edit').addEventListener('click', function () { S.run = null; renderBuilder(); });

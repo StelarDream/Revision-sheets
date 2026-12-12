@@ -4,6 +4,7 @@ import { S } from '../state.js';
 import { $, arr, clock, icon, pct } from '../core/format.js';
 import { goldMark, passMark, perQ, refName, refScore, setting, tier } from '../core/settings.js';
 import { osave } from '../core/storage.js';
+import { histBlock, wireHist } from '../quiz/history.js';
 import { examLive } from '../quiz/live.js';
 import { resumeRun, startQuiz } from '../quiz/run.js';
 import { allConcepts, chapters } from './timeline.js';
@@ -57,7 +58,9 @@ export function renderBuilder() {
     FILTERS.map(function (f) {
       return '<label class="chip" data-filter="' + f.key + '"><input type="checkbox"> <span>' + f.label() + '</span> <span class="n"></span></label>';
     }).join('') + '</div></div>';
-  if (crec && crec.attempts) h += '<div class="bld-last">Dernier quiz sur mesure : ' + icon(tier(crec.last)) + ' ' + pct(crec.last) + '</div>';
+  // Historique des quiz sur mesure (fermé par défaut) : clic sur une barre → détail → « Refaire ce test »
+  if (crec && crec.attempts) h += '<details class="qz-sec bld-hist" id="bld-hist"><summary class="qz-h4">Historique · ' + crec.attempts + ' quiz' +
+    ' · dernier ' + icon(tier(crec.last)) + ' ' + pct(crec.last) + '</summary>' + histBlock('custom', crec.history, false) + '</details>';
   chapters.forEach(function (ch) {
     h += '<fieldset class="bld-ch"><legend><label class="bld-row"><input type="checkbox" data-ch="' + ch.dataset.chap + '"> ' +
       ch.querySelector('.kicker').textContent + ' · ' + ch.querySelector('.chapter-title').textContent + '</label></legend>';
@@ -72,6 +75,7 @@ export function renderBuilder() {
   });
   h += '<div class="bld-foot"><span id="bld-count"></span><button type="button" class="qz-btn primary" id="bld-go">Préparer le quiz</button></div>';
   zoomBody.innerHTML = h; zoomBody.scrollTop = 0;
+  if ($('bld-hist')) wireHist($('bld-hist'), 'custom', crec.history);
 
   function boxes() { return arr(zoomBody.querySelectorAll('input[value]')); }
   function sync() {
