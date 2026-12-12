@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Matière",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "chapters"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Nom de stockage de la progression. Ne plus le changer."
+    },
+    "title": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "Ex. « L3 PFA »."
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "Fichiers des chapitres, dans l'ordre de la frise (chemins depuis ce dossier)."
+    }
+  }
+}

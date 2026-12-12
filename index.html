@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script>try { var _t = localStorage.getItem('rev:theme'); if (_t === 'light' || _t === 'dark') document.documentElement.dataset.theme = _t; } catch (e) {}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiches de révision</title>
+<!--
+  Le contenu des matières est dans matieres/ (fichiers TOML). Voir README.md.
+  app/loader.js lit les fichiers et construit la page ; app/engine.js gère fiches, quiz et examens.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<link rel="stylesheet" href="app/style.css">
+<link rel="stylesheet" href="app/site.css">
+<script type="module" src="app/loader.js"></script>
+</head>
+<body class="loading">
+<main class="page">
+  <header>
+    <div>
+      <a class="back-link" href="./">← Matières</a>
+      <h1 id="subj-title"></h1>
+      <span class="exam-badge"><i aria-hidden="true"></i>Mode examen activé</span>
+      <p class="subtitle" id="subj-sub"></p>
+      <div class="legend"><button type="button" class="legend-btn" id="legend-btn"><span aria-hidden="true">?</span>Légende</button></div>
+    </div>
+    <div class="hud">
+    <div class="hud-stats">
+      <div class="stat">
+        <div class="stat-k">Fiches</div>
+        <div class="stat-v"><b id="overall-count">0 / 0</b> <span>compris</span></div>
+        <div class="bar" aria-hidden="true"><span id="overall-bar"></span></div>
+        <div class="stat-s" id="overall-review"></div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">Quiz</div>
+        <div class="stat-v"><b id="overall-avg">0 %</b> <span>de moyenne</span></div>
+        <div class="bar qz-gold" aria-hidden="true"><span id="overall-qbar"></span></div>
+        <div class="stat-s" id="overall-quiz"></div>
+      </div>
+    </div>
+    <div class="tools">
+      <button class="reset builder" type="button" id="builder"><span class="bt">Composer un quiz</span><span class="live-tag" id="builder-live" hidden></span></button>
+      <button class="reset suite" type="button" id="suite"><span class="bt">Test complet</span><span class="qbadges big" id="suite-live"></span></button>
+      <button class="reset icon" type="button" id="settings" aria-label="Réglages" title="Réglages">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
+    </div>
+  </header>
+
+  <div class="tl-scroll" id="tl-scroll">
+  <div class="timeline" id="timeline"></div>
+  </div>
+</main>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="modal-back" id="modal-back" hidden></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <h3 id="modal-title"></h3>
+  <div id="modal-text"></div>
+  <div class="modal-actions" id="modal-actions"></div>
+</div>
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-labelledby="zoom-title" tabindex="-1">
+  <div class="zoom-head">
+    <div class="exam-strip"><span><span class="dotlive" aria-hidden="true"></span><span id="strip-label"></span></span><span class="qz-timer" id="exam-timer"></span></div>
+    <div class="zoom-top">
+      <div>
+        <div class="zoom-kicker" id="zoom-kicker"></div>
+        <h2 class="zoom-title" id="zoom-title"></h2>
+      </div>
+      <button class="icon-btn" type="button" id="zoom-close" aria-label="Fermer">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4 L14 14 M14 4 L4 14"/></svg>
+      </button>
+    </div>
+    <div class="zoom-controls">
+      <div class="status" role="group" aria-label="Où j'en suis">
+        <button type="button" data-value="none" aria-pressed="true">Pas vu</button>
+        <button type="button" data-value="review" aria-pressed="false">À revoir</button>
+        <button type="button" data-value="done" aria-pressed="false">Compris</button>
+      </div>
+      <div class="nav">
+        <button class="icon-btn" type="button" id="zoom-prev" aria-label="Concept précédent">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 L6 9 L11 14"/></svg>
+        </button>
+        <span id="zoom-pos"></span>
+        <button class="icon-btn" type="button" id="zoom-next" aria-label="Concept suivant">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 L12 9 L7 14"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="hint">Flèches : passer d'un bouton à l'autre · Entrée : choisir · Échap : fermer</div>
+    <div class="tabs" role="tablist" aria-label="Contenu">
+      <button type="button" role="tab" id="tab-fiche" aria-selected="true">Fiche</button>
+      <button type="button" role="tab" id="tab-quiz" aria-selected="false">Quiz</button>
+      <button type="button" role="tab" id="tab-annexe" aria-selected="false">Annexe</button>
+    </div>
+  </div>
+  <div class="zoom-body" id="zoom-body"></div>
+</div>
+
+</body>
+</html>

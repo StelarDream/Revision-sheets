@@ -1,0 +1,15 @@
+#:schema ../../schema/matiere.schema.json
+id = 'meca-analytique'      # nom de stockage de la progression : ne plus le changer
+title = 'Mécanique analytique'
+subtitle = 'L3 PFA'
+
+# Les chapitres, dans l'ordre de la frise
+chapters = [
+  'chapitres/01-parametrage-d-un-systeme.toml',
+  'chapitres/02-equations-de-lagrange.toml',
+  'chapitres/03-formalisme-hamiltonien.toml',
+  'chapitres/04-crochets-de-poisson.toml',
+  'chapitres/05-transformations-canoniques.toml',
+  'chapitres/06-equation-de-hamilton-jacobi.toml',
+  'chapitres/07-vers-la-mecanique-ondulatoire.toml',
+]

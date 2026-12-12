@@ -1,0 +1,145 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '7'            # sert à retenir l'historique du « Quiz du chapitre » : ne plus le changer
+kicker = 'Complément'
+title = 'Vers la mécanique ondulatoire'
+extra = true          # colonne « complément » (cadre pointillé)
+
+[[concept]]
+id = '7-analogie'
+label = 'Analogie optico-mécanique'
+sheet = '''
+Pour une onde associée à une particule d'énergie $E$ :
+
+$$v_\varphi = \frac{E}{\sqrt{2m(E - V)}}, \qquad v_g = \sqrt{\frac{2}{m}(E - V)}, \qquad v_\varphi\,v_g = \frac{E}{m}$$
+
+- Fermat (optique) : $\delta\int n\,\mathrm{d}s = 0$.
+- Maupertuis, Euler : $\delta\int mv\,\mathrm{d}s = 0$ à énergie fixée.
+- Jacobi : $\delta\int\sqrt{2m(E - V)}\,\mathrm{d}s = 0$.
+
+> [!retenir]
+> La mécanique classique ressemble à l'optique géométrique, avec l'indice $n \leftrightarrow \sqrt{2m(E - V)}$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Que vaut le produit $v_\varphi\,v_g$ ?'
+options = [
+  '$E/m$',
+  '$c^2$',
+  '$E$',
+  '$m/E$',
+]
+answer = [1]
+explain = '$v_\varphi = E/p$ et $v_g = p/m$, donc le produit vaut $E/m$.'
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Dans l'analogie, l'indice optique $n$ correspond à :'''
+options = [
+  '$\sqrt{2m(E - V)}$',
+  '$E - V$',
+  '$V$',
+  '$m$',
+]
+answer = [1]
+explain = 'Fermat : $\delta\int n\,\mathrm{d}s = 0$. Jacobi : $\delta\int\sqrt{2m(E - V)}\,\mathrm{d}s = 0$.'
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = 'La vitesse de groupe $v_g$ est la vitesse de la particule.'
+answer = true
+explain = '$v_g = p/m$.'
+
+[[concept]]
+id = '7-schrodinger'
+label = 'Schrödinger : H–J quand $\hbar \to 0$'
+sheet = '''
+On écrit $\psi = |\psi|\,e^{iS/\hbar}$ dans l'équation de Schrödinger, et on sépare parties réelle et imaginaire. La partie réelle donne :
+
+$$\frac{\partial S}{\partial t} + \frac{(\vec\nabla S)^2}{2m} + V = \frac{\hbar^2}{2m}\frac{\Delta|\psi|}{|\psi|}$$
+
+Quand $\hbar \to 0$, le second membre disparaît : c'est l'équation de Hamilton–Jacobi.
+
+> [!retenir]
+> La phase de l'onde est l'action classique, et $\vec p = \vec\nabla S$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''On pose $\psi = |\psi|\,e^{iS/\hbar}$. Quand $\hbar \to 0$, la partie réelle de l'équation de Schrödinger donne :'''
+options = [
+  '''l'équation de Hamilton–Jacobi''',
+  '''l'équation de continuité''',
+  '''les équations d'Euler–Lagrange''',
+  '''l'équation de Poisson''',
+]
+answer = [1]
+explain = '''Le terme en $\hbar^2$ disparaît, et il reste $\partial_t S + (\vec\nabla S)^2/2m + V = 0$. L'équation de continuité vient de la partie imaginaire.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Dans cette limite, que vaut $\vec p$ ?'
+options = [
+  '$\vec\nabla S$',
+  '$\hbar\,\vec\nabla S$',
+  '$\vec\nabla|\psi|$',
+  '$S/\hbar$',
+]
+answer = [1]
+explain = 'Comme en Hamilton–Jacobi : $p = \partial S/\partial q$.'
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = 'Le terme $\dfrac{\hbar^2}{2m}\dfrac{\Delta|\psi|}{|\psi|}$ disparaît quand $\hbar \to 0$.'
+answer = true
+explain = '''Il est proportionnel à $\hbar^2$. C'est le seul écart avec l'équation classique.'''
+
+[[concept]]
+id = '7-densite'
+label = '$\rho = |\psi|^2$'
+sheet = '''
+La partie imaginaire donne une équation de conservation :
+
+$$\frac{\partial \rho}{\partial t} + \operatorname{div}\vec j = 0, \qquad \rho = |\psi|^2, \qquad \vec j = \rho\,\frac{\vec\nabla S}{m}$$
+
+Ce qui sort par une surface est exactement ce qui disparaît du volume. On interprète donc $|\psi|^2\,\mathrm{d}^3r$ comme la probabilité de trouver la particule dans $\mathrm{d}^3r$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Que vaut le courant de probabilité $\vec j$ ?'
+options = [
+  '$\rho\,\dfrac{\vec\nabla S}{m}$',
+  '$\rho\,\vec\nabla S$',
+  '$\dfrac{\vec\nabla\rho}{m}$',
+  '$\dfrac{\rho}{m}$',
+]
+answer = [1]
+explain = '$\vec j = |\psi|^2\,\vec\nabla S/m = \rho\,\vec v$.'
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Quelle est l'équation de conservation ?'''
+options = [
+  '$\dfrac{\partial\rho}{\partial t} + \operatorname{div}\vec j = 0$',
+  '$\dfrac{\partial\rho}{\partial t} = \operatorname{div}\vec j$',
+  '$\operatorname{div}\vec j = \rho$',
+  '$\dfrac{\partial\vec j}{\partial t} + \vec\nabla\rho = 0$',
+]
+answer = [1]
+explain = '''Ce qui sort d'un volume est exactement ce qui y disparaît : signe plus.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '$|\psi|^2\,\mathrm{d}^3r$ est la probabilité de trouver la particule dans $\mathrm{d}^3r$.'
+answer = true
+explain = '''C'est l'interprétation que donne l'équation de conservation.'''

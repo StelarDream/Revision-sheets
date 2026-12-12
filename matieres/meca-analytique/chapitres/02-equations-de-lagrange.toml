@@ -1,0 +1,311 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '2'            # sert à retenir l'historique du « Quiz du chapitre » : ne plus le changer
+kicker = 'Chapitre 2'
+title = 'Équations de Lagrange'
+
+[[concept]]
+id = '2-egalite'
+label = 'Égalité de Lagrange'
+sheet = '''
+Avec $T = \frac12\sum_s m_s \dot x_s^2$, on calcule $\partial T/\partial \dot q_i$ (lemme 1), sa dérivée en temps, puis $\partial T/\partial q_i$ (lemme 2). Les termes en $\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial x_s}{\partial q_i}$ se compensent :
+
+$$\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial T}{\partial \dot q_i}\right) - \frac{\partial T}{\partial q_i} = \sum_{s=1}^{3N} m_s\,\ddot x_s\,\frac{\partial x_s}{\partial q_i}$$
+
+> [!retenir]
+> C'est purement cinématique : aucune loi physique n'a encore servi.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = '''L'égalité de Lagrange utilise le principe fondamental de la dynamique.'''
+answer = false
+explain = '''Elle est purement cinématique : seulement $T$ et les lemmes 1 et 2. Le PFD n'arrive qu'à l'étape suivante.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Que vaut $\dfrac{\mathrm{d}}{\mathrm{d}t}\dfrac{\partial T}{\partial \dot q_i} - \dfrac{\partial T}{\partial q_i}$ ?'
+options = [
+  '$\sum_s m_s\,\ddot x_s\,\dfrac{\partial x_s}{\partial q_i}$',
+  '$\sum_s m_s\,\dot x_s\,\dfrac{\partial x_s}{\partial q_i}$',
+  '$\sum_s m_s\,\ddot x_s\,\dfrac{\partial \dot x_s}{\partial q_i}$',
+  '$0$',
+]
+answer = [1]
+explain = 'Les termes en $\dot x_s\,\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial x_s}{\partial q_i}$ se compensent. Il reste $\sum_s m_s\ddot x_s\,\partial x_s/\partial q_i$.'
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'Que vaut $\partial T/\partial \dot q_i$ ?'
+options = [
+  '$\sum_s m_s\,\dot x_s\,\dfrac{\partial x_s}{\partial q_i}$',
+  '$\sum_s m_s\,\ddot x_s\,\dfrac{\partial x_s}{\partial q_i}$',
+  '$\sum_s m_s\,\dot x_s\,\dfrac{\partial \dot x_s}{\partial q_i}$',
+  '$m\,\dot q_i$',
+]
+answer = [1]
+explain = '$\partial T/\partial \dot q_i = \sum_s m_s \dot x_s\,\partial \dot x_s/\partial \dot q_i$, puis le lemme 1. La troisième proposition est $\partial T/\partial q_i$.'
+
+[[concept]]
+id = '2-forces'
+label = 'Forces généralisées $\mathcal{Q}_i$'
+sheet = '''
+On utilise le PFD $m_s \ddot x_s = F_s$ dans l'égalité de Lagrange. On pose :
+
+$$\mathcal{Q}_i = \sum_{s=1}^{3N} F_s\,\frac{\partial x_s}{\partial q_i}$$
+
+On obtient les **équations de Lagrange** :
+
+$$\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial T}{\partial \dot q_i}\right) - \frac{\partial T}{\partial q_i} = \mathcal{Q}_i$$
+
+Si les liaisons sont parfaites et $n = n_\ell$, les réactions disparaissent de $\mathcal{Q}_i$.
+
+> [!piege]
+> $\mathcal{Q}_i$ n'est pas forcément une force. Si $q_i$ est un angle, c'est un moment.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Quelle est la définition de la force généralisée $\mathcal{Q}_i$ ?'
+options = [
+  '$\sum_s F_s\,\dfrac{\partial x_s}{\partial q_i}$',
+  '$\sum_s F_s\,\dfrac{\partial q_i}{\partial x_s}$',
+  '$\sum_s m_s\,\ddot q_i$',
+  '$-\dfrac{\partial T}{\partial q_i}$',
+]
+answer = [1]
+explain = '''$\mathcal{Q}_i = \sum_s F_s\,\partial x_s/\partial q_i$. C'est la force qui donne le bon travail quand $q_i$ varie.'''
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = 'Pendule simple (masse $m$, longueur $\ell$, angle $\theta$ depuis la verticale). La force généralisée vaut $\mathcal{Q}_\theta = -mg\ell\sin\theta$.'
+answer = true
+hint = 'Écris $z(\theta)$, puis $F_z\,\partial z/\partial\theta$.'
+explain = '''Avec $z = -\ell\cos\theta$ et $F_z = -mg$ : $\mathcal{Q}_\theta = F_z\,\partial z/\partial\theta = -mg\ell\sin\theta$. C'est un moment, pas une force.'''
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'Liaisons parfaites, avec $n = n_\ell$. Que deviennent les réactions dans $\mathcal{Q}_i$ ?'
+options = [
+  'Elles disparaissent',
+  '''Elles s'ajoutent aux forces appliquées''',
+  'Elles doublent',
+  'Elles deviennent $-\partial V/\partial q_i$',
+]
+answer = [1]
+explain = 'Une liaison parfaite ne travaille pas dans un déplacement compatible. Avec $n = n_\ell$, tout $\delta q_i$ est compatible : les réactions disparaissent.'
+
+[[concept]]
+id = '2-lagrangien'
+label = 'Lagrangien $L = T - V$'
+sheet = '''
+Si les forces dérivent d'un potentiel, $F_s = -\partial V/\partial x_s$, alors $\mathcal{Q}_i = -\partial V/\partial q_i$. Comme $V$ ne dépend pas des vitesses, on pose :
+
+$$L(q, \dot q, t) = T - V$$
+
+et on obtient les équations d'Euler–Lagrange :
+
+$$\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial \dot q_i}\right) - \frac{\partial L}{\partial q_i} = 0$$
+
+**Exemple.** $L = \frac12 m\dot x^2 - \frac12 m\omega^2 x^2$ donne $\ddot x + \omega^2 x = 0$.
+
+> [!retenir]
+> $n$ équations du second ordre, donc $2n$ conditions initiales.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est la bonne équation d'Euler–Lagrange ?'''
+options = [
+  '$\dfrac{\mathrm{d}}{\mathrm{d}t}\dfrac{\partial L}{\partial \dot q} - \dfrac{\partial L}{\partial q} = 0$',
+  '$\dfrac{\mathrm{d}}{\mathrm{d}t}\dfrac{\partial L}{\partial q} - \dfrac{\partial L}{\partial \dot q} = 0$',
+  '$\dfrac{\mathrm{d}}{\mathrm{d}t}\dfrac{\partial L}{\partial \dot q} + \dfrac{\partial L}{\partial q} = 0$',
+  '$\dfrac{\partial L}{\partial \dot q} - \dfrac{\mathrm{d}}{\mathrm{d}t}\dfrac{\partial L}{\partial q} = 0$',
+]
+answer = [1]
+explain = 'La dérivée en temps porte sur $\partial L/\partial \dot q$, et on retranche $\partial L/\partial q$.'
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Pendule simple : $L = \frac12 m\ell^2\dot\theta^2 + mg\ell\cos\theta$. Quelle équation du mouvement ?'
+options = [
+  '$\ddot\theta + \dfrac{g}{\ell}\sin\theta = 0$',
+  '$\ddot\theta - \dfrac{g}{\ell}\sin\theta = 0$',
+  '$\ddot\theta + \dfrac{g}{\ell}\cos\theta = 0$',
+  '$\ddot\theta + \dfrac{g}{\ell}\theta^2 = 0$',
+]
+answer = [1]
+explain = '$\partial L/\partial\dot\theta = m\ell^2\dot\theta$ et $\partial L/\partial\theta = -mg\ell\sin\theta$. Donc $m\ell^2\ddot\theta + mg\ell\sin\theta = 0$.'
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = 'Dans ce cours, on peut écrire $L = T - V$ même si $V$ dépend des vitesses.'
+answer = false
+explain = 'La démonstration utilise $\partial V/\partial \dot q_i = 0$ pour faire entrer $V$ dans la dérivée $\partial/\partial\dot q_i$.'
+
+[[concept]]
+id = '2-action'
+label = 'Moindre action $\delta S = 0$'
+sheet = '''
+L'action associe un nombre à chaque chemin :
+
+$$S[q] = \int_{t_1}^{t_2} L(q, \dot q, t)\,\mathrm{d}t$$
+
+On perturbe le chemin, $q \to q + \varepsilon h$, avec $h(t_1) = h(t_2) = 0$. On intègre par parties : le terme de bord s'annule, et $\delta S = 0$ pour tout $h$ donne Euler–Lagrange.
+
+Le lagrangien est défini à une dérivée totale près : $L' = L + \frac{\mathrm{d}\Lambda}{\mathrm{d}t}$ donne les mêmes équations.
+
+**Électrostatique.** Avec $\mathcal{L} = \frac12\varepsilon_0 \phi'^2 - \rho\phi$, on retrouve $\varepsilon_0\phi'' = -\rho$. En sphérique, avec le facteur $r^2$ : $\phi = \dfrac{q}{4\pi\varepsilon_0 r}$.
+
+> [!piege]
+> Ne pas oublier les extrémités fixes : c'est ce qui tue le terme de bord.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Dans la démonstration de $\delta S = 0$, pourquoi le terme de bord $\left[\dfrac{\partial L}{\partial \dot q}h\right]_{t_1}^{t_2}$ est-il nul ?'
+options = [
+  'Car $h(t_1) = h(t_2) = 0$',
+  'Car $\partial L/\partial\dot q = 0$',
+  'Car on intègre sur une période',
+  'Car $L$ ne dépend pas de $t$',
+]
+answer = [1]
+explain = '''Les extrémités du chemin sont fixées, donc la perturbation $h$ s'annule aux bornes.'''
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '$L$ et $L + \dfrac{\mathrm{d}\Lambda}{\mathrm{d}t}$, avec $\Lambda(q, t)$, donnent les mêmes équations du mouvement.'
+answer = true
+explain = '''L'action change de $\Lambda(t_2) - \Lambda(t_1)$, une constante quand les extrémités sont fixées. Donc $\delta S$ ne change pas.'''
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Électrostatique 1D : $\mathcal{L} = \frac12\varepsilon_0\phi'^2 - \rho\phi$. Que donne Euler–Lagrange ?'''
+options = [
+  '''$\varepsilon_0\phi'' = -\rho$''',
+  '''$\varepsilon_0\phi'' = \rho$''',
+  '''$\varepsilon_0\phi' = -\rho$''',
+  '''$\phi'' = \rho\,\varepsilon_0$''',
+]
+answer = [1]
+explain = '''$\partial\mathcal{L}/\partial\phi' = \varepsilon_0\phi'$ et $\partial\mathcal{L}/\partial\phi = -\rho$. Donc $\varepsilon_0\phi'' + \rho = 0$ : l'équation de Poisson.'''
+
+[[concept]]
+id = '2-moments'
+label = 'Moments conjugués, coordonnées cycliques'
+sheet = '''
+Le moment conjugué de $q_i$ est
+
+$$p_i = \frac{\partial L}{\partial \dot q_i}, \qquad \text{et Euler–Lagrange devient } \dot p_i = \frac{\partial L}{\partial q_i}$$
+
+Si $L$ ne dépend pas de $q_i$, la coordonnée est **cyclique** et $p_i$ est conservé.
+
+La fonction énergie $h = \sum_i p_i\dot q_i - L$ vérifie $\dfrac{\mathrm{d}h}{\mathrm{d}t} = -\dfrac{\partial L}{\partial t}$.
+
+> [!retenir]
+> Symétrie ⇒ conservation. Translation en temps ⇒ énergie. Rotation ⇒ moment cinétique.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Pour $L = \frac12 m(\dot r^2 + r^2\dot\theta^2) - V(r)$, quelle coordonnée est cyclique ?'
+options = [
+  '$\theta$',
+  '$r$',
+  'les deux',
+  'aucune',
+]
+answer = [1]
+explain = '$L$ dépend de $\dot\theta$ mais pas de $\theta$. $r$ apparaît dans $r^2\dot\theta^2$ et dans $V(r)$.'
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Toujours pour ce lagrangien, que vaut $p_\theta$ ?'
+options = [
+  '$mr^2\dot\theta$',
+  '$m\dot\theta$',
+  '$mr\dot\theta$',
+  '$m\dot r$',
+]
+answer = [1]
+explain = '''$p_\theta = \partial L/\partial\dot\theta = mr^2\dot\theta$ : c'est le moment cinétique, et il est conservé.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '$h = \sum_i p_i\dot q_i - L$ est conservée si $L$ ne dépend pas explicitement du temps.'
+answer = true
+explain = '''On montre que $\mathrm{d}h/\mathrm{d}t = -\partial L/\partial t$. Invariance par translation dans le temps ⇒ conservation de l'énergie.'''
+
+[[concept]]
+id = '2-kepler'
+label = 'Problème de Kepler'
+sheet = '''
+$$L = \frac12 m\left(\dot r^2 + r^2\dot\theta^2 + r^2\sin^2\theta\,\dot\varphi^2\right) + \frac{GMm}{r}$$
+
+- L'équation en $\theta$ admet $\theta = \pi/2$ : le mouvement est **plan**.
+- $\varphi$ est cyclique : $\sigma = mr^2\dot\varphi$ est conservé (loi des aires).
+- L'énergie se ramène à un problème 1D : $E = \frac12 m\dot r^2 + V_{\text{eff}}(r)$, avec $V_{\text{eff}} = \dfrac{\sigma^2}{2mr^2} - \dfrac{GMm}{r}$.
+
+Avec $u = 1/r$ (Binet) :
+
+$$r(\varphi) = \frac{p}{1 + e\cos\varphi}, \qquad p = \frac{\sigma^2}{GMm^2}$$
+
+$E \lt 0$ : ellipse. $E = 0$ : parabole. $E \gt 0$ : hyperbole.
+
+> [!retenir]
+> Mercure : environ 43″ par siècle de précession viennent de la relativité générale.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Problème de Kepler : pourquoi le mouvement est-il plan ?'
+options = [
+  '''On peut choisir $\theta = \pi/2$ et $\dot\theta = 0$ au départ, et c'est solution de l'équation en $\theta$''',
+  'Parce que $\varphi$ est cyclique',
+  '''Parce que l'énergie est conservée''',
+  'Parce que la force est attractive',
+]
+answer = [1]
+explain = '''Avec $\cos\theta = 0$, le second membre de l'équation en $\theta$ est nul. Par unicité, $\theta$ reste égal à $\pi/2$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Quel est le potentiel effectif $V_{\text{eff}}(r)$ ?'
+options = [
+  '$\dfrac{\sigma^2}{2mr^2} - \dfrac{GMm}{r}$',
+  '$\dfrac{\sigma^2}{2mr} - \dfrac{GMm}{r}$',
+  '$\dfrac{\sigma^2}{2mr^2} + \dfrac{GMm}{r}$',
+  '$\dfrac{\sigma^2}{mr^2} - \dfrac{GMm}{r^2}$',
+]
+answer = [1]
+explain = 'On remplace $\dot\varphi = \sigma/(mr^2)$ dans $\frac12 mr^2\dot\varphi^2$ : on obtient $\sigma^2/(2mr^2)$, la barrière centrifuge.'
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Une orbite liée d'énergie $E \lt 0$ est :'''
+options = [
+  'une ellipse',
+  'une parabole',
+  'une hyperbole',
+  'une droite',
+]
+answer = [1]
+explain = '$E \lt 0$ : $e \lt 1$, ellipse. $E = 0$ : parabole. $E \gt 0$ : hyperbole.'

@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Chapitre",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title"
+  ],
+  "properties": {
+    "id": {
+      "type": [
+        "string",
+        "integer"
+      ],
+      "description": "Unique dans la matière. Sert à l'historique du « Quiz du chapitre » : ne plus le changer."
+    },
+    "kicker": {
+      "type": "string",
+      "description": "Petit texte au-dessus du titre (par défaut « Chapitre N », ou « Complément »)."
+    },
+    "title": {
+      "type": "string",
+      "description": "Titre du chapitre."
+    },
+    "extra": {
+      "type": "boolean",
+      "description": "Colonne « complément » (cadre pointillé, point « + »)."
+    },
+    "concept": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "Unique dans la matière (ex. 1-ddl). Ne plus le changer : il sert à retenir la progression."
+          },
+          "label": {
+            "type": "string",
+            "description": "Texte de la carte sur la frise. Texte sur une ligne (Markdown en ligne + LaTeX $…$)."
+          },
+          "sheet": {
+            "type": "string",
+            "description": "La fiche (onglet Fiche). Texte Markdown. Maths en LaTeX : $…$ en ligne, $$…$$ en bloc. Encadrés : > [!retenir] ou > [!piege]. Lien vers l'annexe : [Voir l'annexe →](#annexe)."
+          },
+          "annexe": {
+            "type": "string",
+            "description": "Optionnel : onglet Annexe (démonstrations, calculs). Texte Markdown. Maths en LaTeX : $…$ en ligne, $$…$$ en bloc. Encadrés : > [!retenir] ou > [!piege]. Lien vers l'annexe : [Voir l'annexe →](#annexe)."
+          },
+          "question": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "text",
+                "answer"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[^.]+$",
+                  "description": "Lettre ou nom court, unique dans le concept (a, b, c…). Ne plus le changer : il sert à l'historique."
+                },
+                "type": {
+                  "enum": [
+                    "mcq",
+                    "tf",
+                    "numeric",
+                    "fill"
+                  ],
+                  "description": "mcq = QCM · tf = vrai/faux · numeric = nombre · fill = mot à compléter"
+                },
+                "text": {
+                  "type": "string",
+                  "description": "L'énoncé. Texte sur une ligne (Markdown en ligne + LaTeX $…$)."
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 2,
+                  "description": "QCM seulement : les choix. Texte sur une ligne (Markdown en ligne + LaTeX $…$)."
+                },
+                "answer": {
+                  "description": "mcq : [2] ou [1, 3] (numéros des bonnes options, à partir de 1) · tf : true/false · numeric : un nombre · fill : ['holonome', 'holonomes'] (réponses acceptées ; accents, majuscules et espaces ignorés)",
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": [
+                          "integer",
+                          "string"
+                        ]
+                      },
+                      "minItems": 1
+                    }
+                  ]
+                },
+                "tolerance": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "numeric seulement : écart accepté (ex. 0.01)."
+                },
+                "fixed_order": {
+                  "type": "boolean",
+                  "description": "QCM : garder l'ordre des options (utile si une option dit « les deux précédentes »)."
+                },
+                "hint": {
+                  "type": "string",
+                  "description": "Indice (optionnel, coûte des points). Texte sur une ligne (Markdown en ligne + LaTeX $…$)."
+                },
+                "explain": {
+                  "type": "string",
+                  "description": "Explication montrée après la réponse. Texte sur une ligne (Markdown en ligne + LaTeX $…$)."
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "mcq"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "options"
+                    ],
+                    "properties": {
+                      "answer": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "tf"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "answer": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "numeric"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "answer": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "fill"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "answer": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "description": "Les questions du quiz de ce concept."
+          }
+        }
+      }
+    }
+  }
+}

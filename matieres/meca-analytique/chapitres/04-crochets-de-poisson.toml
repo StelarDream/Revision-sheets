@@ -1,0 +1,350 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '4'            # sert à retenir l'historique du « Quiz du chapitre » : ne plus le changer
+kicker = 'Chapitre 4'
+title = 'Crochets de Poisson'
+
+[[concept]]
+id = '4-crochet'
+label = 'Crochet de Poisson $\{f, g\}$'
+sheet = '''
+$$\{f, g\} = \sum_{i=1}^n\left(\frac{\partial f}{\partial q_i}\frac{\partial g}{\partial p_i} - \frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q_i}\right)$$
+
+Propriétés : antisymétrie, bilinéarité, Leibniz $\{fg, h\} = f\{g, h\} + \{f, h\}g$, et identité de Jacobi.
+
+Crochets fondamentaux :
+
+$$\{q_i, q_j\} = 0, \qquad \{p_i, p_j\} = 0, \qquad \{q_i, p_j\} = \delta_{ij}$$
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Que vaut $\{q_i, p_j\}$ ?'
+options = [
+  '$\delta_{ij}$',
+  '$1$',
+  '$0$',
+  '$-\delta_{ij}$',
+]
+answer = [1]
+explain = '''Il vaut 1 si $i = j$ et 0 sinon : c'est le crochet fondamental.'''
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '$\{f, g\} = \{g, f\}$.'
+answer = false
+explain = 'Le crochet est **antisymétrique** : $\{f, g\} = -\{g, f\}$.'
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'Que vaut $\{q, p^2\}$ ?'
+options = [
+  '$2p$',
+  '$p^2$',
+  '$0$',
+  '$-2p$',
+]
+answer = [1]
+hint = 'Applique la définition terme à terme.'
+explain = '$\{q, p^2\} = \frac{\partial q}{\partial q}\frac{\partial p^2}{\partial p} - 0 = 2p$.'
+
+[[concept]]
+id = '4-evolution'
+label = '$\mathrm{d}z/\mathrm{d}t = \{z, H\} + \partial z/\partial t$'
+sheet = '''
+Pour toute fonction $z(q, p, t)$, avec les équations canoniques :
+
+$$\frac{\mathrm{d}z}{\mathrm{d}t} = \{z, H\} + \frac{\partial z}{\partial t}$$
+
+En particulier $\{q_k, H\} = \partial H/\partial p_k$ et $\{p_k, H\} = -\partial H/\partial q_k$, donc $\dot q_k = \{q_k, H\}$ et $\dot p_k = \{p_k, H\}$.
+
+**Langage symplectique.** Avec $\mathbf{x} = (q, p)$ :
+
+$$\dot{\mathbf{x}} = \{\mathbf{x}, H\} = \mathbb{J}\,\frac{\partial H}{\partial \mathbf{x}}, \qquad \mathbb{J} = \begin{pmatrix} 0 & I_n \\ -I_n & 0 \end{pmatrix}$$
+
+> [!retenir]
+> Toute la dynamique tient dans $H$ et le crochet.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Que vaut $\{p_k, H\}$ ?'
+options = [
+  '$-\dfrac{\partial H}{\partial q_k}$',
+  '$\dfrac{\partial H}{\partial q_k}$',
+  '$\dfrac{\partial H}{\partial p_k}$',
+  '$-\dfrac{\partial H}{\partial p_k}$',
+]
+answer = [1]
+explain = '$\{p_k, H\} = \sum_i\left(0 - \delta_{ik}\frac{\partial H}{\partial q_i}\right) = -\partial H/\partial q_k = \dot p_k$.'
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Pour $z(q, p, t)$, que vaut $\mathrm{d}z/\mathrm{d}t$ ?'
+options = [
+  '$\{z, H\} + \dfrac{\partial z}{\partial t}$',
+  '$\{H, z\} + \dfrac{\partial z}{\partial t}$',
+  '$\{z, H\}$',
+  '$\{z, H\} - \dfrac{\partial z}{\partial t}$',
+]
+answer = [1]
+explain = '''L'ordre compte : $\{z, H\}$, pas $\{H, z\}$. Et on n'oublie pas la dépendance explicite en $t$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'Avec $\mathbf{x} = (q, p)$, on écrit $\dot{\mathbf{x}} = \mathbb{J}\,\dfrac{\partial H}{\partial \mathbf{x}}$. Que vaut $\mathbb{J}$ ?'
+options = [
+  '$\begin{pmatrix} 0 & I \\ -I & 0 \end{pmatrix}$',
+  '$\begin{pmatrix} 0 & -I \\ I & 0 \end{pmatrix}$',
+  '$\begin{pmatrix} I & 0 \\ 0 & -I \end{pmatrix}$',
+  '$\begin{pmatrix} I & 0 \\ 0 & I \end{pmatrix}$',
+]
+answer = [1]
+explain = 'Première ligne : $\dot q = \partial H/\partial p$. Deuxième ligne : $\dot p = -\partial H/\partial q$.'
+
+[[concept]]
+id = '4-integrales'
+label = 'Intégrales premières'
+sheet = '''
+$I(q, p, t)$ est une intégrale première si elle reste constante sur toute trajectoire :
+
+$$\frac{\mathrm{d}I}{\mathrm{d}t} = \{I, H\} + \frac{\partial I}{\partial t} = 0$$
+
+Si $I$ ne dépend pas de $t$ : $I$ est intégrale première $\iff \{I, H\} = 0$.
+
+> [!piege]
+> L'intégrale première est une **fonction** ($H$). La constante du mouvement est sa **valeur** sur une trajectoire ($E = 22{,}7$ J).
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Pour un oscillateur, on mesure $E = 22{,}7$ J. Ce nombre est :'
+options = [
+  'une constante du mouvement',
+  'une intégrale première',
+  'un crochet de Poisson',
+  'une coordonnée cyclique',
+]
+answer = [1]
+explain = '''L'intégrale première est la **fonction** $H(q, p)$. Sa **valeur** sur une trajectoire est une constante du mouvement.'''
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = 'Une fonction $I(q, p)$, sans $t$ explicite, est une intégrale première si et seulement si $\{I, H\} = 0$.'
+answer = true
+explain = '$\mathrm{d}I/\mathrm{d}t = \{I, H\} + \partial I/\partial t$, et ici $\partial I/\partial t = 0$.'
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = 'Particule libre, $H = p^2/2m$. La fonction $I = q - \dfrac{pt}{m}$ est une intégrale première.'
+answer = true
+hint = '$I$ dépend de $t$ : ne pas oublier $\partial I/\partial t$.'
+explain = '$\{I, H\} = 1\cdot\frac{p}{m} - 0 = \frac{p}{m}$ et $\partial I/\partial t = -\frac{p}{m}$. La somme est nulle. $I$ est la position initiale.'
+
+[[concept]]
+id = '4-poisson'
+label = 'Théorème de Poisson, Jacobi'
+sheet = '''
+**Théorème.** Si $X$ et $Y$ sont des intégrales premières, alors $Z = \{X, Y\}$ en est une aussi.
+
+**Idée de la preuve.** On a $\{X, H\} = -\partial_t X$ et $\{Y, H\} = -\partial_t Y$. On les met dans l'identité de Jacobi :
+
+$$\{X, \{Y, H\}\} + \{Y, \{H, X\}\} + \{H, \{X, Y\}\} = 0$$
+
+Les deux premiers termes donnent $-\partial_t Z$. Il reste $-\partial_t Z - \{Z, H\} = 0$, c'est-à-dire $\mathrm{d}Z/\mathrm{d}t = 0$.
+
+> [!piege]
+> $Z$ peut être trivial (une constante, ou une fonction de $X$ et $Y$).
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = 'Si $X$ et $Y$ sont des intégrales premières, alors $\{X, Y\}$ en est une aussi.'
+answer = true
+explain = '''C'est le théorème de Poisson.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Quel outil sert à démontrer le théorème de Poisson ?'
+options = [
+  '''L'identité de Jacobi''',
+  'Le théorème de Schwarz',
+  'Le théorème de Liouville',
+  'La transformation de Legendre',
+]
+answer = [1]
+explain = 'On écrit $\{X, \{Y, H\}\} + \{Y, \{H, X\}\} + \{H, \{X, Y\}\} = 0$, puis on remplace $\{X, H\}$ et $\{Y, H\}$.'
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = 'Le théorème de Poisson donne toujours une nouvelle intégrale première, indépendante de $X$ et $Y$.'
+answer = false
+explain = '$\{X, Y\}$ peut être une constante, ou une fonction de $X$ et $Y$.'
+
+[[concept]]
+id = '4-moment'
+label = 'Moment cinétique $\{\sigma_x, \sigma_y\} = \sigma_z$'
+sheet = '''
+$$\sigma_x = y p_z - z p_y, \qquad \sigma_y = z p_x - x p_z, \qquad \sigma_z = x p_y - y p_x$$
+
+Par bilinéarité et Leibniz, seules les paires $(z, p_z)$ contribuent :
+
+$$\{y p_z, z p_x\} = -y p_x, \qquad \{z p_y, x p_z\} = x p_y$$
+            $$\{\sigma_x, \sigma_y\} = x p_y - y p_x = \sigma_z$$
+
+Par permutation circulaire : $\{\sigma_y, \sigma_z\} = \sigma_x$ et $\{\sigma_z, \sigma_x\} = \sigma_y$.
+
+> [!retenir]
+> Si $\sigma_x$ et $\sigma_y$ sont conservées, $\sigma_z$ l'est aussi (théorème de Poisson).
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Que vaut $\{\sigma_x, \sigma_y\}$ ?'
+options = [
+  '$\sigma_z$',
+  '$-\sigma_z$',
+  '$0$',
+  '$\sigma_x\sigma_y$',
+]
+answer = [1]
+explain = 'Seules les paires $(z, p_z)$ contribuent : $-yp_x + xp_y = \sigma_z$.'
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Que vaut $\{\sigma_z, \sigma_x\}$ ?'
+options = [
+  '$\sigma_y$',
+  '$-\sigma_y$',
+  '$\sigma_z$',
+  '$0$',
+]
+answer = [1]
+explain = 'Permutation circulaire $x \to y \to z \to x$ : $\{\sigma_z, \sigma_x\} = \sigma_y$.'
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'Avec $\vec\sigma = \vec r \wedge \vec p$, que vaut $\sigma_y$ ?'
+options = [
+  '$zp_x - xp_z$',
+  '$xp_z - zp_x$',
+  '$yp_z - zp_y$',
+  '$xp_y - yp_x$',
+]
+answer = [1]
+explain = '$\sigma_x = yp_z - zp_y$, $\sigma_y = zp_x - xp_z$, $\sigma_z = xp_y - yp_x$.'
+
+[[concept]]
+id = '4-liouville'
+label = 'Intégrabilité de Liouville'
+sheet = '''
+Un système à $n$ degrés de liberté est **intégrable** si on connaît $n$ intégrales premières :
+
+- indépendantes ;
+- en involution : $\{I_i, I_j\} = 0$ pour tous $i, j$.
+
+On obtient alors la solution par $n$ quadratures (des intégrales).
+
+**Exemple.** Kepler plan : $n = 2$, avec $H$ et $p_\varphi$, et $\{p_\varphi, H\} = 0$.
+
+> [!retenir]
+> Moins de $n$ intégrales premières : en général pas de solution analytique, le mouvement peut être chaotique.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''Kepler dans l'espace : 3 degrés de liberté. Combien d'intégrales premières en involution faut-il pour appliquer Liouville ?'''
+answer = 3
+explain = 'Il en faut $n = 3$, par exemple $H$, $\sigma^2$ et $\sigma_z$.'
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Que veut dire « en involution » ?'
+options = [
+  '$\{I_i, I_j\} = 0$ pour tous $i, j$',
+  '$\{I_i, H\} = 1$',
+  '$I_i\,I_j = 0$',
+  '$\partial I_i/\partial t = 0$',
+]
+answer = [1]
+explain = 'Les intégrales premières doivent commuter deux à deux au sens du crochet de Poisson.'
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = 'Avec moins de $n$ intégrales premières, le mouvement peut être chaotique.'
+answer = true
+explain = '''Il n'y a en général plus de solution par quadratures.'''
+
+[[concept]]
+id = '4-caracteristiques'
+label = 'Méthode des caractéristiques'
+sheet = '''
+Chercher $z$ tel que $\{z, H\} = 0$, c'est résoudre une EDP linéaire :
+
+$$\sum_i a_i\,\frac{\partial z}{\partial x_i} = 0 \quad\iff\quad \frac{\mathrm{d}x_1}{a_1} = \frac{\mathrm{d}x_2}{a_2} = \cdots = \frac{\mathrm{d}x_{2n}}{a_{2n}}$$
+
+avec $a_{q_i} = \partial H/\partial p_i$ et $a_{p_i} = -\partial H/\partial q_i$.
+
+**Oscillateur.** $\dfrac{\mathrm{d}q}{p/m} = \dfrac{\mathrm{d}p}{-m\omega^2 q}$ donne $\dfrac{p^2}{2m} + \dfrac12 m\omega^2 q^2 = C$.
+
+**Potentiel radial.** Un dénominateur nul ($\mathrm{d}p_\theta/0$) impose $p_\theta = \sigma$. Puis $r$ et $p_r$ redonnent $H = C$.
+
+> [!piege]
+> À deux degrés de liberté, chaque crochet somme sur les **deux** paires de variables.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Pour l'oscillateur, la condition $\{z, H\} = 0$ s'écrit :'''
+options = [
+  '$\dfrac{p}{m}\dfrac{\partial z}{\partial q} - m\omega^2 q\dfrac{\partial z}{\partial p} = 0$',
+  '$\dfrac{p}{m}\dfrac{\partial z}{\partial p} - m\omega^2 q\dfrac{\partial z}{\partial q} = 0$',
+  '$\dfrac{p}{m}\dfrac{\partial z}{\partial q} + m\omega^2 q\dfrac{\partial z}{\partial p} = 0$',
+  '$p\dfrac{\partial z}{\partial q} - q\dfrac{\partial z}{\partial p} = 0$',
+]
+answer = [1]
+explain = '$\{z, H\} = \frac{\partial z}{\partial q}\frac{\partial H}{\partial p} - \frac{\partial z}{\partial p}\frac{\partial H}{\partial q}$, avec $\partial H/\partial p = p/m$ et $\partial H/\partial q = m\omega^2 q$.'
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Quel est le système caractéristique associé ?'
+options = [
+  '$\dfrac{\mathrm{d}q}{p/m} = \dfrac{\mathrm{d}p}{-m\omega^2 q}$',
+  '$\dfrac{\mathrm{d}q}{-m\omega^2 q} = \dfrac{\mathrm{d}p}{p/m}$',
+  '$\dfrac{\mathrm{d}q}{p} = \dfrac{\mathrm{d}p}{q}$',
+  '$\dfrac{p}{m}\mathrm{d}q = -m\omega^2 q\,\mathrm{d}p$',
+]
+answer = [1]
+explain = 'Chaque $\mathrm{d}x_i$ est divisé par son coefficient $a_i$ : $a_q = p/m$ et $a_p = -m\omega^2 q$.'
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'Potentiel radial : dans le système caractéristique, le rapport $\dfrac{\mathrm{d}p_\theta}{0}$ impose :'
+options = [
+  '$p_\theta$ constant',
+  '$\theta$ constant',
+  '$r$ constant',
+  '$H = 0$',
+]
+answer = [1]
+explain = '''Pour que l'égalité tienne avec un dénominateur nul, il faut $\mathrm{d}p_\theta = 0$. C'est la conservation du moment cinétique.'''

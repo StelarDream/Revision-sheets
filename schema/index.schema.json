@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Liste des matières",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "matieres"
+  ],
+  "properties": {
+    "matieres": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Dossiers de matieres/, dans l'ordre de la page d'accueil."
+    }
+  }
+}

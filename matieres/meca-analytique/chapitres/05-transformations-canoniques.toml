@@ -1,0 +1,211 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '5'            # sert à retenir l'historique du « Quiz du chapitre » : ne plus le changer
+kicker = 'Chapitre 5'
+title = 'Transformations canoniques'
+
+[[concept]]
+id = '5-critere'
+label = 'Critère $\{Q, P\} = 1$'
+sheet = '''
+Une transformation $(q, p) \mapsto (Q, P)$ est canonique si les nouvelles variables suivent les équations de Hamilton avec un nouvel hamiltonien $K$.
+
+Critère : elle conserve les crochets fondamentaux. À une dimension :
+
+$$\{Q, P\}_{q,p} = \frac{\partial Q}{\partial q}\frac{\partial P}{\partial p} - \frac{\partial Q}{\partial p}\frac{\partial P}{\partial q} = 1$$
+
+C'est le déterminant de la jacobienne : la transformation conserve les aires et leur orientation.
+
+- $Q = q + a$, $P = p$ : canonique.
+- $Q = \alpha q$, $P = p/\alpha$ : canonique.
+- $Q = q + p$, $P = q - p$ : $\{Q, P\} = -2$, pas canonique.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '$Q = q + p$ et $P = q - p$. Que vaut $\{Q, P\}_{q,p}$ ?'
+answer = -2
+hint = '$\frac{\partial Q}{\partial q}\frac{\partial P}{\partial p} - \frac{\partial Q}{\partial p}\frac{\partial P}{\partial q}$'
+explain = '''$1\cdot(-1) - 1\cdot 1 = -2 \ne 1$ : la transformation n'est pas canonique.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Quelles transformations sont canoniques ?'
+options = [
+  '$Q = q + a$, $P = p$',
+  '$Q = \alpha q$, $P = p/\alpha$',
+  '$Q = p$, $P = -q$',
+  '$Q = \alpha q$, $P = p$ (avec $\alpha \ne 1$)',
+  '$Q = p$, $P = q$',
+]
+answer = [1, 2, 3]
+explain = 'Les trois premières ont $\{Q, P\} = 1$. $Q = \alpha q$, $P = p$ donne $\alpha$. $Q = p$, $P = q$ donne $-1$ : il manque le signe moins.'
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = 'Une transformation canonique à une dimension conserve les aires dans le plan des phases.'
+answer = true
+explain = '$\{Q, P\}$ est le déterminant de la jacobienne. Il vaut 1, donc les aires et leur orientation sont conservées.'
+
+[[concept]]
+id = '5-angle-action'
+label = 'Variables angle-action'
+sheet = '''
+Oscillateur en variables réduites : $H = \frac{\omega}{2}(p^2 + q^2)$. On pose
+
+$$P = \tfrac12(p^2 + q^2), \qquad Q = \arctan\left(\frac{q}{p}\right)$$
+
+On vérifie $\{Q, P\} = 1$. Le nouvel hamiltonien est $K = \omega P$, et $Q$ est cyclique :
+
+$$\dot Q = \omega, \quad \dot P = 0 \quad\Rightarrow\quad Q = \omega t + \varphi, \quad P = E/\omega$$
+
+> [!piege]
+> Avec $Q' = \arctan(p/q)$, on trouve $\{Q', P\} = -1$ : pas canonique. Une coordonnée absente de $H$ ne suffit pas, il faut vérifier le crochet.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Avec $H = \frac{\omega}{2}(p^2 + q^2)$ et $P = \frac12(p^2 + q^2)$, quel est le nouvel hamiltonien ?'
+options = [
+  '$K = \omega P$',
+  '$K = \omega P^2$',
+  '$K = P/\omega$',
+  '$K = \omega Q$',
+]
+answer = [1]
+explain = 'La transformation ne dépend pas du temps : $K$ est $H$ écrit avec les nouvelles variables, donc $\omega P$.'
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Avec $Q' = \arctan(p/q)$ et $P = \frac12(p^2 + q^2)$, que vaut $\{Q', P\}$ ?'''
+answer = -1
+explain = '''Le sens de rotation de l'angle est inversé, donc le crochet change de signe. Ce n'est pas canonique.'''
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'Dans ces variables, que vaut $Q(t)$ ?'
+options = [
+  '$\omega t + \varphi$',
+  '$\sin(\omega t)$',
+  'une constante',
+  '$E/\omega$',
+]
+answer = [1]
+explain = '''$\dot Q = \partial K/\partial P = \omega$, donc $Q$ croît linéairement. C'est $P$ qui est constant, égal à $E/\omega$.'''
+
+[[concept]]
+id = '5-f1'
+label = 'Fonction génératrice $F_1$'
+sheet = '''
+Les deux principes de moindre action sont équivalents si les intégrandes diffèrent d'une dérivée totale :
+
+$$p\,\dot q - H = P\,\dot Q - K + \frac{\mathrm{d}F_1}{\mathrm{d}t}$$
+
+Donc $\mathrm{d}F_1 = p\,\mathrm{d}q - P\,\mathrm{d}Q + (K - H)\,\mathrm{d}t$. Les variables naturelles sont $(q, Q, t)$ :
+
+$$p = \frac{\partial F_1}{\partial q}, \qquad P = -\frac{\partial F_1}{\partial Q}, \qquad K = H + \frac{\partial F_1}{\partial t}$$
+
+**Exemple.** $F_1 = \dfrac{q^2}{2}\cot Q$ engendre les variables angle-action.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Pour une génératrice $F_1(q, Q, t)$, quelles relations a-t-on ?'
+options = [
+  '$p = \dfrac{\partial F_1}{\partial q}$, $P = -\dfrac{\partial F_1}{\partial Q}$',
+  '$p = -\dfrac{\partial F_1}{\partial q}$, $P = \dfrac{\partial F_1}{\partial Q}$',
+  '$p = \dfrac{\partial F_1}{\partial Q}$, $P = \dfrac{\partial F_1}{\partial q}$',
+  '$p = \dfrac{\partial F_1}{\partial q}$, $P = \dfrac{\partial F_1}{\partial Q}$',
+]
+answer = [1]
+explain = '$\mathrm{d}F_1 = p\,\mathrm{d}q - P\,\mathrm{d}Q + (K - H)\,\mathrm{d}t$. Le signe moins vient de $-P\dot Q$.'
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Quelles sont les variables naturelles de $F_1$ ?'
+options = [
+  '$(q, Q, t)$',
+  '$(q, P, t)$',
+  '$(p, P, t)$',
+  '$(p, Q, t)$',
+]
+answer = [1]
+explain = 'Ce sont les variables dont on prend la différentielle dans $\mathrm{d}F_1$ : $\mathrm{d}q$, $\mathrm{d}Q$ et $\mathrm{d}t$.'
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'Que vaut le nouvel hamiltonien $K$ ?'
+options = [
+  '$H + \dfrac{\partial F_1}{\partial t}$',
+  '$H - \dfrac{\partial F_1}{\partial t}$',
+  '$H$, toujours',
+  '$\dfrac{\partial F_1}{\partial t}$',
+]
+answer = [1]
+explain = '$K = H + \partial F_1/\partial t$. Si $F_1$ ne dépend pas du temps, $K = H$.'
+
+[[concept]]
+id = '5-f2'
+label = 'Fonction génératrice $F_2$'
+sheet = '''
+Transformation de Legendre : $F_2 = F_1 + P\,Q$. Alors
+
+$$\mathrm{d}F_2 = p\,\mathrm{d}q + Q\,\mathrm{d}P + (K - H)\,\mathrm{d}t$$
+
+Les variables naturelles sont $(q, P, t)$ :
+
+$$p = \frac{\partial F_2}{\partial q}, \qquad Q = \frac{\partial F_2}{\partial P}, \qquad K = H + \frac{\partial F_2}{\partial t}$$
+
+- $F_2 = qP$ : identité.
+- $F_2 = (q + a)P$ : translation.
+
+> [!retenir]
+> Méthode : écrire $\mathrm{d}F$, lire les variables naturelles, identifier.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Comment passe-t-on de $F_1$ à $F_2$ ?'
+options = [
+  '$F_2 = F_1 + PQ$',
+  '$F_2 = F_1 - PQ$',
+  '$F_2 = F_1 + pq$',
+  '$F_2 = F_1 - pq$',
+]
+answer = [1]
+explain = 'On veut échanger $Q$ contre $P$ : on ajoute $PQ$, qui transforme $-P\,\mathrm{d}Q$ en $+Q\,\mathrm{d}P$.'
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Quelle transformation engendre $F_2 = qP$ ?'
+options = [
+  '''L'identité''',
+  'Une translation',
+  'Une rotation',
+  '''L'échange $Q = p$, $P = -q$''',
+]
+answer = [1]
+explain = '$p = \partial F_2/\partial q = P$ et $Q = \partial F_2/\partial P = q$.'
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'Quelle transformation engendre $F_2 = (q + a)P$ ?'
+options = [
+  '$Q = q + a$, $P = p$',
+  '$Q = q$, $P = p + a$',
+  '$Q = q - a$, $P = p$',
+  '$Q = q + a$, $P = p + a$',
+]
+answer = [1]
+explain = '$p = \partial F_2/\partial q = P$ et $Q = \partial F_2/\partial P = q + a$.'

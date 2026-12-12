@@ -1,0 +1,321 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '1'            # sert à retenir l'historique du « Quiz du chapitre » : ne plus le changer
+kicker = 'Chapitre 1'
+title = '''Paramétrage d'un système'''
+
+[[concept]]
+id = '1-primaires'
+label = 'Coordonnées primaires $x_s$'
+sheet = '''
+On a $N$ points. On numérote toutes leurs coordonnées cartésiennes à la suite, avec un seul indice :
+
+$$\vec r_1 = (x_1, x_2, x_3), \qquad \vec r_2 = (x_4, x_5, x_6), \qquad \dots$$
+
+On obtient $3N$ nombres $x_s$, avec $s \in [\![1, 3N]\!]$. On note $m_s$ la masse liée à $x_s$.
+
+Le principe fondamental de la dynamique s'écrit alors coordonnée par coordonnée :
+
+$$m_s\,\ddot x_s = F_s$$
+
+> [!retenir]
+> Une seule liste d'indices pour tout le système. Tout le reste du cours part de là.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''Un système de $N = 4$ points libres dans l'espace. Combien de coordonnées primaires $x_s$ ?'''
+answer = 12
+hint = 'Chaque point a combien de coordonnées ?'
+explain = 'Chaque point a 3 coordonnées, donc $3N = 12$.'
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Quelles coordonnées primaires repèrent le point n°2 ?'
+options = [
+  '$(x_4, x_5, x_6)$',
+  '$(x_2, x_3, x_4)$',
+  '$(x_3, x_4, x_5)$',
+  '$(x_2, x_5, x_8)$',
+]
+answer = [1]
+explain = 'Le point 1 prend $x_1, x_2, x_3$. Le point 2 prend les trois suivantes : $x_4, x_5, x_6$.'
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = 'Dans $m_s\,\ddot x_s = F_s$, les masses $m_1$, $m_2$ et $m_3$ sont égales.'
+answer = true
+explain = '$x_1, x_2, x_3$ sont les trois coordonnées du point 1. Elles ont donc la même masse.'
+
+[[concept]]
+id = '1-liaisons'
+label = 'Liaisons : holonome, scléronome, rhéonome'
+sheet = '''
+Une liaison est une relation imposée aux coordonnées. On les classe selon trois critères.
+
+- **Égalité ou inégalité.** Bilatérale : $g(x, t) = 0$. Unilatérale : $g(x, t) \ge 0$ (un mur, par exemple).
+- **Le temps.** Scléronome : pas de $t$. Rhéonome : $t$ apparaît explicitement.
+- **Les vitesses.** Holonome : relation géométrique $f(x_1, \dots, x_{3N}, t) = 0$. Non holonome : elle limite les vitesses (dans quelle direction on peut bouger), mais pas les positions qu'on peut atteindre. On ne peut pas la réécrire comme une relation $f(x, t) = 0$ entre les positions. Exemple : une pièce qui roule sans glisser sur une table.
+
+**Exemple.** Un pendule accroché à un chariot qui suit une loi horaire $x_A(t)$ : la liaison $x_1 = x_A(t)$ est holonome et rhéonome.
+
+> [!piege]
+> Une inégalité est **unilatérale**, pas bilatérale.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Une particule doit rester au-dessus du sol : $z \ge 0$. Cette liaison est :'
+options = [
+  'unilatérale',
+  'bilatérale',
+  'rhéonome',
+  'non holonome',
+]
+answer = [1]
+explain = '''C'est une inégalité, donc une liaison **unilatérale**. Elle ne dépend ni du temps ni des vitesses.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Un pendule est accroché à un chariot qui suit $x_A(t) = a\cos\omega t$. La liaison $x_1 = x_A(t)$ est :'
+options = [
+  'holonome',
+  'rhéonome',
+  'scléronome',
+  'non holonome',
+]
+answer = [1, 2]
+explain = '''C'est une relation géométrique (pas de vitesse) : **holonome**. Elle dépend explicitement du temps : **rhéonome**.'''
+
+[[concept.question]]
+id = 'c'
+type = 'fill'
+text = '''Une liaison qui limite les vitesses, mais pas les positions qu'on peut atteindre, est dite non ___.'''
+answer = ['holonome']
+explain = '''Non holonome. Exemple : une pièce qui roule sans glisser sur une table ne peut pas glisser de côté, mais elle peut atteindre n'importe quelle position en tournant. Une liaison holonome, elle, est une relation entre les positions $f(x, t) = 0$.'''
+
+[[concept]]
+id = '1-ddl'
+label = 'Degrés de liberté $n = 3N - K$'
+sheet = '''
+Le nombre de degrés de liberté est le nombre minimal de variables indépendantes qui décrivent le système.
+
+Avec $K$ liaisons holonomes indépendantes :
+
+$$n_\ell = 3N - K$$
+
+**Pendule à support mobile** (dans le plan). Points $A(x_1, x_2)$ et $P(x_3, x_4)$ : 4 coordonnées. Liaisons : $x_2 = 0$, $x_1 = x_A(t)$, et $(x_1 - x_3)^2 + (x_2 - x_4)^2 = \ell^2$. Donc $K = 3$ et $n_\ell = 1$.
+
+**Solide libre.** 3 coordonnées du centre de masse et 3 angles d'Euler : $n_\ell = 6$.
+
+> [!retenir]
+> Plus il y a de liaisons, moins il faut de variables.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = 'Pendule plan à support mobile : points $A(x_1, x_2)$ et $P(x_3, x_4)$. Liaisons : $x_2 = 0$, $x_1 = x_A(t)$ et $\|\overrightarrow{AP}\| = \ell$. Que vaut $n_\ell$ ?'
+answer = 1
+hint = '$n_\ell = (\text{nombre de coordonnées}) - K$.'
+explain = '4 coordonnées et $K = 3$ liaisons, donc $n_\ell = 4 - 3 = 1$. Un seul angle suffit.'
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = 'Pendule sphérique : un point relié à $O$ par une tige rigide de longueur $\ell$. Que vaut $n_\ell$ ?'
+answer = 2
+explain = '3 coordonnées et une liaison $x_1^2 + x_2^2 + x_3^2 = \ell^2$, donc $n_\ell = 2$ (les angles $\theta$ et $\varphi$).'
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Un solide libre dans l'espace. Que vaut $n_\ell$ ?'''
+answer = 6
+hint = 'Position du centre de masse, puis orientation.'
+explain = '''3 coordonnées pour le centre de masse et 3 angles d'Euler pour l'orientation : $n_\ell = 6$.'''
+
+[[concept]]
+id = '1-generalisees'
+label = 'Coordonnées généralisées $q_i$'
+sheet = '''
+Les coordonnées généralisées sont $n$ variables quelconques $q_1, \dots, q_n$ qui décrivent la configuration. On a toujours $n_\ell \le n \le 3N$.
+
+Deux stratégies :
+
+- $n = n_\ell$ : les liaisons sont « absorbées ». C'est le plus simple, mais on perd les forces de liaison.
+- $n \gt n_\ell$ : on garde certaines liaisons à part. Plus lourd, mais on peut calculer les réactions.
+
+**Pendule sphérique** ($r = \ell$ fixé, $q_1 = \theta$, $q_2 = \varphi$). Convention : $\theta$ est mesuré depuis l'axe $Oz$, et $\varphi$ depuis l'axe $Ox$ dans le plan $Oxy$ :
+
+$$x = \ell\sin\theta\cos\varphi, \qquad y = \ell\sin\theta\sin\varphi, \qquad z = \ell\cos\theta$$
+
+> [!piege]
+> $y$ contient $\sin\varphi$, pas $\cos\varphi$.
+
+**Autre convention.** Certains mesurent l'angle depuis le plan $Oxy$ (une latitude $\lambda = \pi/2 - \theta$). Les sinus et cosinus de cet angle s'échangent :
+
+$$x = \ell\cos\lambda\cos\varphi, \qquad y = \ell\cos\lambda\sin\varphi, \qquad z = \ell\sin\lambda$$
+
+> [!retenir]
+> La physique est la même. Toujours dire depuis quel axe on mesure chaque angle, puis vérifier sur un cas simple : avec $\theta = 0$ (depuis $Oz$), le point est sur l'axe $Oz$.
+'''
+annexe = '''
+**Calculer la tension de la tige du pendule sphérique.** On prend l'axe $Oz$ **vers le bas** : le pendule pend à $\theta = 0$. On note $F$ la tension, pour ne pas la confondre avec l'énergie cinétique $T$.
+
+**1. On garde $r$.** On prend $q = (r, \theta, \varphi)$, sans imposer $r = \ell$ tout de suite :
+
+$$T = \tfrac12 m\left(\dot r^2 + r^2\dot\theta^2 + r^2\sin^2\theta\,\dot\varphi^2\right), \qquad V = -mg\,r\cos\theta$$
+
+**2. La tension apparaît.** La tige tire la masse vers $O$ : $\vec F = -F\,\vec e_r$. Comme $r$ peut varier, un déplacement $\delta r$ n'est plus compatible avec la liaison. La tension travaille, et donne une force généralisée :
+
+$$\mathcal{Q}_r = \vec F\cdot\frac{\partial \vec r}{\partial r} = -F\,\vec e_r\cdot\vec e_r = -F$$
+
+Pour $\theta$ et $\varphi$, $\partial\vec r/\partial q$ est perpendiculaire à $\vec e_r$ : la tension disparaît de ces deux équations.
+
+**3. Équation de Lagrange en $r$.** Le poids est dans $L = T - V$, la tension à droite :
+
+$$\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial \dot r} - \frac{\partial L}{\partial r} = \mathcal{Q}_r
+            \quad\Longrightarrow\quad
+            m\ddot r - m r\left(\dot\theta^2 + \sin^2\theta\,\dot\varphi^2\right) - mg\cos\theta = -F$$
+
+**4. Seulement maintenant, on impose la liaison** : $r = \ell$, donc $\dot r = \ddot r = 0$.
+
+$$F = mg\cos\theta + m\ell\left(\dot\theta^2 + \sin^2\theta\,\dot\varphi^2\right) = \underbrace{mg\cos\theta}_{\text{poids selon la tige}} + \underbrace{\frac{mv^2}{\ell}}_{\text{fait tourner la masse}}$$
+
+La tige reprend la partie du poids dirigée selon elle, et fournit la force centripète qui fait tourner la masse.
+
+**Vérification.** Pendule simple ($\dot\varphi = 0$) : $F = mg\cos\theta + m\ell\dot\theta^2$. En bas, $F = mg + mv^2/\ell$ : plus que le poids.
+
+> [!retenir]
+> Méthode : garder la coordonnée que la liaison fixe, écrire son équation de Lagrange avec la réaction à droite, imposer la liaison à la fin. Les équations en $\theta$ et $\varphi$ sont les mêmes qu'avec $n = n_\ell$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Pendule sphérique, avec $r = \ell$, $q_1 = \theta$ mesuré depuis l'axe $Oz$, et $q_2 = \varphi$ mesuré depuis l'axe $Ox$ dans le plan $Oxy$. Que vaut $y$ ?'''
+options = [
+  '$\ell\sin\theta\sin\varphi$',
+  '$\ell\sin\theta\cos\varphi$',
+  '$\ell\cos\theta\sin\varphi$',
+  '$\ell\cos\varphi$',
+]
+answer = [1]
+explain = '''$x = \ell\sin\theta\cos\varphi$, $y = \ell\sin\theta\sin\varphi$, $z = \ell\cos\theta$. Le piège est de recopier le $\cos\varphi$ de $x$. Si on mesurait l'angle depuis le plan $Oxy$ (latitude $\lambda$), on aurait $y = \ell\cos\lambda\sin\varphi$ : même point, autre écriture.'''
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = 'Le nombre $n$ de coordonnées généralisées est toujours égal à $n_\ell$.'
+answer = false
+explain = 'On a seulement $n_\ell \le n \le 3N$. On peut garder des coordonnées en trop, par exemple pour calculer une force de liaison.'
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'Pour le pendule sphérique, pourquoi garder $r$ comme troisième coordonnée ($n \gt n_\ell$) ?'
+options = [
+  'Pour pouvoir calculer la tension de la tige',
+  '''Parce que c'est obligatoire''',
+  '''Pour avoir moins d'équations''',
+  'Parce que $r$ varie au cours du mouvement',
+]
+answer = [1]
+explain = '''Avec $n = n_\ell$, les réactions disparaissent des équations. En gardant $r$, l'équation en $r$ donne accès à la tension. [Voir l'annexe : le calcul →](#annexe)'''
+
+[[concept]]
+id = '1-configurations'
+label = 'Espace des configurations'
+sheet = '''
+Au lieu de dessiner $N$ courbes dans l'espace réel à 3 dimensions, on dessine **un seul point** qui bouge dans un espace à $n$ dimensions, de coordonnées $(q_1, \dots, q_n)$.
+
+**Exemple.** $P_1$ bouge sur l'axe $Ox$ : $P_1(x_1, 0, 0)$. $P_2$ bouge dans le plan $Oxy$ : $P_2(x_4, x_5, 0)$. On a 6 coordonnées et 3 liaisons, donc 3 degrés de liberté. Dans l'espace $(x_1, x_4, x_5)$, le système trace une seule courbe.
+
+> [!retenir]
+> Un système entier = un point qui se déplace.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Dans l'espace des configurations, un système à $n$ coordonnées généralisées est représenté par :'''
+options = [
+  'un point dans un espace à $n$ dimensions',
+  '''$n$ points dans l'espace réel''',
+  'une courbe dans $\mathbb{R}^3$',
+  'un point dans un espace à $2n$ dimensions',
+]
+answer = [1]
+explain = '''Un seul point, de coordonnées $(q_1, \dots, q_n)$. L'espace à $2n$ dimensions, c'est l'espace des **phases** (chapitre 3).'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''$P_1$ bouge sur l'axe $Ox$, $P_2$ dans le plan $Oxy$. Quelle est la dimension de l'espace des configurations ?'''
+answer = 3
+explain = '6 coordonnées et 3 liaisons ($x_2 = x_3 = 0$, $x_6 = 0$) : il reste $(x_1, x_4, x_5)$.'
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''L'espace des configurations contient les positions et les impulsions.'''
+answer = false
+explain = '''Il ne contient que les positions $q_i$. Positions et impulsions ensemble forment l'espace des phases.'''
+
+[[concept]]
+id = '1-lemmes'
+label = 'Lemmes 1 et 2 (Schwarz)'
+sheet = '''
+On part de $x_s = x_s(q_1, \dots, q_n, t)$. En dérivant par rapport au temps :
+
+$$\dot x_s = \sum_{i=1}^n \frac{\partial x_s}{\partial q_i}\,\dot q_i + \frac{\partial x_s}{\partial t}$$
+
+**Lemme 1** (« élimination des points ») : $\dot x_s$ est linéaire en $\dot q_j$, donc
+
+$$\frac{\partial \dot x_s}{\partial \dot q_j} = \frac{\partial x_s}{\partial q_j}$$
+
+**Lemme 2** (« permutation ») : on calcule les deux côtés, et le théorème de Schwarz donne
+
+$$\frac{\partial \dot x_s}{\partial q_j} = \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial x_s}{\partial q_j}\right)$$
+
+> [!retenir]
+> Ces deux lemmes sont les seuls outils de la démonstration des équations de Lagrange.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Que dit le lemme 1 ?'
+options = [
+  '$\dfrac{\partial \dot x_s}{\partial \dot q_j} = \dfrac{\partial x_s}{\partial q_j}$',
+  '$\dfrac{\partial \dot x_s}{\partial \dot q_j} = \dfrac{\partial \dot x_s}{\partial q_j}$',
+  '$\dfrac{\partial \dot x_s}{\partial q_j} = \dfrac{\mathrm{d}}{\mathrm{d}t}\dfrac{\partial x_s}{\partial q_j}$',
+  '$\dfrac{\partial \dot x_s}{\partial \dot q_j} = 0$',
+]
+answer = [1]
+explain = 'Lemme 1 : « on élimine les points ». La troisième proposition est le lemme 2.'
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Sur quoi repose le lemme 2 ?'
+options = [
+  'Le théorème de Schwarz',
+  'La linéarité de $\dot x_s$ en $\dot q_j$',
+  'Le principe fondamental de la dynamique',
+  'Le principe de moindre action',
+]
+answer = [1]
+explain = '''On échange l'ordre des dérivées croisées : c'est Schwarz. La linéarité en $\dot q_j$ sert au lemme 1.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = 'Le lemme 1 marche parce que $\dot x_s$ est linéaire en $\dot q_j$.'
+answer = true
+explain = '$\dot x_s = \sum_i \frac{\partial x_s}{\partial q_i}\dot q_i + \frac{\partial x_s}{\partial t}$ : le coefficient de $\dot q_j$ est $\partial x_s/\partial q_j$.'

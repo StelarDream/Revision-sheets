@@ -1,0 +1,205 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '6'            # sert à retenir l'historique du « Quiz du chapitre » : ne plus le changer
+kicker = 'Chapitre 6'
+title = 'Équation de Hamilton–Jacobi'
+
+[[concept]]
+id = '6-k-nul'
+label = '$K = 0$ : $Q$ et $P$ constants'
+sheet = '''
+On cherche une transformation canonique qui rend le nouvel hamiltonien nul. Alors :
+
+$$\dot Q_i = \frac{\partial K}{\partial P_i} = 0, \qquad \dot P_i = -\frac{\partial K}{\partial Q_i} = 0$$
+
+Toutes les nouvelles variables sont constantes : $P_i = \alpha_i$ et $Q_i = \beta_i$.
+
+> [!retenir]
+> Le mouvement devient trivial. Toute la difficulté passe dans la recherche de la fonction génératrice.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = 'Si le nouvel hamiltonien vaut $K = 0$, toutes les variables $Q_i$ et $P_i$ sont constantes.'
+answer = true
+explain = '$\dot Q_i = \partial K/\partial P_i = 0$ et $\dot P_i = -\partial K/\partial Q_i = 0$.'
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Pourquoi chercher une transformation qui donne $K = 0$ ?'
+options = [
+  'Le mouvement devient trivial dans les nouvelles variables',
+  '''Pour que l'énergie soit nulle''',
+  '''Parce que $H$ n'est pas conservé''',
+  'Pour supprimer les liaisons',
+]
+answer = [1]
+explain = '''Toute la difficulté passe dans la recherche de la fonction génératrice. L'énergie physique, elle, ne change pas.'''
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'Une fois $S$ trouvée, comment obtient-on $q(t)$ ?'
+options = [
+  'En inversant la relation $\beta = \partial S/\partial\alpha$',
+  'En résolvant Euler–Lagrange',
+  'En dérivant $K$',
+  '''C'est impossible''',
+]
+answer = [1]
+explain = '$Q = \beta = \partial S/\partial\alpha$ relie $q$, $t$ et les constantes. On inverse pour avoir $q(t)$.'
+
+[[concept]]
+id = '6-equation'
+label = 'Équation de Hamilton–Jacobi'
+sheet = '''
+On prend une génératrice de type 2, $S(q, P, t)$. Avec $p = \partial S/\partial q$ et $K = H + \partial S/\partial t = 0$ :
+
+$$\frac{\partial S}{\partial t} + H\left(q, \frac{\partial S}{\partial q}, t\right) = 0$$
+
+Pour une particule à 1D :
+
+$$\frac{\partial S}{\partial t} + \frac{1}{2m}\left(\frac{\partial S}{\partial q}\right)^2 + V(q) = 0$$
+
+Le long d'une trajectoire, $\mathrm{d}S/\mathrm{d}t = p\dot q - H = L$ : **$S$ est l'action**.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est l'équation de Hamilton–Jacobi pour une particule à une dimension ?'''
+options = [
+  '$\dfrac{\partial S}{\partial t} + \dfrac{1}{2m}\left(\dfrac{\partial S}{\partial q}\right)^2 + V(q) = 0$',
+  '$\dfrac{\partial S}{\partial t} - \dfrac{1}{2m}\left(\dfrac{\partial S}{\partial q}\right)^2 + V(q) = 0$',
+  '$\dfrac{\partial S}{\partial t} + \dfrac{1}{2m}\dfrac{\partial^2 S}{\partial q^2} + V(q) = 0$',
+  '$\dfrac{1}{2m}\left(\dfrac{\partial S}{\partial q}\right)^2 + V(q) = 0$',
+]
+answer = [1]
+explain = '$K = H + \partial S/\partial t = 0$, avec $p = \partial S/\partial q$ dans $H$. Le carré porte sur la dérivée première, pas une dérivée seconde.'
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Dans Hamilton–Jacobi, que vaut $p$ ?'
+options = [
+  '$\partial S/\partial q$',
+  '$\partial S/\partial t$',
+  '$\partial S/\partial P$',
+  '$-\partial S/\partial q$',
+]
+answer = [1]
+explain = '$S$ est une génératrice de type 2 : $p = \partial F_2/\partial q$.'
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Le long d'une trajectoire, $\dfrac{\mathrm{d}S}{\mathrm{d}t} = L$.'''
+answer = true
+explain = '''$\frac{\mathrm{d}S}{\mathrm{d}t} = \frac{\partial S}{\partial q}\dot q + \frac{\partial S}{\partial t} = p\dot q - H = L$. $S$ est donc l'action.'''
+
+[[concept]]
+id = '6-separation'
+label = 'Séparation $S = W - \alpha t$'
+sheet = '''
+Si $H$ ne dépend pas du temps, on pose $S = W(q) + F(t)$. L'équation devient
+
+$$\underbrace{F'(t)}_{\text{dépend de } t} + \underbrace{H\left(q, W'(q)\right)}_{\text{dépend de } q} = 0$$
+
+Les deux sont égaux à une même constante, donc $F(t) = -\alpha t$ et
+
+$$S(q, \alpha, t) = W(q, \alpha) - \alpha t, \qquad H(q, W') = \alpha = E$$
+
+Ensuite : $\beta = \partial S/\partial \alpha$, on inverse pour avoir $q(t)$, et $p = \partial S/\partial q$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Si $H$ ne dépend pas du temps, quelle forme cherche-t-on pour $S$ ?'
+options = [
+  '$S = W(q) - \alpha t$',
+  '$S = W(q)\,e^{-\alpha t}$',
+  '$S = \alpha\,t\,W(q)$',
+  '$S = W(q) + \alpha t^2$',
+]
+answer = [1]
+explain = '''Une somme d'une fonction de $q$ et d'une fonction de $t$. L'équation impose $F(t) = -\alpha t$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Que représente la constante de séparation $\alpha$ ?'
+options = [
+  '''L'énergie''',
+  'Le temps initial',
+  'Le moment cinétique',
+  'La phase',
+]
+answer = [1]
+explain = '''$H(q, W') = \alpha$ : c'est la valeur de l'hamiltonien, donc l'énergie.'''
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'Comment obtient-on la deuxième constante $\beta$ ?'
+options = [
+  '$\beta = \partial S/\partial\alpha$',
+  '$\beta = \partial S/\partial q$',
+  '$\beta = \partial S/\partial t$',
+  '$\beta = S(t = 0)$',
+]
+answer = [1]
+explain = '$\alpha$ joue le rôle de $P$, et $\beta = Q = \partial F_2/\partial P$.'
+
+[[concept]]
+id = '6-oscillateur'
+label = 'Oscillateur par Hamilton–Jacobi'
+sheet = '''
+$$\frac{1}{2m}W'^2 + \frac12 m\omega^2 q^2 = \alpha \quad\Rightarrow\quad W' = \sqrt{2m\alpha - m^2\omega^2 q^2}$$
+
+On dérive par rapport à $\alpha$ sous l'intégrale (pas besoin de calculer $W$) :
+
+$$\beta = \int \frac{m\,\mathrm{d}q}{\sqrt{2m\alpha - m^2\omega^2 q^2}} - t = \frac{1}{\omega}\arcsin\left(q\,\omega\sqrt{\frac{m}{2\alpha}}\right) - t$$
+
+On inverse :
+
+$$q(t) = \sqrt{\frac{2\alpha}{m\omega^2}}\,\sin\big(\omega(t + \beta)\big), \qquad p(t) = \sqrt{2m\alpha}\,\cos\big(\omega(t + \beta)\big)$$
+
+> [!retenir]
+> $\alpha$ est l'énergie, $\beta$ est un décalage en temps.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Oscillateur : que vaut $W'(q)$ ?'''
+options = [
+  '$\sqrt{2m\alpha - m^2\omega^2 q^2}$',
+  '$\sqrt{2m\alpha + m^2\omega^2 q^2}$',
+  '$\sqrt{2\alpha - \omega^2 q^2}$',
+  '$2m\alpha - m^2\omega^2 q^2$',
+]
+answer = [1]
+explain = '''$\frac{1}{2m}W'^2 + \frac12 m\omega^2 q^2 = \alpha$. On multiplie par $2m$ et on prend la racine.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Quelle est l'amplitude du mouvement $q(t)$ ?'''
+options = [
+  '$\sqrt{\dfrac{2\alpha}{m\omega^2}}$',
+  '$\sqrt{2m\alpha}$',
+  '$\alpha/\omega$',
+  '$\sqrt{\alpha/m}$',
+]
+answer = [1]
+explain = '''$q(t) = \sqrt{\frac{2\alpha}{m\omega^2}}\sin\big(\omega(t + \beta)\big)$. $\sqrt{2m\alpha}$ est l'amplitude de $p(t)$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''$m = 1$ kg, $\omega = 2$ rad/s et $\alpha = 8$ J. Quelle est l'amplitude de $q(t)$, en mètres ?'''
+answer = 2
+hint = '''Utilise l'amplitude de la question précédente.'''
+explain = '$\sqrt{2\alpha/(m\omega^2)} = \sqrt{16/4} = 2$ m.'
