@@ -58,9 +58,6 @@ export function renderBuilder() {
     FILTERS.map(function (f) {
       return '<label class="chip" data-filter="' + f.key + '"><input type="checkbox"> <span>' + f.label() + '</span> <span class="n"></span></label>';
     }).join('') + '</div></div>';
-  // Historique des quiz sur mesure (fermé par défaut) : clic sur une barre → détail → « Refaire ce test »
-  if (crec && crec.attempts) h += '<details class="qz-sec bld-hist" id="bld-hist"><summary class="qz-h4">Historique · ' + crec.attempts + ' quiz' +
-    ' · dernier ' + icon(tier(crec.last)) + ' ' + pct(crec.last) + '</summary>' + histBlock('custom', crec.history, false) + '</details>';
   chapters.forEach(function (ch) {
     h += '<fieldset class="bld-ch"><legend><label class="bld-row"><input type="checkbox" data-ch="' + ch.dataset.chap + '"> ' +
       ch.querySelector('.kicker').textContent + ' · ' + ch.querySelector('.chapter-title').textContent + '</label></legend>';
@@ -73,9 +70,11 @@ export function renderBuilder() {
     });
     h += '</fieldset>';
   });
-  h += '<div class="bld-foot"><span id="bld-count"></span><button type="button" class="qz-btn primary" id="bld-go">Préparer le quiz</button></div>';
+  h += '<div class="bld-foot"><span id="bld-count"></span><div class="bld-acts">' +
+    (crec && crec.attempts ? '<button type="button" class="qz-btn" id="bld-hist">Historique (' + crec.attempts + ')</button>' : '') +
+    '<button type="button" class="qz-btn primary" id="bld-go">Préparer le quiz</button></div></div>';
   zoomBody.innerHTML = h; zoomBody.scrollTop = 0;
-  if ($('bld-hist')) wireHist($('bld-hist'), 'custom', crec.history);
+  if ($('bld-hist')) $('bld-hist').addEventListener('click', renderCustomHistory);
 
   function boxes() { return arr(zoomBody.querySelectorAll('input[value]')); }
   function sync() {
@@ -148,4 +147,19 @@ export function renderBuilder() {
     startQuiz('custom', nodes, true);
   });
   sync();
+}
+
+// Historique des quiz sur mesure, dans le panneau (comme « Prêt ? ») :
+// clic sur une barre → détail → « Refaire ce test » ; « ← Composer » revient au composeur.
+export function renderCustomHistory() {
+  var crec = S.qstore.custom;
+  $('zoom-kicker').textContent = 'Quiz sur mesure';
+  $('zoom-title').textContent = 'Historique';
+  zoomBody.innerHTML = '<div id="bld-histview"><button type="button" class="qz-btn small" id="bh-back">← Composer</button>' +
+    '<p class="hist-note bh-sum">' + crec.attempts + ' quiz sur mesure · meilleur ' + icon(tier(crec.best)) + ' ' + pct(crec.best) +
+    ' · dernier ' + icon(tier(crec.last)) + ' ' + pct(crec.last) + '</p>' + histBlock('custom', crec.history, false) + '</div>';
+  zoomBody.scrollTop = 0;
+  wireHist($('bld-histview'), 'custom', crec.history);
+  $('bh-back').addEventListener('click', renderBuilder);
+  $('bh-back').focus();
 }

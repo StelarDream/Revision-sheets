@@ -8,7 +8,7 @@ import { histBlock, wireHist } from './history.js';
 import { examLive } from './live.js';
 import { SH_COLS, effective, orderNodes, prep, shapeOf, shuffleOptions } from './prep.js';
 import { beginRun, startQuiz } from './run.js';
-import { renderBuilder } from '../ui/builder.js';
+import { renderBuilder, renderCustomHistory } from '../ui/builder.js';
 import { zoomBody } from '../ui/zoom.js';
 
 export function renderReady() {
@@ -87,7 +87,7 @@ export function renderReady() {
   if ($('rd-hist')) wireHist($('rd-hist'), S.run.key, rh);
   if ($('rd-back')) $('rd-back').addEventListener('click', function () {
     var b = S.run.back; $('zoom-kicker').textContent = b.head.k; $('zoom-title').innerHTML = b.head.t;
-    if (b.builder) { S.run = null; renderBuilder(); return; }
+    if (b.builder) { S.run = null; if (b.builder === 'history') renderCustomHistory(); else renderBuilder(); return; }
     startQuiz(b.key, b.base, b.chapter);
   });
   if ($('qz-edit')) $('qz-edit').addEventListener('click', function () { S.run = null; renderBuilder(); });

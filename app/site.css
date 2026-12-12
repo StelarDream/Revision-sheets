@@ -138,5 +138,6 @@ body.loading main {
 .timeline { grid-template-columns: repeat(var(--nch, 7), var(--col)); }
 .page > header { max-width: calc(var(--nch, 7) * var(--col) + (var(--nch, 7) - 1) * var(--gap)); }
 
-/* « Composer un quiz » : historique repliable en haut */
-.bld-hist { margin: 4px 0 14px; }
+/* « Composer un quiz » : boutons du bas et vue Historique */
+.bld-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.bh-sum { margin: 14px 0 4px; }

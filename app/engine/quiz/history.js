@@ -85,7 +85,8 @@ export function redo(a, key) {
   var cfg = Object.assign({}, PREP_DEF, a.cfg || {}, { mode: a.mode });
   var head = { k: $('zoom-kicker').textContent, t: $('zoom-title').innerHTML };
   // « ← Retour » : vers l'écran d'où vient la tentative (« Prêt ? » d'un test, ou « Composer un quiz »)
-  var back = S.run ? { key: S.run.key, base: S.run.base, chapter: S.run.chapter, head: head } : (S.mode === 'builder' ? { builder: true, head: head } : null);
+  var back = S.run ? { key: S.run.key, base: S.run.base, chapter: S.run.chapter, head: head } : (S.mode === 'builder' ? { builder: $('bld-histview') ? 'history' : 'builder', head: head } : null);
+  if (key === 'custom') $('zoom-title').textContent = 'Quiz sur mesure';
   startQuiz(key, nodes, key !== nodes[0].closest('.concept').dataset.id);
   S.run.preset = cfg; S.run.presetFrom = a; S.run.back = back;
   renderReady();
