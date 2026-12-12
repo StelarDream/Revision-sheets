@@ -11,7 +11,7 @@ import { allConcepts } from './ui/timeline.js';
 import { backdrop, close, open, openSuite, setStatus, showTab, step, zoom, zoomBody } from './ui/zoom.js';
 
 export function bindEvents() {
-  
+
   // ---------------------------------------------------------------
   //  Événements
   // ---------------------------------------------------------------

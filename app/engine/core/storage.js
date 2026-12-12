@@ -25,11 +25,11 @@ export const AKEY = NS + 'tentatives';
 
 export function load(k) { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } }
 
-export function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+export function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
 
 export const OKEY = NS + 'reglages';
 
-export function osave() { put(OKEY, S.opts); try { localStorage.setItem('rev:theme', S.opts.theme || 'system'); } catch (e) {} }
+export function osave() { put(OKEY, S.opts); try { localStorage.setItem('rev:theme', S.opts.theme || 'system'); } catch (e) { } }
 
 export function save() { put(KEY, S.store); }
 

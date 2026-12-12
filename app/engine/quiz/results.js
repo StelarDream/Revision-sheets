@@ -16,9 +16,9 @@ export function renderResults() {
   refresh();
 
   var h = '<div class="qz-result"><div class="qz-score" data-tier="' + tier(score) + '">' + icon(tier(score)) + ' ' + pct(score) + '</div>' +
-          '<div class="qz-sub">' + short(total) + ' / ' + S.run.qs.length + ' pts · tentative n°' + rec.attempts +
-          (wasBest !== null ? ' · meilleur avant : ' + pct(wasBest) : '') + ' · ⏱ ' + clock(S.run.elapsed || 0) +
-          (S.run.timeUp ? ' · temps écoulé' : (S.run.abandoned ? ' · quiz abandonné' : '')) + '</div></div>';
+    '<div class="qz-sub">' + short(total) + ' / ' + S.run.qs.length + ' pts · tentative n°' + rec.attempts +
+    (wasBest !== null ? ' · meilleur avant : ' + pct(wasBest) : '') + ' · ⏱ ' + clock(S.run.elapsed || 0) +
+    (S.run.timeUp ? ' · temps écoulé' : (S.run.abandoned ? ' · quiz abandonné' : '')) + '</div></div>';
 
   // Progression : les dernières tentatives (score en barres, temps dessous)
   var hist = rec.history || [];
@@ -27,20 +27,20 @@ export function renderResults() {
     var prev = hist[hist.length - 2];
     var dt = Math.round((S.run.elapsed || 0) - prev.t);
     h += '<div class="hist-note">Par rapport à la fois précédente : ' + (score >= prev.s ? '+' : '') + Math.round(100 * (score - prev.s)) + ' points de %' +
-         (Math.abs(dt) >= 1 ? ', ' + clock(Math.abs(dt)) + (dt < 0 ? ' plus vite' : ' plus lent') : '') + '.</div></details>';
+      (Math.abs(dt) >= 1 ? ', ' + clock(Math.abs(dt)) + (dt < 0 ? ' plus vite' : ' plus lent') : '') + '.</div></details>';
   }
 
   var A = R.attempt;
   if (S.run.chapter) {
     var so = setting('sortBy', 'weak');
     h += '<details class="qz-sec" open><summary class="qz-h4">Par concept</summary><div class="qz-sortrow"><span>Trier :</span><div class="seg small" role="group" aria-label="Trier">' +
-         '<button type="button" data-sort="weak" aria-pressed="' + (so === 'weak') + '">Plus faible d\'abord</button>' +
-         '<button type="button" data-sort="strong" aria-pressed="' + (so === 'strong') + '">Plus fort d\'abord</button>' +
-         '<button type="button" data-sort="course" aria-pressed="' + (so === 'course') + '">Ordre du cours</button></div></div>' +
-         '<div id="qz-tree"></div></details>';
+      '<button type="button" data-sort="weak" aria-pressed="' + (so === 'weak') + '">Plus faible d\'abord</button>' +
+      '<button type="button" data-sort="strong" aria-pressed="' + (so === 'strong') + '">Plus fort d\'abord</button>' +
+      '<button type="button" data-sort="course" aria-pressed="' + (so === 'course') + '">Ordre du cours</button></div></div>' +
+      '<div id="qz-tree"></div></details>';
   } else {
     h += '<details class="qz-sec" open><summary class="qz-h4">Par question (' + S.run.qs.length + ')</summary>' +
-         suggLine(S.current.dataset.id, score) + qList(A.qs) + '</details>';
+      suggLine(S.current.dataset.id, score) + qList(A.qs) + '</details>';
   }
 
   // « Suivant » : concept suivant sur la frise, ou chapitre suivant pour un quiz de chapitre
@@ -50,10 +50,10 @@ export function renderResults() {
   else { nextEl = allConcepts[allConcepts.indexOf(S.current) + 1] || null; }
   var hasNext = !!(nextEl || nextCh);
   h += '<div class="qz-actions">' + (!S.run.chapter ? '<button type="button" class="qz-btn" id="qz-back">Revoir la fiche</button>' : '') +
-       (isCustom ? '<button type="button" class="qz-btn" id="qz-edit2">Modifier la sélection</button>' : '') +
-       '<button type="button" class="qz-btn' + (hasNext ? '' : ' primary') + '" id="qz-again">Recommencer</button>' +
-       (hasNext ? '<button type="button" class="qz-btn primary" id="qz-nextq">' + (nextCh ? 'Chapitre suivant →' : 'Suivant →') + '</button>' : '') +
-       '</div>';
+    (isCustom ? '<button type="button" class="qz-btn" id="qz-edit2">Modifier la sélection</button>' : '') +
+    '<button type="button" class="qz-btn' + (hasNext ? '' : ' primary') + '" id="qz-again">Recommencer</button>' +
+    (hasNext ? '<button type="button" class="qz-btn primary" id="qz-nextq">' + (nextCh ? 'Chapitre suivant →' : 'Suivant →') + '</button>' : '') +
+    '</div>';
   if (nextEl) h += '<div class="qz-nextinfo">Ensuite : ' + nextEl.querySelector('.open').innerHTML + '</div>';
   else if (nextCh) h += '<div class="qz-nextinfo">Ensuite : ' + nextCh.querySelector('.chapter-title').textContent + '</div>';
   zoomBody.innerHTML = h;

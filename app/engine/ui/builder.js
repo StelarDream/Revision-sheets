@@ -60,13 +60,13 @@ export function renderBuilder() {
   if (crec && crec.attempts) h += '<div class="bld-last">Dernier quiz sur mesure : ' + icon(tier(crec.last)) + ' ' + pct(crec.last) + '</div>';
   chapters.forEach(function (ch) {
     h += '<fieldset class="bld-ch"><legend><label class="bld-row"><input type="checkbox" data-ch="' + ch.dataset.chap + '"> ' +
-         ch.querySelector('.kicker').textContent + ' · ' + ch.querySelector('.chapter-title').textContent + '</label></legend>';
+      ch.querySelector('.kicker').textContent + ' · ' + ch.querySelector('.chapter-title').textContent + '</label></legend>';
     arr(ch.querySelectorAll('.concept')).forEach(function (el) {
       var id = el.dataset.id, rec = S.qstore[id], st = S.store[id];
       var meta = (st === 'done' ? 'Compris' : st === 'review' ? 'À revoir' : '') +
-                 (rec && rec.attempts ? (st ? ' · ' : '') + refName() + ' ' + icon(tier(refScore(rec))) + ' ' + pct(refScore(rec)) : '');
+        (rec && rec.attempts ? (st ? ' · ' : '') + refName() + ' ' + icon(tier(refScore(rec))) + ' ' + pct(refScore(rec)) : '');
       h += '<label class="bld-row"><input type="checkbox" value="' + id + '"' + (sel.indexOf(id) >= 0 ? ' checked' : '') + '> <span>' +
-           el.querySelector('.open').innerHTML + '</span><span class="meta">' + meta + '</span></label>';
+        el.querySelector('.open').innerHTML + '</span><span class="meta">' + meta + '</span></label>';
     });
     h += '</fieldset>';
   });

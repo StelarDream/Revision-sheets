@@ -16,9 +16,9 @@ export function histChart(hist, markLast) {
   hist.forEach(function (x, k) {
     var d = new Date(x.d).toLocaleDateString('fr-FR');
     h += '<button type="button" class="hcol" data-i="' + k + '" aria-pressed="false" aria-label="' + d + ', ' + pct(x.s) + ', ' + clock(x.t) + (x.x ? ', examen' : '') + '">' +
-         '<span class="hb' + (markLast && k === hist.length - 1 ? ' now' : '') + (x.x ? ' ex' : '') + '" data-tier="' + tier(x.s) + '" style="height:' + Math.max(3, Math.round(100 * x.s)) + '%">' +
-         '<span class="hp">' + Math.round(100 * x.s) + '</span></span>' +
-         '<span class="ht">' + clock(x.t) + '</span><span class="hx">' + (x.x ? CAP_ICON : '') + '</span></button>';
+      '<span class="hb' + (markLast && k === hist.length - 1 ? ' now' : '') + (x.x ? ' ex' : '') + '" data-tier="' + tier(x.s) + '" style="height:' + Math.max(3, Math.round(100 * x.s)) + '%">' +
+      '<span class="hp">' + Math.round(100 * x.s) + '</span></span>' +
+      '<span class="ht">' + clock(x.t) + '</span><span class="hx">' + (x.x ? CAP_ICON : '') + '</span></button>';
   });
   return h + '</div></div><div class="hist-legend">' + CAP_ICON + ' Mode examen · clique une barre pour voir le détail</div><div class="hist-detail" hidden></div>';
 }
@@ -28,8 +28,8 @@ export function histBlock(key, hist, markLast) {
   if (hist.length === 1 && !markLast) {
     var x = hist[0];
     return '<div class="qz-result small"><div class="qz-score" data-tier="' + tier(x.s) + '">' + icon(tier(x.s)) + ' ' + pct(x.s) + '</div>' +
-           '<div class="qz-sub">' + new Date(x.d).toLocaleDateString('fr-FR') + ' · ⏱ ' + clock(x.t) + (x.x ? ' · examen' : '') + '</div>' +
-           '<button type="button" class="qz-btn small hist-one" data-i="0">Voir le détail</button></div><div class="hist-detail" hidden></div>';
+      '<div class="qz-sub">' + new Date(x.d).toLocaleDateString('fr-FR') + ' · ⏱ ' + clock(x.t) + (x.x ? ' · examen' : '') + '</div>' +
+      '<button type="button" class="qz-btn small hist-one" data-i="0">Voir le détail</button></div><div class="hist-detail" hidden></div>';
   }
   return histChart(hist, markLast);
 }
@@ -61,8 +61,8 @@ export function attemptView(key, e) {
   var c = a.cfg || {}, flags = Object.keys(CFG_LABEL).filter(function (k) { return c[k]; }).map(function (k) { return CFG_LABEL[k]; });
   var from = own ? '' : ' · extrait de : ' + attemptName(a.key);
   var h = '<div class="hd-head"><b>' + new Date(a.d).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' }) + '</b> · ' + (a.mode === 'exam' ? 'Examen' : 'Quiz') +
-          ' · ' + icon(tier(e.s)) + ' ' + pct(e.s) + ' · ⏱ ' + clock(e.t) + (a.ab ? ' · abandonné' : '') + from +
-          (flags.length ? '<div class="hd-flags">' + flags.join(' · ') + '</div>' : '') + '</div>';
+    ' · ' + icon(tier(e.s)) + ' ' + pct(e.s) + ' · ⏱ ' + clock(e.t) + (a.ab ? ' · abandonné' : '') + from +
+    (flags.length ? '<div class="hd-flags">' + flags.join(' · ') + '</div>' : '') + '</div>';
   var multi = qs.some(function (q) { var n = qnode(q.id); return n && n.closest('.concept') !== qnode(qs[0].id).closest('.concept'); });
   h += multi ? conceptTree({ qs: qs }, 'course') : qList(qs);
   h += '<div class="hd-go"><button type="button" class="qz-btn primary redo" data-a="' + a.id + '" data-k="' + key + '">' + (own ? 'Refaire ce test' : 'Refaire ces questions') + '</button></div>';

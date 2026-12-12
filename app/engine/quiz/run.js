@@ -43,8 +43,10 @@ export function freshState(n) { return n.map(function () { return { wrong: [], f
 export function startQuiz(key, nodes, chapterMode, skipReady, cfgOver) {
   var prevHead = S.run && S.run.key === key ? S.run.head : null;
   if (prevHead) { $('zoom-kicker').textContent = prevHead.k; $('zoom-title').innerHTML = prevHead.t; }
-  S.run = { key: key, base: nodes, qs: nodes, i: 0, chapter: chapterMode, noLook: false, started: false,
-          elapsed: 0, t0: null, st: freshState(nodes) };
+  S.run = {
+    key: key, base: nodes, qs: nodes, i: 0, chapter: chapterMode, noLook: false, started: false,
+    elapsed: 0, t0: null, st: freshState(nodes)
+  };
   if (skipReady) beginRun(cfgOver); else renderQ();
 }
 
@@ -67,10 +69,14 @@ export function recordRun(r) {
   var total = runPts(r), score = r.qs.length ? total / r.qs.length : 0;
   buildViews();
   var prev = S.qstore[r.key], wasBest = prev ? prev.best : null;
-  var a = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), d: Date.now(), key: r.key,
+  var a = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), d: Date.now(), key: r.key,
     mode: r.noLook ? 'exam' : 'quiz', t: Math.round(r.elapsed || 0), ab: r.abandoned ? 1 : 0, cfg: r.cfg || null,
-    qs: r.qs.map(function (n, k) { var x = r.st[k];
-      return { id: n.dataset.qid, wr: (x.koOpts.length ? x.koOpts : x.wrong).slice(), gv: x.given === undefined ? null : x.given, s: x.skipped ? 1 : 0, p: Math.round(x.pts * 1e4) / 1e4, h: x.hint ? 1 : 0, w: x.wrong.length + x.koOpts.length, g: x.gaveUp ? 1 : 0, f: x.done ? 1 : 0 }; }) };
+    qs: r.qs.map(function (n, k) {
+      var x = r.st[k];
+      return { id: n.dataset.qid, wr: (x.koOpts.length ? x.koOpts : x.wrong).slice(), gv: x.given === undefined ? null : x.given, s: x.skipped ? 1 : 0, p: Math.round(x.pts * 1e4) / 1e4, h: x.hint ? 1 : 0, w: x.wrong.length + x.koOpts.length, g: x.gaveUp ? 1 : 0, f: x.done ? 1 : 0 };
+    })
+  };
   S.log.attempts.push(a); prune(); qsave();
   r.recorded = { total: total, score: score, rec: S.qstore[r.key], wasBest: wasBest, attempt: a };
   return r.recorded;
@@ -96,12 +102,16 @@ export function discardRun() {
 
 export function askAbandon() {
   if (S.run.noLook) {
-    showModal({ title: 'Abandonner l\'examen ?',
+    showModal({
+      title: 'Abandonner l\'examen ?',
       html: '<p>Les questions restantes comptent 0.</p><p>Ton score sera enregistré.</p>',
-      buttons: [{ label: 'Continuer', cls: 'primary' }, { label: 'Abandonner', cls: 'danger', onClick: abandonRun }] });
+      buttons: [{ label: 'Continuer', cls: 'primary' }, { label: 'Abandonner', cls: 'danger', onClick: abandonRun }]
+    });
   } else {
-    showModal({ title: 'Quitter sans enregistrer ?',
+    showModal({
+      title: 'Quitter sans enregistrer ?',
       html: '<p>Cette tentative ne sera pas gardée.</p><p>Tu reviendras à l\'écran « Prêt ? ».</p>',
-      buttons: [{ label: 'Continuer', cls: 'primary' }, { label: 'Quitter sans enregistrer', cls: 'danger', onClick: discardRun }] });
+      buttons: [{ label: 'Continuer', cls: 'primary' }, { label: 'Quitter sans enregistrer', cls: 'danger', onClick: discardRun }]
+    });
   }
 }

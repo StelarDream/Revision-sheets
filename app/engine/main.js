@@ -17,7 +17,7 @@ export function start() {
   S.viewsDirty = true;
   S.paused = {};
   S.opts = load(OKEY);
-  try { S.opts.theme = localStorage.getItem('rev:theme') || S.opts.theme; } catch (e) {}
+  try { S.opts.theme = localStorage.getItem('rev:theme') || S.opts.theme; } catch (e) { }
   S.GROUPS = null;
   S.current = null;
   S.opener = null;

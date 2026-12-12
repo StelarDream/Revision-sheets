@@ -36,7 +36,7 @@ export const SH_COLS = ['Dans l\'ordre', 'Dans le concept', 'Dans le chapitre', 
 // valeurs : q 1 = dans le concept, 2 = dans le chapitre, 3 = partout ; c 1 = dans le chapitre, 2 = partout ; h 1 = partout
 export function shuffleOptions(shp) {
   var mQ = shp.some(function (h) { return h.some(function (a) { return a.length > 1; }); }),
-      mC = shp.some(function (h) { return h.length > 1; }), mH = shp.length > 1;
+    mC = shp.some(function (h) { return h.length > 1; }), mH = shp.length > 1;
   var o = { q: { 0: 0 }, c: { 0: 0 }, h: { 0: 0 } };
   if (mQ) o.q[1] = (!mH && !mC) ? 3 : 1;
   if (mC) { o.q[2] = mH ? 2 : 3; o.c[1] = mH ? 2 : 3; }

@@ -39,7 +39,7 @@ export function qList(qs) {
     var node = qnode(q.id); if (!node) return '';
     var qt = q.f ? (q.p >= 0.999 ? 'gold' : (q.p > 0 ? 'mid' : 'low')) : 'low';
     return '<details class="qt-q"><summary><span class="qt-n">' + (k + 1) + '.</span><span class="qt-txt">' + part(node, 'q-text') + '</span>' +
-           '<span class="pts" data-tier="' + qt + '">' + (q.f ? fmtPts(q.p) : '—') + '</span></summary><div class="qt-body">' + qDetail(q, node) + '</div></details>';
+      '<span class="pts" data-tier="' + qt + '">' + (q.f ? fmtPts(q.p) : '—') + '</span></summary><div class="qt-body">' + qDetail(q, node) + '</div></details>';
   }).join('') + '</div>';
 }
 
@@ -90,8 +90,8 @@ export function conceptTree(A, so) {
   return rows.map(function (r) {
     var sg = suggestion(r.id, r.sc);
     return '<details class="qt-c"><summary><span class="qt-txt">' + r.el.querySelector('.open').innerHTML + '</span>' +
-           '<span class="pts" data-tier="' + tier(r.sc) + '">' + icon(tier(r.sc)) + ' ' + pct(r.sc) + '</span></summary>' +
-           suggLine(r.id, r.sc) +
-           qList(r.qs) + '</details>';
+      '<span class="pts" data-tier="' + tier(r.sc) + '">' + icon(tier(r.sc)) + ' ' + pct(r.sc) + '</span></summary>' +
+      suggLine(r.id, r.sc) +
+      qList(r.qs) + '</details>';
   }).join('');
 }

@@ -21,8 +21,8 @@ export function tick() {
 }
 
 export const CHEER = ['Une question à la fois.', 'Tu gères !', 'Lis bien l\'énoncé, tout est dedans.', 'Pas à pas.', 'Respire, tu connais ça.',
-             'Fais confiance à ton raisonnement.', 'Chaque question compte, mais pas plus qu\'une.', 'Tranquille, tu avances bien.',
-             'Pose les choses avant de calculer.', 'Tu t\'es entraîné pour ça.'];
+  'Fais confiance à ton raisonnement.', 'Chaque question compte, mais pas plus qu\'une.', 'Tranquille, tu avances bien.',
+  'Pose les choses avant de calculer.', 'Tu t\'es entraîné pour ça.'];
 
 // Titre du bandeau : le chapitre (ou le test complet / sur mesure)
 export function runTitle() {

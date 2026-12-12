@@ -36,11 +36,11 @@ export function renderQ() {
   var node = S.run.qs[S.run.i], info = qInfo(node), st = S.run.st[S.run.i];
   var C = S.run.cfg || {};
   var h = '<div class="qz-head"><span>' + (C.hideProg ? '' : 'Question ' + (S.run.i + 1) + ' / ' + S.run.qs.length +
-          ' · <span class="qz-live" id="qz-live">' + short(runPts(S.run)) + ' pt</span>') +
-          '</span>' +
-          '<span class="qz-head-right"><span class="qz-type">' + TYPE_LABEL[info.type] + '</span>' +
-          '<button type="button" class="qz-abandon" id="qz-abandon">' + (S.run.noLook ? 'Abandonner (le reste compte 0)' : 'Quitter sans enregistrer') + '</button></span></div>' +
-          (C.hideProg ? '' : '<div class="qz-track"><span style="width:' + Math.round(100 * S.run.i / S.run.qs.length) + '%"></span></div>');
+    ' · <span class="qz-live" id="qz-live">' + short(runPts(S.run)) + ' pt</span>') +
+    '</span>' +
+    '<span class="qz-head-right"><span class="qz-type">' + TYPE_LABEL[info.type] + '</span>' +
+    '<button type="button" class="qz-abandon" id="qz-abandon">' + (S.run.noLook ? 'Abandonner (le reste compte 0)' : 'Quitter sans enregistrer') + '</button></span></div>' +
+    (C.hideProg ? '' : '<div class="qz-track"><span style="width:' + Math.round(100 * S.run.i / S.run.qs.length) + '%"></span></div>');
   if (C.hideNames) $('zoom-title').textContent = CHEER[(S.run.i * 7 + S.run.qs.length) % CHEER.length];
   else $('zoom-title').innerHTML = node.closest('.concept').querySelector('.open').innerHTML;
   h += '<div class="qz-text">' + part(node, 'q-text') + '</div>';
@@ -56,10 +56,10 @@ export function renderQ() {
     h += '</div>';
   } else if (info.type === 'tf') {
     h += '<div class="qz-opts qz-tf" role="group"><button type="button" class="qz-opt" data-k="true" aria-pressed="false">Vrai</button>' +
-         '<button type="button" class="qz-opt" data-k="false" aria-pressed="false">Faux</button></div>';
+      '<button type="button" class="qz-opt" data-k="false" aria-pressed="false">Faux</button></div>';
   } else {
     h += '<div class="qz-input-row"><input class="qz-input" id="qz-input" type="text" autocomplete="off" spellcheck="false" aria-label="Ta réponse"' +
-         ' placeholder="' + (info.type === 'numeric' ? 'Un nombre ou une expression : -2, 1/3, sqrt(2)…' : 'Ta réponse') + '"></div>';
+      ' placeholder="' + (info.type === 'numeric' ? 'Un nombre ou une expression : -2, 1/3, sqrt(2)…' : 'Ta réponse') + '"></div>';
     if (info.type === 'numeric') h += '<div class="qz-note">Accepté : <code>1/3</code>, <code>2*pi</code>, <code>sqrt(2)</code>, <code>3e-4</code>, virgule ou point.</div>';
   }
   var hint = part(node, 'q-hint');
@@ -107,7 +107,7 @@ export function renderActions(info, st) {
   if (!st.done) {
     var C2 = S.run.cfg || {};
     h += '<span class="qz-left">' + (part(info.node, 'q-hint') && !st.hint && !C2.noHint ? '<button type="button" class="qz-btn" id="qz-hintb">Indice (' + hintLabel() + ')</button>' : '') +
-         '<button type="button" class="qz-btn" id="qz-giveup">' + (C2.noAns ? 'Passer (0 pt)' : 'Voir la réponse (0 pt)') + '</button></span>';
+      '<button type="button" class="qz-btn" id="qz-giveup">' + (C2.noAns ? 'Passer (0 pt)' : 'Voir la réponse (0 pt)') + '</button></span>';
     h += '<button type="button" class="qz-btn primary" id="qz-submit" disabled>Valider</button>';
   } else {
     h += '<span class="qz-pts" id="qz-pts" data-tier="' + qTier(st) + '" role="status" aria-label="Points gagnés : ' + fmtPts(st.pts) + '">+' + fmtPts(0) + '</span>';

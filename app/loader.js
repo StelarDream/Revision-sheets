@@ -185,8 +185,8 @@ async function pickerPage() {
       const concepts = chapters.flatMap(c => c.concept || []);
       const nq = concepts.reduce((n, c) => n + (c.question || []).length, 0);
       let prog = {}, att = [];
-      try { prog = JSON.parse(localStorage.getItem('rev:' + subject.id + ':progression') || '{}') || {}; } catch (e) {}
-      try { att = (JSON.parse(localStorage.getItem('rev:' + subject.id + ':tentatives') || '{}') || {}).attempts || []; } catch (e) {}
+      try { prog = JSON.parse(localStorage.getItem('rev:' + subject.id + ':progression') || '{}') || {}; } catch (e) { }
+      try { att = (JSON.parse(localStorage.getItem('rev:' + subject.id + ':tentatives') || '{}') || {}).attempts || []; } catch (e) { }
       const done = concepts.filter(c => prog[c.id] === 'done').length;
       const review = concepts.filter(c => prog[c.id] === 'review').length;
       const last = att.length ? new Date(att[att.length - 1].d).toLocaleDateString('fr-FR') : null;

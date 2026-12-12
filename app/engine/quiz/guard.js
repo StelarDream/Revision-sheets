@@ -12,13 +12,17 @@ export function locked() { return S.run && S.run.noLook && S.run.started && S.ru
 export function guard(action) {
   if (!locked()) { action(); return; }
   if (S.modalState && S.modalState.kind === 'leave') { S.modalState.pending = action; return; }   // garder la dernière action demandée
-  showModal({ kind: 'leave', pending: action, title: 'Quitter l\'examen ?',
+  showModal({
+    kind: 'leave', pending: action, title: 'Quitter l\'examen ?',
     html: '<p>En mode examen, les questions restantes comptent 0.</p>',
     buttons: [
       { label: 'Rester', cls: 'primary' },
-      { label: 'Quitter', cls: 'danger', onClick: function (st) {
+      {
+        label: 'Quitter', cls: 'danger', onClick: function (st) {
           S.run.abandoned = true; S.run.i = S.run.qs.length; recordRun(S.run); S.run = null; examLive(false); refresh();
           st.pending();
-        } }
-    ] });
+        }
+      }
+    ]
+  });
 }

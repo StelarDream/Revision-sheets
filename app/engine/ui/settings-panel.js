@@ -31,26 +31,27 @@ export function renderSettings() {
   zoomBody.innerHTML =
     '<div class="set-row"><span class="lbl">Thème</span>' + seg('theme', th, [['system', 'Système'], ['light', 'Clair'], ['dark', 'Sombre']]) + '</div>' +
     '<div class="set-row"><span class="lbl">Seuil de réussite<span class="sub">En dessous : ✗.</span></span>' +
-      '<span class="rng"><input type="range" id="set-pass" min="10" max="85" step="5" value="' + Math.round(100 * passMark()) + '" aria-label="Seuil de réussite"> <output id="out-pass"></output></span></div>' +
+    '<span class="rng"><input type="range" id="set-pass" min="10" max="85" step="5" value="' + Math.round(100 * passMark()) + '" aria-label="Seuil de réussite"> <output id="out-pass"></output></span></div>' +
     '<div class="set-row"><span class="lbl">Seuil de perfectionnement<span class="sub">À partir de : ★.</span></span>' +
-      '<span class="rng"><input type="range" id="set-gold" min="60" max="100" step="5" value="' + Math.round(100 * goldMark()) + '" aria-label="Seuil de perfectionnement"> <output id="out-gold"></output></span></div>' +
+    '<span class="rng"><input type="range" id="set-gold" min="60" max="100" step="5" value="' + Math.round(100 * goldMark()) + '" aria-label="Seuil de perfectionnement"> <output id="out-gold"></output></span></div>' +
     '<div class="set-row"><span class="lbl">Score de référence<span class="sub">Utilisé sur les cartes, les barres et dans « Composer un quiz ».</span></span>' +
-      seg('ref', ref, [['best', 'Meilleur'], ['last', 'Dernier']]) + '</div>' +
+    seg('ref', ref, [['best', 'Meilleur'], ['last', 'Dernier']]) + '</div>' +
     '<div class="set-row"><span class="lbl">Historique gardé<span class="sub">Tentatives gardées par concept, chapitre ou test.</span></span>' +
-      '<div class="seg" role="group">' + [[10, '10'], [20, '20'], [50, '50'], [100, '100'], [0, '∞']].map(function (c) {
-        return '<button type="button" data-hmax="' + c[0] + '" aria-pressed="' + (+setting('histMax', 0) === c[0]) + '">' + c[1] + '</button>'; }).join('') + '</div></div>' +
+    '<div class="seg" role="group">' + [[10, '10'], [20, '20'], [50, '50'], [100, '100'], [0, '∞']].map(function (c) {
+      return '<button type="button" data-hmax="' + c[0] + '" aria-pressed="' + (+setting('histMax', 0) === c[0]) + '">' + c[1] + '</button>';
+    }).join('') + '</div></div>' +
     '<div class="set-row"><span class="lbl">Temps par question<span class="sub">Base du chrono (conseillé, ou limite en mode examen).</span></span>' +
-      '<span class="rng"><input type="range" id="set-perq" min="30" max="300" step="15" value="' + perQ() + '" aria-label="Temps par question"> <output id="out-perq"></output></span></div>' +
+    '<span class="rng"><input type="range" id="set-perq" min="30" max="300" step="15" value="' + perQ() + '" aria-label="Temps par question"> <output id="out-perq"></output></span></div>' +
     '<div class="set-row"><span class="lbl">Pénalité d\'indice<span class="sub">Points retirés à la question quand on prend l\'indice.</span></span>' +
-      '<span class="rng"><input type="range" id="set-hint" min="0" max="50" step="5" value="' + Math.round(100 * hintCostVal()) + '" aria-label="Pénalité d\'indice"> <output id="out-hint"></output></span></div>' +
+    '<span class="rng"><input type="range" id="set-hint" min="0" max="50" step="5" value="' + Math.round(100 * hintCostVal()) + '" aria-label="Pénalité d\'indice"> <output id="out-hint"></output></span></div>' +
     '<div class="set-row"><span class="lbl">Sauvegarde<span class="sub">Progression, scores, historique et réglages, pour changer d\'ordinateur ou de navigateur.</span></span><span class="set-danger" style="gap: 8px">' +
-      '<button type="button" class="qz-btn" id="set-export" style="color: var(--ink); border-color: var(--line)">Exporter (.json)</button>' +
-      '<button type="button" class="qz-btn" id="set-import" style="color: var(--ink); border-color: var(--line)">Importer…</button>' +
-      '<input type="file" id="set-file" accept="application/json,.json" hidden></span></div>' +
+    '<button type="button" class="qz-btn" id="set-export" style="color: var(--ink); border-color: var(--line)">Exporter (.json)</button>' +
+    '<button type="button" class="qz-btn" id="set-import" style="color: var(--ink); border-color: var(--line)">Importer…</button>' +
+    '<input type="file" id="set-file" accept="application/json,.json" hidden></span></div>' +
     '<div class="set-row"><span class="lbl">Données<span class="sub">Gardées dans ce navigateur.</span></span><span class="set-danger">' +
-      '<button type="button" class="qz-btn" id="set-reset">Remettre « Compris » à zéro</button>' +
-      '<button type="button" class="qz-btn" id="set-reset-quiz">Effacer les quiz</button>' +
-      '<button type="button" class="qz-btn" id="set-reset-opts">Réglages par défaut</button></span></div>';
+    '<button type="button" class="qz-btn" id="set-reset">Remettre « Compris » à zéro</button>' +
+    '<button type="button" class="qz-btn" id="set-reset-quiz">Effacer les quiz</button>' +
+    '<button type="button" class="qz-btn" id="set-reset-opts">Réglages par défaut</button></span></div>';
   function outs() {
     $('out-pass').textContent = $('set-pass').value + ' %';
     $('out-gold').textContent = $('set-gold').value + ' %';
@@ -63,8 +64,10 @@ export function renderSettings() {
       var v = +b.dataset.hmax, kept = v ? pruneList(v) : S.log.attempts, lost = S.log.attempts.length - kept.length;
       function apply() { S.opts.histMax = v; osave(); if (lost) { S.log.attempts = kept; qsave(); } refresh(); renderSettings(); var f = zoomBody.querySelector('[data-hmax="' + v + '"]'); if (f) f.focus(); }
       if (!lost) { apply(); return; }
-      showModal({ title: 'Effacer ' + lost + ' tentative' + (lost > 1 ? 's' : '') + ' ?', html: '<p>Avec cette limite, les plus anciennes ne sont plus gardées.</p>',
-        buttons: [{ label: 'Annuler', cls: 'primary' }, { label: 'Effacer', cls: 'danger', onClick: apply }] });
+      showModal({
+        title: 'Effacer ' + lost + ' tentative' + (lost > 1 ? 's' : '') + ' ?', html: '<p>Avec cette limite, les plus anciennes ne sont plus gardées.</p>',
+        buttons: [{ label: 'Annuler', cls: 'primary' }, { label: 'Effacer', cls: 'danger', onClick: apply }]
+      });
     });
   });
   arr(zoomBody.querySelectorAll('[data-set]')).forEach(function (b) {
@@ -108,33 +111,45 @@ export function renderSettings() {
         return;
       }
       var nQuiz = d.tentatives.length, nProg = Object.keys(d.progression).length;
-      showModal({ title: 'Importer cette sauvegarde ?',
+      showModal({
+        title: 'Importer cette sauvegarde ?',
         html: '<p>Sauvegarde du ' + new Date(d.date).toLocaleDateString('fr-FR') + ' : ' + nProg + ' statut(s), ' + nQuiz + ' tentative(s).</p>' +
-              '<p>Elle <b>remplace</b> ta progression actuelle dans ce navigateur.</p>',
-        buttons: [{ label: 'Annuler', cls: 'primary' }, { label: 'Remplacer', cls: 'danger', onClick: function () {
-          S.store = d.progression; S.log = { attempts: d.tentatives }; S.paused = {};
-          if (d.reglages && typeof d.reglages === 'object') { S.opts = d.reglages; osave(); }
-          save(); qsave(); refresh(); renderSettings();
-        } }] });
+          '<p>Elle <b>remplace</b> ta progression actuelle dans ce navigateur.</p>',
+        buttons: [{ label: 'Annuler', cls: 'primary' }, {
+          label: 'Remplacer', cls: 'danger', onClick: function () {
+            S.store = d.progression; S.log = { attempts: d.tentatives }; S.paused = {};
+            if (d.reglages && typeof d.reglages === 'object') { S.opts = d.reglages; osave(); }
+            save(); qsave(); refresh(); renderSettings();
+          }
+        }]
+      });
     };
     rd.readAsText(f);
     this.value = '';
   });
   $('set-reset').addEventListener('click', function () {
-    showModal({ title: 'Remettre « Compris » à zéro ?', html: '<p>Les scores de quiz restent.</p>',
-      buttons: [{ label: 'Annuler', cls: 'primary' }, { label: 'Remettre à zéro', cls: 'danger', onClick: function () { S.store = {}; save(); refresh(); } }] });
+    showModal({
+      title: 'Remettre « Compris » à zéro ?', html: '<p>Les scores de quiz restent.</p>',
+      buttons: [{ label: 'Annuler', cls: 'primary' }, { label: 'Remettre à zéro', cls: 'danger', onClick: function () { S.store = {}; save(); refresh(); } }]
+    });
   });
   $('set-reset-opts').addEventListener('click', resetOpts);
   $('set-reset-quiz').addEventListener('click', function () {
-    showModal({ title: 'Effacer tous les quiz ?', html: '<p>Scores, historique et quiz en cours. La progression « Compris » reste.</p>',
-      buttons: [{ label: 'Annuler', cls: 'primary' }, { label: 'Tout effacer', cls: 'danger', onClick: function () { S.log = { attempts: [] }; S.paused = {}; qsave(); refresh(); } }] });
+    showModal({
+      title: 'Effacer tous les quiz ?', html: '<p>Scores, historique et quiz en cours. La progression « Compris » reste.</p>',
+      buttons: [{ label: 'Annuler', cls: 'primary' }, { label: 'Tout effacer', cls: 'danger', onClick: function () { S.log = { attempts: [] }; S.paused = {}; qsave(); refresh(); } }]
+    });
   });
 }
 
 // ── Composer un quiz (sur mesure) ──
 export function resetOpts() {
-  showModal({ title: 'Remettre les réglages par défaut ?', html: '<p>Thème, mode examen, seuils, temps et pénalité d\'indice. Ta progression et tes scores restent.</p>',
-    buttons: [{ label: 'Annuler', cls: 'primary' }, { label: 'Réinitialiser', cls: 'danger', onClick: function () {
-      S.opts = { builder: S.opts.builder }; osave(); refresh(); renderSettings();
-    } }] });
+  showModal({
+    title: 'Remettre les réglages par défaut ?', html: '<p>Thème, mode examen, seuils, temps et pénalité d\'indice. Ta progression et tes scores restent.</p>',
+    buttons: [{ label: 'Annuler', cls: 'primary' }, {
+      label: 'Réinitialiser', cls: 'danger', onClick: function () {
+        S.opts = { builder: S.opts.builder }; osave(); refresh(); renderSettings();
+      }
+    }]
+  });
 }

@@ -18,26 +18,26 @@ export function renderReady() {
   var rrec = S.qstore[S.run.key], rh = rrec && rrec.history ? rrec.history : [];
   var pf = S.run.presetFrom;
   var h = '<div class="qz-ready">' + (pf ? '<div class="rd-preset"><span>Chargé depuis la tentative du <b>' +
-      new Date(pf.d).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' }) + '</b> · ' + n + ' question' + (n > 1 ? 's' : '') + ', mêmes réglages</span>' +
-      (S.run.back ? '<button type="button" class="qz-btn small" id="rd-back">← Retour</button>' : '') + '</div>' : '') + '<h3>Prêt ?</h3>' +
+    new Date(pf.d).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' }) + '</b> · ' + n + ' question' + (n > 1 ? 's' : '') + ', mêmes réglages</span>' +
+    (S.run.back ? '<button type="button" class="qz-btn small" id="rd-back">← Retour</button>' : '') + '</div>' : '') + '<h3>Prêt ?</h3>' +
     '<div class="mode-sw" role="radiogroup" aria-label="Type de test" data-mode="' + p.mode + '">' +
-      '<button type="button" role="radio" data-mode="quiz" aria-checked="' + !exam + '">Quiz<small>support autorisé</small></button>' +
-      '<button type="button" role="radio" data-mode="exam" aria-checked="' + exam + '">Examen<small>sans support</small></button><i aria-hidden="true"></i></div>' +
+    '<button type="button" role="radio" data-mode="quiz" aria-checked="' + !exam + '">Quiz<small>support autorisé</small></button>' +
+    '<button type="button" role="radio" data-mode="exam" aria-checked="' + exam + '">Examen<small>sans support</small></button><i aria-hidden="true"></i></div>' +
     '<p class="rd-info">' + (exam ? 'Pas de fiche ni d\'annexe. Si tu quittes avant la fin, le reste compte 0.' :
       (S.run.chapter ? 'Tu peux fermer et reprendre plus tard : le test t\'attend.' : 'Tu peux aller voir la fiche en cours de route.')) + '</p>' +
     '<p class="rd-info">' + n + ' question' + (n > 1 ? 's' : '') + ' · ' + (exam ? 'temps limite' : 'temps conseillé') + ' : ' + clock(perQ() * n) + '</p>';
   // historique, toujours visible
   h += '<div class="rd-sec" id="rd-hist"><div class="qz-h4">Historique</div>' + (rh.length
     ? '<div class="hist-note">' + rrec.attempts + ' tentative' + (rrec.attempts > 1 ? 's' : '') + ' · meilleur ' + icon(tier(rrec.best)) + ' ' + pct(rrec.best) +
-      ' · dernier ' + icon(tier(rrec.last)) + ' ' + pct(rrec.last) + '</div>' + histBlock(S.run.key, rh, false)
+    ' · dernier ' + icon(tier(rrec.last)) + ' ' + pct(rrec.last) + '</div>' + histBlock(S.run.key, rh, false)
     : '<p class="rd-empty">Pas encore de tentative.</p>') + '</div>';
   // matrice de mélange
   var rows = [['q', 'Questions'], ['c', 'Concepts'], ['h', 'Chapitres']].filter(function (r) { return Object.keys(o[r[0]]).length > 1; });
   if (rows.length) {
-    var cols = []; ['q', 'c', 'h'].forEach(function (k) { Object.keys(o[k]).forEach(function (v) { var c = o[k][v]; if (cols.indexOf(c) < 0) cols.push(c); }); });
+    var cols = [];['q', 'c', 'h'].forEach(function (k) { Object.keys(o[k]).forEach(function (v) { var c = o[k][v]; if (cols.indexOf(c) < 0) cols.push(c); }); });
     cols.sort();
     h += '<div class="rd-sec"><div class="qz-h4">Mélanger</div><div class="shm" style="grid-template-columns:minmax(90px,1.1fr) repeat(' + cols.length + ',minmax(0,1fr))">' +
-         '<span></span>' + cols.map(function (c) { return '<span class="shm-col">' + SH_COLS[c] + '</span>'; }).join('');
+      '<span></span>' + cols.map(function (c) { return '<span class="shm-col">' + SH_COLS[c] + '</span>'; }).join('');
     rows.forEach(function (r) {
       var k = r[0], why = ef.why[k];
       h += '<div class="shm-row">' + r[1] + (why ? '<small>' + why + '</small>' : '') + '</div>';
@@ -46,21 +46,23 @@ export function renderReady() {
         if (v === undefined) { h += '<span class="shm-none" aria-hidden="true">–</span>'; return; }
         var on = !why && ef.e[k] === +v;
         h += '<button type="button" class="shm-cell" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + on + '"' + (why ? ' disabled' : '') +
-             ' aria-label="' + r[1] + ' : ' + SH_COLS[c] + '">' + (why ? LOCK : (on ? '✓' : '')) + '</button>';
+          ' aria-label="' + r[1] + ' : ' + SH_COLS[c] + '">' + (why ? LOCK : (on ? '✓' : '')) + '</button>';
       });
     });
     h += '</div></div>';
   }
   // interrupteurs : [clé, libellé, inversé ?]
-  function tg(k, label, inv) { var on = inv ? !p[k] : !!p[k];
+  function tg(k, label, inv) {
+    var on = inv ? !p[k] : !!p[k];
     return '<div class="tg-row"><span>' + label + '</span><button type="button" class="tgl" role="switch" data-opt="' + k + '"' + (inv ? ' data-inv="1"' : '') +
-           ' aria-checked="' + on + '" aria-label="' + label + '"><i></i></button></div>'; }
+      ' aria-checked="' + on + '" aria-label="' + label + '"><i></i></button></div>';
+  }
   if (rows.length) h = h.replace(/<\/div>$/, '') + tg('shufOpts', 'Mélanger les choix des QCM') + '</div>';
   else h += '<div class="rd-sec"><div class="qz-h4">Mélanger</div>' + tg('shufOpts', 'Mélanger les choix des QCM') + '</div>';
   h += '<div class="rd-sec"><div class="qz-h4">Aide à la révision</div>' + tg('noHint', 'Autoriser les indices', true) + tg('noAns', 'Afficher le bouton « Voir la réponse »', true) + '</div>';
   h += '<div class="rd-sec"><div class="qz-h4">Révision à l\'aveugle</div>' + tg('hideNames', 'Masquer les chapitres et concepts') + tg('hideProg', 'Masquer la progression') + '</div>';
   h += '<div class="rd-go">' + (S.run.key === 'custom' ? '<button type="button" class="qz-btn" id="qz-edit">Modifier la sélection</button> ' : '') +
-       '<button type="button" class="qz-btn primary go-' + p.mode + '" id="qz-go">' + (exam ? 'Commencer l\'examen' : 'Commencer le quiz') + '</button></div></div>';
+    '<button type="button" class="qz-btn primary go-' + p.mode + '" id="qz-go">' + (exam ? 'Commencer l\'examen' : 'Commencer le quiz') + '</button></div></div>';
   zoomBody.innerHTML = h;
   function redraw(focusSel) { osave(); renderReady(); var f = focusSel && zoomBody.querySelector(focusSel); if (f) f.focus(); }
   arr(zoomBody.querySelectorAll('.mode-sw button')).forEach(function (b) {
