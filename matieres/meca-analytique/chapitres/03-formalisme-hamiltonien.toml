@@ -109,6 +109,47 @@ Si $H$ ne dépend pas explicitement du temps, $H$ est conservé.
 
 Si les liaisons sont scléronomes, $T$ est quadratique en $\dot q$. Le théorème d'Euler donne $\sum \dot q_i\,\partial T/\partial \dot q_i = 2T$, donc $H = T + V$.
 '''
+annexe = '''
+**D'où vient $\partial H/\partial t = -\partial L/\partial t$ ?**
+
+**1. La définition.** $H$ est une fonction de $(q, p, t)$ :
+
+$$H(q,p,t) = \sum_i p_i\,\dot q_i - L(q,\dot q,t)$$
+
+Ici, les $\dot q_i$ ne sont pas des variables libres : on les écrit en fonction de $(q, p, t)$.
+
+**2. La différentielle des deux côtés.**
+
+$$\mathrm{d}H = \sum_i \left(\dot q_i\,\mathrm{d}p_i + p_i\,\mathrm{d}\dot q_i - \frac{\partial L}{\partial q_i}\,\mathrm{d}q_i - \frac{\partial L}{\partial \dot q_i}\,\mathrm{d}\dot q_i\right) - \frac{\partial L}{\partial t}\,\mathrm{d}t$$
+
+**3. L'étape clé : les $\mathrm{d}\dot q_i$ disparaissent.** Comme $p_i = \partial L/\partial \dot q_i$, les termes $p_i\,\mathrm{d}\dot q_i$ et $-\dfrac{\partial L}{\partial \dot q_i}\,\mathrm{d}\dot q_i$ s'annulent. C'est tout l'intérêt de la transformée de Legendre. Il reste :
+
+$$\mathrm{d}H = \sum_i \left(\dot q_i\,\mathrm{d}p_i - \frac{\partial L}{\partial q_i}\,\mathrm{d}q_i\right) - \frac{\partial L}{\partial t}\,\mathrm{d}t$$
+
+**4. On compare** avec la différentielle générale d'une fonction de $(q, p, t)$ :
+
+$$\mathrm{d}H = \sum_i \left(\frac{\partial H}{\partial q_i}\,\mathrm{d}q_i + \frac{\partial H}{\partial p_i}\,\mathrm{d}p_i\right) + \frac{\partial H}{\partial t}\,\mathrm{d}t$$
+
+On identifie les termes devant $\mathrm{d}p_i$, $\mathrm{d}q_i$ et $\mathrm{d}t$. Trois relations :
+
+$$\frac{\partial H}{\partial p_i} = \dot q_i, \qquad \frac{\partial H}{\partial q_i} = -\frac{\partial L}{\partial q_i}, \qquad \frac{\partial H}{\partial t} = -\frac{\partial L}{\partial t}$$
+
+> [!retenir]
+> Le signe moins vient du $-L$ dans $H = \sum p_i\dot q_i - L$ : toute la dépendance explicite de $H$ en $t$ vient de $L$, avec le signe inversé.
+
+> [!piege]
+> Les deux dérivées ne fixent pas les mêmes variables : $\partial H/\partial t$ se calcule à $(q, p)$ fixés, $\partial L/\partial t$ à $(q, \dot q)$ fixés. L'égalité est vraie quand même, grâce à l'étape 3.
+
+**Exemple : un ressort dont la raideur change avec le temps,** $k(t)$.
+
+$$L = \tfrac12 m\dot q^2 - \tfrac12 k(t)\,q^2 \qquad\Longrightarrow\qquad H = \frac{p^2}{2m} + \tfrac12 k(t)\,q^2$$
+
+$$\frac{\partial L}{\partial t} = -\tfrac12\,\dot k\,q^2 \qquad\qquad \frac{\partial H}{\partial t} = +\tfrac12\,\dot k\,q^2$$
+
+Elles sont bien opposées.
+
+**Le lien avec la conservation.** Le long d'une trajectoire, $\dfrac{\mathrm{d}H}{\mathrm{d}t} = \dfrac{\partial H}{\partial t} = -\dfrac{\partial L}{\partial t}$. Donc si $L$ ne dépend pas explicitement du temps, $H$ non plus, et $H$ est conservé. Pour le ressort, $\dot k \neq 0$ : l'énergie n'est pas conservée, car on fournit ou on retire du travail en changeant la raideur.
+'''
 
 [[concept.question]]
 id = 'a'
@@ -141,7 +182,7 @@ options = [
   '$\mathrm{d}L/\mathrm{d}t$',
 ]
 answer = [1]
-explain = '''C'est la troisième relation qui sort de la différentielle de $H$.'''
+explain = '''En différentiant $H = \sum p_i\dot q_i - L$, les termes en $\mathrm{d}\dot q_i$ s'annulent (car $p_i = \partial L/\partial\dot q_i$) et il reste $-\dfrac{\partial L}{\partial t}\,\mathrm{d}t$ : le signe moins vient du $-L$. « $0$, toujours » n'est vrai que si $L$ ne dépend pas explicitement de $t$. [Voir l'annexe : le calcul →](#annexe)'''
 
 [[concept]]
 id = '3-phases'
