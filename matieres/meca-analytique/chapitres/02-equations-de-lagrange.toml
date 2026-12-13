@@ -234,7 +234,7 @@ explain = '$L$ dépend de $\dot\theta$ mais pas de $\theta$. $r$ apparaît dans 
 [[concept.question]]
 id = 'b'
 type = 'mcq'
-text = 'Toujours pour ce lagrangien, que vaut $p_\theta$ ?'
+text = 'Pour $L = \frac12 m(\dot r^2 + r^2\dot\theta^2) - V(r)$, que vaut le moment conjugué $p_\theta$ ?'
 options = [
   '$mr^2\dot\theta$',
   '$m\dot\theta$',
