@@ -146,6 +146,23 @@ explain = '$1 + 1 = 2$.'
 
 `hint` (indice) et `explain` (explication) sont optionnels pour tous les types.
 
+### Questions liées (exercice en plusieurs étapes)
+
+Par défaut, chaque question doit se suffire à elle-même : le mélange peut la placer n'importe où.
+Pour une question qui continue la précédente, ajouter `after` :
+
+```toml
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Pour ce même système, que vaut l'énergie ?'''
+answer = 3
+after = 'a'                # vient toujours juste après la question a
+```
+
+Les questions liées restent ensemble, dans l'ordre, même quand les questions sont mélangées.
+`after` doit désigner une question placée **avant** dans le même concept. Les chaînes marchent aussi (c après b, b après a).
+
 ### Écrire du texte
 
 - Toujours utiliser des **apostrophes** `'…'` ou `'''…'''` (chaînes « littérales ») : le LaTeX s'écrit alors tel quel, sans doubler les `\`.

@@ -75,6 +75,8 @@ function check(subject, chapters) {
         const wq = w + ', question « ' + (q.id || '?') + ' »';
         need(typeof q.id === 'string' && q.id && !q.id.includes('.'), f, wq, 'id manquant (sans point)');
         need(!qids.has(q.id), f, wq, 'id déjà utilisé dans ce concept');
+        if (q.after !== undefined) need(typeof q.after === 'string' && qids.has(q.after), f, wq,
+          'after = l\'id d\'une question placée AVANT elle, dans le même concept (ex. after = \'a\')');
         qids.add(q.id);
         need(typeof q.text === 'string', f, wq, 'text manquant');
         need(['mcq', 'tf', 'numeric', 'fill'].includes(q.type), f, wq, 'type doit être mcq, tf, numeric ou fill');
@@ -102,7 +104,8 @@ function questionHTML(c, q) {
   else if (q.type === 'numeric') a = String(q.answer);
   else a = q.answer.join('|');
   let h = '<div class="q" data-qid="' + attr(c.id + '.' + q.id) + '" data-type="' + q.type + '" data-answer="' + attr(a) + '"' +
-    (q.tolerance !== undefined ? ' data-tolerance="' + q.tolerance + '"' : '') + (q.fixed_order ? ' data-fixed' : '') + '>';
+    (q.tolerance !== undefined ? ' data-tolerance="' + q.tolerance + '"' : '') + (q.fixed_order ? ' data-fixed' : '') +
+    (q.after ? ' data-after="' + attr(c.id + '.' + q.after) + '"' : '') + '>';
   h += '<p class="q-text">' + mdInline(q.text) + '</p>';
   if (q.type === 'mcq') h += '<ol class="q-options">' + q.options.map(o => '<li>' + mdInline(o) + '</li>').join('') + '</ol>';
   if (q.hint) h += '<p class="q-hint">' + mdInline(q.hint) + '</p>';

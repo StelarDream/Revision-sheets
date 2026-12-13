@@ -53,10 +53,24 @@ export function effective(o, pick) {
   return { e: e, why: why };
 }
 
+// Questions liées (after = 'b' dans le TOML) : une question suit toujours celle qu'elle continue.
+// blocks() regroupe chaque chaîne (a → b → c) en un bloc ; shuffleQ() mélange les blocs, jamais leur intérieur.
+export function blocks(nodes) {
+  var byId = new Map(nodes.map(function (n) { return [n.dataset.qid, n]; }));
+  var next = new Map();
+  nodes.forEach(function (n) { var a = n.dataset.after; if (a && byId.has(a)) next.set(a, n); });
+  return nodes.filter(function (n) { return !(n.dataset.after && byId.has(n.dataset.after)); }).map(function (head) {
+    var b = [head], cur = head;
+    while (next.has(cur.dataset.qid)) { cur = next.get(cur.dataset.qid); b.push(cur); }
+    return b;
+  });
+}
+export function shuffleQ(nodes) { return flat(shuffle(blocks(nodes))); }
+
 export function orderNodes(shp, e) {
-  var t = shp.map(function (h) { return h.map(function (a) { return e.q === 1 ? shuffle(a) : a; }); });
-  if (e.q === 3) return shuffle(flat(flat(t)));
+  var t = shp.map(function (h) { return h.map(function (a) { return e.q === 1 ? shuffleQ(a) : a; }); });
+  if (e.q === 3) return shuffleQ(flat(flat(t)));
   if (e.c === 2) return flat(shuffle(flat(t)));
-  var ch = t.map(function (h) { return e.q === 2 ? shuffle(flat(h)) : flat(e.c === 1 ? shuffle(h) : h); });
+  var ch = t.map(function (h) { return e.q === 2 ? shuffleQ(flat(h)) : flat(e.c === 1 ? shuffle(h) : h); });
   return flat(e.h ? shuffle(ch) : ch);
 }

@@ -129,6 +129,11 @@
                 "explain": {
                   "type": "string",
                   "description": "Explication montrée après la réponse. Texte sur une ligne (Markdown en ligne + LaTeX $…$)."
+                },
+                "after": {
+                  "type": "string",
+                  "pattern": "^[^.]+$",
+                  "description": "Optionnel : l'id d'une question placée avant, dans le même concept (ex. 'b'). Cette question viendra toujours juste après elle, même quand les questions sont mélangées. Pour les exercices en plusieurs étapes."
                 }
               },
               "allOf": [
