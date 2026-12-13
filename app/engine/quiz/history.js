@@ -64,7 +64,7 @@ export function attemptView(key, e) {
     ' · ' + icon(tier(e.s)) + ' ' + pct(e.s) + ' · ⏱ ' + clock(e.t) + (a.ab ? ' · abandonné' : '') + from +
     (flags.length ? '<div class="hd-flags">' + flags.join(' · ') + '</div>' : '') + '</div>';
   var multi = qs.some(function (q) { var n = qnode(q.id); return n && n.closest('.concept') !== qnode(qs[0].id).closest('.concept'); });
-  h += multi ? conceptTree({ qs: qs }, 'course') : qList(qs);
+  h += multi ? conceptTree({ qs: qs }, 'course', true) : qList(qs);
   h += '<div class="hd-go"><button type="button" class="qz-btn primary redo" data-a="' + a.id + '" data-k="' + key + '">' + (own ? 'Refaire ce test' : 'Refaire ces questions') + '</button></div>';
   return h;
 }

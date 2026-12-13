@@ -141,3 +141,8 @@ body.loading main {
 /* « Composer un quiz » : boutons du bas et vue Historique */
 .bld-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
 .bh-sum { margin: 14px 0 4px; }
+
+/* Ligne « Noté : … » qui s'efface */
+.qt-sugg, .qz-mark { transition: opacity 400ms ease; }
+.qt-sugg.gone, .qz-mark.gone { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .qt-sugg, .qz-mark { transition: none; } }

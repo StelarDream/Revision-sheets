@@ -71,13 +71,15 @@ export function wireMarks(root) {
       e.preventDefault();
       var box = b.closest('.qz-mark, .qt-sugg'), v = b.dataset.mark;
       if (v !== 'skip') markId(b.dataset.id, v);
-      if (box.classList.contains('qt-sugg')) box.innerHTML = v === 'skip' ? '' : '<span class="done-note">Noté : <b>' + (v === 'done' ? 'Compris' : 'À revoir') + '</b></span>';
-      else box.innerHTML = '<span class="done-note">Noté : <b>' + (v === 'done' ? 'Compris' : 'À revoir') + '</b>. Tu peux le changer en haut du panneau.</span>';
+      if (v === 'skip') { box.remove(); return; }
+      box.innerHTML = '<span class="done-note">Noté : <b>' + (v === 'done' ? 'Compris' : 'À revoir') + '</b></span>';
+      // La confirmation reste un instant, puis s'efface
+      setTimeout(function () { box.classList.add('gone'); setTimeout(function () { box.remove(); }, 400); }, 1400);
     });
   });
 }
 
-export function conceptTree(A, so) {
+export function conceptTree(A, so, noSugg) {   // noSugg : pas de suggestion de statut (vue Historique)
   var by = {}, order = [];
   A.qs.forEach(function (q) {
     var node = qnode(q.id); if (!node) return;
@@ -91,7 +93,7 @@ export function conceptTree(A, so) {
     var sg = suggestion(r.id, r.sc);
     return '<details class="qt-c"><summary><span class="qt-txt">' + r.el.querySelector('.open').innerHTML + '</span>' +
       '<span class="pts" data-tier="' + tier(r.sc) + '">' + icon(tier(r.sc)) + ' ' + pct(r.sc) + '</span></summary>' +
-      suggLine(r.id, r.sc) +
+      (noSugg ? '' : suggLine(r.id, r.sc)) +
       qList(r.qs) + '</details>';
   }).join('');
 }
