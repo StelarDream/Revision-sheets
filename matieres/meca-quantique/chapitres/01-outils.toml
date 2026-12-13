@@ -1,0 +1,260 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '1'
+title = 'Outils de base'
+
+[[concept]]
+id = '1-schrodinger'
+label = 'Équation de Schrödinger, états stationnaires'
+sheet = '''
+Poly : 4.1 et 4.2.
+
+$$i\hbar\,\frac{\partial\psi}{\partial t}=-\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2}+V(x)\,\psi$$
+
+Si $V$ ne dépend pas du temps, on sépare les variables.
+On cherche $\psi(x,t)=\varphi(x)\,e^{-iEt/\hbar}$. Alors :
+
+$$\hat H\varphi=E\,\varphi$$
+
+C'est l'**équation de Schrödinger stationnaire** (indépendante du temps).
+
+> [!retenir]
+> Pour un état stationnaire, $|\psi|^2=|\varphi|^2$. La densité ne bouge pas.
+
+La solution générale est une somme d'états stationnaires :
+
+$$\psi(x,t)=\sum_n c_n\,\varphi_n(x)\,e^{-iE_nt/\hbar}$$
+
+> [!piege]
+> Une **somme** de deux états stationnaires n'est pas stationnaire.
+> Le terme croisé oscille à la pulsation $(E_1-E_2)/\hbar$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Pour un état stationnaire $\psi=\varphi(x)e^{-iEt/\hbar}$, la densité $|\psi|^2$…'
+options = [
+  'ne dépend pas du temps',
+  'dépend du temps',
+  'oscille à la pulsation $E/\hbar$',
+]
+answer = [1]
+explain = 'Le module de $e^{-iEt/\hbar}$ vaut 1, car $E$ est réel.'
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''Une superposition de deux états stationnaires d'énergies différentes a une densité constante.'''
+answer = false
+explain = 'Le terme croisé contient $e^{-i(E_1-E_2)t/\hbar}$. Il oscille.'
+
+[[concept.question]]
+id = 'c'
+type = 'fill'
+text = '''$\hat H\varphi=E\varphi$ est l'équation de Schrödinger… (un mot)'''
+answer = ['stationnaire', 'independante', 'independante du temps']
+explain = 'Elle ne contient plus le temps.'
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Pourquoi l'énergie $E$ d'un état stationnaire d'un système isolé est-elle réelle ?'''
+options = [
+  'Sinon la norme changerait avec le temps',
+  'Parce que $V$ est positif',
+  'Parce que $\varphi$ est réelle',
+]
+answer = [1]
+explain = '''Avec $E$ complexe, $|\psi|^2\propto e^{2\,\mathrm{Im}(E)\,t/\hbar}$. La probabilité totale ne resterait pas égale à 1.'''
+
+[[concept]]
+id = '1-courant'
+label = 'Densité et courant de probabilité'
+sheet = '''
+Poly : 4.3 et 4.4. TD1.
+
+$$\rho=|\psi|^2,\qquad j=\frac{\hbar}{2im}\left(\psi^*\frac{\partial\psi}{\partial x}-\psi\frac{\partial\psi^*}{\partial x}\right)=\frac{\hbar}{m}\,\mathrm{Im}\!\left(\psi^*\frac{\partial\psi}{\partial x}\right)$$
+
+$$\frac{\partial\rho}{\partial t}+\frac{\partial j}{\partial x}=0$$
+
+**La recette :** écrire $\partial_t\rho=\psi^*\partial_t\psi+\psi\,\partial_t\psi^*$.
+Remplacer avec l'équation et sa conjuguée. Les termes en $V$ s'annulent, car $V$ est réel.
+
+> [!retenir]
+> Onde plane $Ae^{i(kx-\omega t)}$ : $\rho=|A|^2$ et $j=\frac{\hbar k}{m}|A|^2$.
+> C'est densité fois vitesse.
+
+> [!retenir]
+> Une fonction d'onde réelle (à une phase constante près) a un courant nul.
+
+Sur tout l'espace, le flux à l'infini est nul. Donc $\int\rho\,dx$ reste égal à 1.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Courant de probabilité de $Ae^{i(kx-\omega t)}$ ?'
+options = [
+  '$\frac{\hbar k}{m}|A|^2$',
+  '$0$',
+  '$\frac{\hbar k}{2m}|A|^2$',
+  '$|A|^2$',
+]
+answer = [1]
+explain = '$\psi^*\partial_x\psi=ik|A|^2$, donc $j=\frac{\hbar}{m}k|A|^2$.'
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = 'Une fonction d’onde réelle, comme $e^{-qx}$, a un courant nul.'
+answer = true
+explain = 'Alors $\psi^*\partial_x\psi$ est réel, et sa partie imaginaire est nulle.'
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'Dans la preuve de la conservation, pourquoi les termes en $V$ disparaissent-ils ?'
+options = [
+  'Parce que $V$ est réel',
+  'Parce que $V$ est constant',
+  '''Parce que $V$ s'annule à l'infini''',
+]
+answer = [1]
+hint = 'Compare $V$ et $V^*$ dans l’équation conjuguée.'
+explain = 'Le terme vaut $V\psi^*\psi-V^*\psi\psi^*$. Il est nul si $V=V^*$.'
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Pour un état stationnaire à une dimension, le courant $j$…'''
+options = [
+  'ne dépend pas de $x$',
+  'est toujours nul',
+  'croît avec $x$',
+]
+answer = [1]
+explain = '$\partial_t\rho=0$, donc $\partial_xj=0$.'
+
+[[concept]]
+id = '1-evolution'
+label = 'Évolution par les états propres de $\hat H$'
+sheet = '''
+Poly : 7.3. C'est la méthode la plus utilisée aux examens.
+
+1. Diagonaliser $\hat H$ : $\hat H|\varphi_n\rangle=E_n|\varphi_n\rangle$.
+2. Développer l'état de départ : $c_n=\langle\varphi_n|\psi(0)\rangle$.
+3. Mettre une phase sur chaque terme :
+
+$$|\psi(t)\rangle=\sum_n c_n\,e^{-iE_nt/\hbar}\,|\varphi_n\rangle$$
+
+> [!retenir]
+> Les probabilités $|c_n|^2$ des énergies ne changent pas avec le temps.
+> Les probabilités dans une **autre** base oscillent aux pulsations $(E_n-E_m)/\hbar$.
+
+Si on part de $t=\tau$, remplacer $t$ par $t-\tau$.
+
+> [!piege]
+> Développer sur les états propres de $\hat H$, pas sur la base donnée dans l'énoncé.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'On part de $|\psi(0)\rangle=\sum_n c_n|\varphi_n\rangle$, avec $\hat H|\varphi_n\rangle=E_n|\varphi_n\rangle$. Que vaut $|\psi(t)\rangle$ ?'
+options = [
+  '$\sum_n c_n e^{-iE_nt/\hbar}|\varphi_n\rangle$',
+  '$e^{-iE_1t/\hbar}\sum_n c_n|\varphi_n\rangle$',
+  '$\sum_n c_n e^{+iE_nt/\hbar}|\varphi_n\rangle$',
+]
+answer = [1]
+explain = 'Chaque coefficient vérifie $i\hbar\,\dot c_n=E_nc_n$.'
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''La probabilité de mesurer l'énergie $E_n$ change avec le temps.'''
+answer = false
+explain = '$|c_ne^{-iE_nt/\hbar}|^2=|c_n|^2$.'
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Dans une base qui n'est pas celle de $\hat H$, les probabilités oscillent à la pulsation…'''
+options = [
+  '$(E_n-E_m)/\hbar$',
+  '$E_n/\hbar$',
+  '$(E_n+E_m)/\hbar$',
+]
+answer = [1]
+explain = 'Ce sont les fréquences de Bohr. Seules les différences d’énergie comptent.'
+
+[[concept]]
+id = '1-mesure'
+label = 'Postulats de la mesure'
+sheet = '''
+Poly : chapitre 6.
+
+- Les résultats possibles sont les **valeurs propres** de l'observable.
+- Probabilité (valeur propre non dégénérée) : $P(a)=|\langle a|\psi\rangle|^2$.
+- Après la mesure, l'état devient l'état propre associé.
+
+**Valeur propre dégénérée.** On additionne les probabilités sur tout le sous-espace propre :
+
+$$P(a)=\langle\psi|\hat P_a|\psi\rangle,\qquad |\psi\rangle\ \to\ \frac{\hat P_a|\psi\rangle}{\|\hat P_a|\psi\rangle\|}$$
+
+> [!retenir]
+> Projeter, puis **renormaliser**.
+
+> [!retenir]
+> Observables qui commutent : l'ordre des mesures ne change rien.
+> Sinon, l'ordre compte.
+
+> [!piege]
+> Une phase globale ne change rien. Une phase **relative** peut changer les probabilités.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = 'État $\frac{1}{\sqrt3}|1\rangle+\sqrt{\frac23}\,|2\rangle$ (base propre, valeurs propres distinctes). Probabilité de trouver la valeur propre de $|2\rangle$ ?'
+answer = 0.6667
+tolerance = 0.01
+explain = '$P=\left|\sqrt{2/3}\right|^2=2/3$.'
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Juste après une mesure qui donne $a$ (non dégénérée), le système est…'
+options = [
+  '''dans l'état propre $|a\rangle$''',
+  '''dans l'état d'avant la mesure''',
+  'dans une superposition des états propres',
+]
+answer = [1]
+explain = 'Une nouvelle mesure immédiate redonne $a$ à coup sûr.'
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Une phase **relative** entre deux composantes peut changer les probabilités d'une autre observable.'''
+answer = true
+explain = '''Elle change les interférences. Seule une phase globale est sans effet.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = 'La valeur propre $a$ est doublement dégénérée, avec $|a_1\rangle$ et $|a_2\rangle$. Que vaut $P(a)$ ?'
+options = [
+  '$|\langle a_1|\psi\rangle|^2+|\langle a_2|\psi\rangle|^2$',
+  '$|\langle a_1|\psi\rangle+\langle a_2|\psi\rangle|^2$',
+  '$|\langle a_1|\psi\rangle|^2$',
+]
+answer = [1]
+explain = 'On additionne les probabilités sur une base orthonormée du sous-espace propre.'
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''Si $\hat A$ et $\hat B$ commutent, mesurer $A$ puis $B$ donne le même état final que $B$ puis $A$.'''
+answer = true
+explain = 'Ils ont une base propre commune. Les projecteurs commutent.'

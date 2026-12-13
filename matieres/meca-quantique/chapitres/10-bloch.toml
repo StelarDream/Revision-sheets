@@ -1,0 +1,120 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '10'
+title = 'Potentiels périodiques, théorème de Bloch'
+
+[[concept]]
+id = '10-bloch'
+label = 'Théorème de Bloch'
+sheet = '''
+Poly : 12.2. $V(x+\ell)=V(x)$.
+
+La translation $\hat T_\ell$ commute avec $\hat H$. Ses valeurs propres sont $e^{-iq\ell}$.
+
+> [!retenir]
+> Les états propres s'écrivent $\varphi_q(x)=e^{iqx}\,u_q(x)$, avec $u_q(x+\ell)=u_q(x)$.
+
+$\hbar q$ est la **quasi-impulsion**. $q$ et $q+\frac{2\pi}{\ell}$ donnent la même valeur propre.
+
+Si $V$ est pair, $E_{-q}=E_q$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Selon le théorème de Bloch, les états propres s’écrivent…'
+options = [
+  '$e^{iqx}u_q(x)$, avec $u_q$ de période $\ell$',
+  '$e^{iqx}$ seulement',
+  '$\sin(qx)\,u_q(x)$',
+]
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '$q$ et $q+2\pi/\ell$ décrivent la même valeur propre de la translation.'
+answer = true
+explain = '$e^{-i(q+2\pi/\ell)\ell}=e^{-iq\ell}$.'
+
+[[concept]]
+id = '10-bandes'
+label = '''Bandes d'énergie'''
+sheet = '''
+Poly : 12.3 et 12.4. Peigne de barrières delta (Krönig-Penney) :
+
+$$\cos q\ell=\cos k\ell+\frac{g}{2k}\,\sin k\ell,\qquad E=\frac{\hbar^2k^2}{2m}$$
+
+> [!retenir]
+> Si le membre de droite sort de $[-1,1]$, aucun $q$ réel ne marche.
+> Cette énergie est **interdite** : c'est une bande interdite (un gap).
+
+Électrons libres en 3D : densité d'états $n(E)\propto\sqrt E$.
+
+Selon où tombe le niveau de Fermi : conducteur, semi-conducteur ou isolant.
+
+Lien avec la chimie : un cycle de $N$ sites donne $E_q=E_0-2A\cos\frac{2\pi q}{N}$.
+Si $N$ devient très grand, ces niveaux forment une bande.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Quand une énergie est-elle interdite dans le modèle de Krönig-Penney ?'
+options = [
+  'Quand le membre de droite sort de $[-1,1]$',
+  'Quand $k\ell$ est un multiple de $\pi$',
+  'Quand $E<0$ seulement',
+]
+answer = [1]
+explain = 'Il faut $\cos q\ell$ entre $-1$ et $1$ pour avoir $q$ réel.'
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Densité d’états des électrons libres en 3D ?'
+options = ['$\propto\sqrt E$', '$\propto E$', '$\propto1/\sqrt E$']
+answer = [1]
+
+[[concept]]
+id = '10-kaons'
+label = 'Oscillations des kaons neutres'
+sheet = '''
+Poly : 13.6.
+
+$K^0$ et $\bar K^0$ ne sont pas états propres de l'interaction faible.
+Les états propres sont $K_s$ (vie courte) et $K_l$ (vie longue) :
+
+$$|K_l\rangle=\frac{|K^0\rangle+|\bar K^0\rangle}{\sqrt2},\qquad |K_s\rangle=\frac{|K^0\rangle-|\bar K^0\rangle}{\sqrt2}$$
+
+Ce sont des états propres de $\hat C\hat P$. On part de $|K^0\rangle$ :
+
+$$P_{\bar K^0}(t)=\frac14\left(e^{-\Gamma_st}+e^{-\Gamma_lt}-2e^{-(\Gamma_s+\Gamma_l)t/2}\cos\frac{(E_s-E_l)t}{\hbar}\right)$$
+
+> [!retenir]
+> La particule se change en son antiparticule, et se désintègre en même temps.
+> La fréquence d'oscillation mesure la petite différence de masse.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Qu’est-ce qui fixe la fréquence des oscillations $K^0\leftrightarrow\bar K^0$ ?'
+options = [
+  'La différence de masse entre $K_s$ et $K_l$',
+  'La durée de vie de $K_s$',
+  '''L'étrangeté''',
+]
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '$K_s$ et $K_l$ sont des états propres de $\hat C\hat P$.'
+answer = true
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = 'Que vaut $P_{\bar K^0}$ à $t=0$ ?'
+answer = 0
+explain = '$\frac14(1+1-2)=0$. On part bien de $K^0$.'

@@ -1,0 +1,119 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '14'
+title = '''L'atome d'hydrogène'''
+
+[[concept]]
+id = '14-radial'
+label = 'Équation radiale'
+sheet = '''
+Poly : 16.2. Potentiel $-\frac{Ze^2}{r}$, avec $e^2=\frac{q^2}{4\pi\varepsilon_0}$.
+
+$\hat H$ commute avec $\hat L^2$ et $\hat L_z$. On sépare :
+
+$$\psi_{n\ell m}(r,\theta,\varphi)=\frac{\chi_{n\ell}(r)}{r}\,Y_\ell^m(\theta,\varphi)$$
+
+$$-\frac{\hbar^2}{2m}\chi^{\prime\prime}+\left[\frac{\hbar^2\ell(\ell+1)}{2mr^2}-\frac{Ze^2}{r}\right]\chi=E\,\chi$$
+
+> [!retenir]
+> C'est un problème à une dimension, avec un **potentiel effectif** :
+> Coulomb plus le terme centrifuge.
+> Pour $\ell=0$, il n'y a pas de terme centrifuge.
+
+Le poly résout avec des opérateurs d'échelle :
+
+$$\hat b_\ell=\frac{d}{dr}+\frac{\ell}{r}-\frac{Z}{\ell a_0},\qquad \hat b_\ell^\dagger=-\frac{d}{dr}+\frac{\ell}{r}-\frac{Z}{\ell a_0}$$
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Comment sépare-t-on la fonction d’onde ?'
+options = [
+  '$\frac{\chi(r)}{r}\,Y_\ell^m(\theta,\varphi)$',
+  '$\chi(r)\,r\,Y_\ell^m(\theta,\varphi)$',
+  '$\chi(r)+Y_\ell^m(\theta,\varphi)$',
+]
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Potentiel effectif de l’équation radiale ?'
+options = [
+  '$\frac{\hbar^2\ell(\ell+1)}{2mr^2}-\frac{Ze^2}{r}$',
+  '$-\frac{Ze^2}{r}$',
+  '$\frac{\hbar^2\ell^2}{2mr}-\frac{Ze^2}{r^2}$',
+]
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = 'Pour $\ell=0$, le potentiel effectif n’a pas de terme centrifuge.'
+answer = true
+
+[[concept]]
+id = '14-niveaux'
+label = '''Niveaux d'énergie et fonctions radiales'''
+sheet = '''
+Poly : 16.2. Rayon de Bohr : $a_0=\frac{\hbar^2}{me^2}\approx0{,}53$ Å.
+
+$$E_n=-\frac{Z^2\hbar^2}{2ma_0^2}\,\frac{1}{n^2}\approx-\frac{13{,}6\ \text{eV}\times Z^2}{n^2},\qquad 0\le\ell\le n-1$$
+
+$$R_{10}\propto e^{-Zr/a_0},\qquad R_{20}\propto\left(2-\frac{Zr}{a_0}\right)e^{-Zr/2a_0},\qquad R_{21}\propto r\,e^{-Zr/2a_0}$$
+
+> [!retenir]
+> L'énergie dépend seulement de $n$ (sans spin-orbite).
+> Dégénérescence : $n^2$ sans spin, $2n^2$ avec le spin.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Comment $E_n$ dépend-il de $n$ ?'
+options = ['$\propto-1/n^2$', '$\propto n^2$', '$\propto-1/n$']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = 'Hydrogène ($Z=1$) : énergie du niveau $n=2$, en eV ?'
+answer = -3.4
+tolerance = 0.05
+explain = '$-13{,}6/4=-3{,}4$ eV.'
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'Pour un $n$ donné, quelles valeurs de $\ell$ sont permises ?'
+options = ['$0\le\ell\le n-1$', '$0\le\ell\le n$', '$1\le\ell\le n$']
+answer = [1]
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = 'Dégénérescence du niveau $n=2$, sans compter le spin ?'
+answer = 4
+explain = '$\ell=0$ (1 état) et $\ell=1$ (3 états).'
+
+[[concept.question]]
+id = 'e'
+type = 'numeric'
+text = 'Et en comptant le spin ?'
+answer = 8
+after = 'd'
+
+[[concept.question]]
+id = 'f'
+type = 'tf'
+text = 'Sans spin-orbite, l’énergie de l’hydrogène dépend de $\ell$.'
+answer = false
+explain = 'Elle dépend seulement de $n$.'
+
+[[concept.question]]
+id = 'g'
+type = 'mcq'
+text = 'Quelle fonction radiale a un nœud (s’annule pour un $r>0$) ?'
+options = ['$R_{20}$', '$R_{10}$', '$R_{21}$']
+answer = [1]
+explain = '$2-Zr/a_0=0$ pour $r=2a_0/Z$.'

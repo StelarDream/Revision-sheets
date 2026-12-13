@@ -1,0 +1,145 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '13'
+title = 'Le spin'
+
+[[concept]]
+id = '13-stern-gerlach'
+label = 'Stern et Gerlach'
+sheet = '''
+Poly : 15.1.
+
+Des atomes d'argent traversent un champ magnétique qui varie dans l'espace.
+L'argent n'a pas de moment cinétique orbital. Pourtant, le faisceau se coupe en **deux**.
+
+> [!retenir]
+> Il existe un moment cinétique interne à deux valeurs : le spin $\frac12$.
+> $\hat S_z$ a pour valeurs propres $\pm\frac\hbar2$.
+
+Moment magnétique : $\hat{\boldsymbol\mu}_S=g_e\frac{-|e|}{2m_e}\hat{\mathbf S}$, avec $g_e\simeq2$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = 'En combien de taches le faisceau d’argent se sépare-t-il ?'
+answer = 2
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = 'L’atome d’argent dans son état fondamental a un moment cinétique orbital.'
+answer = false
+explain = 'Son électron célibataire est dans l’état 5s. Le moment vient du spin.'
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = 'Facteur de Landé de l’électron, $g_e$ (environ) ?'
+answer = 2
+tolerance = 0.01
+
+[[concept]]
+id = '13-pauli'
+label = 'Matrices de Pauli, rotation d’un spineur'
+sheet = '''
+Poly : 15.2 et 15.3. $\hat{\mathbf S}=\frac\hbar2\boldsymbol\sigma$ :
+
+$$\sigma_x=\begin{pmatrix}0&1\cr1&0\end{pmatrix},\quad \sigma_y=\begin{pmatrix}0&-i\cr i&0\end{pmatrix},\quad \sigma_z=\begin{pmatrix}1&0\cr0&-1\end{pmatrix}$$
+
+$$\sigma_i^2=\mathbb 1,\qquad [\sigma_i,\sigma_j]=2i\,\epsilon_{ijk}\sigma_k$$
+
+Rotation d'angle $\alpha$ autour de $\mathbf n$ :
+
+$$e^{-i\alpha\,\boldsymbol\sigma\cdot\mathbf n/2}=\cos\frac\alpha2\,\mathbb 1-i\,(\boldsymbol\sigma\cdot\mathbf n)\,\sin\frac\alpha2$$
+
+> [!retenir]
+> Un tour de $2\pi$ change le signe du spineur. Il faut $4\pi$ pour revenir.
+> $\boldsymbol\sigma\cdot\mathbf n$ a pour valeurs propres $\pm1$, quel que soit $\mathbf n$.
+> Mesurer le spin dans n'importe quelle direction donne $\pm\frac\hbar2$.
+
+> [!piege]
+> Le poly écrit $+i$ dans (626) et (628). Le bon signe est $-i$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Quelle matrice est $\sigma_y$ ?'
+options = [
+  '$\begin{pmatrix}0&-i\cr i&0\end{pmatrix}$',
+  '$\begin{pmatrix}0&i\cr i&0\end{pmatrix}$',
+  '$\begin{pmatrix}0&1\cr-1&0\end{pmatrix}$',
+]
+answer = [1]
+explain = 'Elle doit être hermitienne. La troisième ne l’est pas.'
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Que vaut $\sigma_i^2$ ?'
+options = ['$\mathbb 1$', '$0$', '$\sigma_i$']
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = 'Une rotation de $2\pi$ redonne exactement le même spineur.'
+answer = false
+explain = '$\cos\pi=-1$ : le spineur change de signe.'
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = 'Angle de rotation qui ramène le spineur à lui-même, en unités de $\pi$ ?'
+answer = 4
+after = 'c'
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = 'On mesure $\hat S_x$ sur un électron. Résultats possibles ?'
+options = ['$\pm\frac\hbar2$', '$\pm\hbar$', '$0$ seulement']
+answer = [1]
+
+[[concept]]
+id = '13-couplage'
+label = 'Couplage spin-orbite'
+sheet = '''
+Poly : 15.5. $\hat{\mathbf J}=\hat{\mathbf L}+\hat{\mathbf S}$, avec $j=\ell\pm\frac12$.
+
+$$\hat{\mathbf L}\cdot\hat{\mathbf S}=\frac12\left(\hat J^2-\hat L^2-\hat S^2\right)$$
+
+Dans un état $|\ell\,j\,m\rangle$ :
+
+$$\langle\hat{\mathbf L}\cdot\hat{\mathbf S}\rangle=\frac{\hbar^2}2\left[j(j+1)-\ell(\ell+1)-\frac34\right]$$
+
+> [!retenir]
+> Cela vaut $\frac{\hbar^2}{2}\ell$ si $j=\ell+\frac12$, et $-\frac{\hbar^2}{2}(\ell+1)$ si $j=\ell-\frac12$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Pour $\ell=1$ et un spin $\frac12$, valeurs possibles de $j$ ?'
+options = ['$\frac12$ ou $\frac32$', '$0$ ou $1$', '$1$ seulement']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Comment écrire $\hat{\mathbf L}\cdot\hat{\mathbf S}$ ?'
+options = [
+  '$\frac12(\hat J^2-\hat L^2-\hat S^2)$',
+  '$\hat J^2-\hat L^2-\hat S^2$',
+  '$\frac12(\hat J^2+\hat L^2+\hat S^2)$',
+]
+answer = [1]
+explain = '$\hat J^2=\hat L^2+\hat S^2+2\hat{\mathbf L}\cdot\hat{\mathbf S}$.'
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = 'Que vaut $\langle\hat{\mathbf L}\cdot\hat{\mathbf S}\rangle/\hbar^2$ pour $\ell=1$, $j=\frac32$ ?'
+answer = 0.5
+tolerance = 0.01
+explain = '$\frac12\left(\frac{15}4-2-\frac34\right)=\frac12$.'

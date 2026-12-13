@@ -1,0 +1,251 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '4'
+title = 'Marches, puits, diffusion'
+
+[[concept]]
+id = '4-raccordement'
+label = 'La recette du raccordement'
+sheet = '''
+Poly : 8.1 et 8.3. TD1, TD2.
+
+1. Couper l'espace en zones où $V$ est constant.
+2. Dans chaque zone :
+   - si $E>V$ : $e^{\pm ikx}$, avec $k^2=\frac{2m}{\hbar^2}(E-V)$ ;
+   - si $E<V$ : $e^{\pm\kappa x}$, avec $\kappa^2=\frac{2m}{\hbar^2}(V-E)$.
+3. État lié : **enlever l'exponentielle qui diverge**.
+4. Potentiel pair : chercher les états pairs et impairs **séparément**.
+5. Raccorder $\varphi$ et $\varphi^\prime$ aux bords.
+
+> [!piege]
+> Sur un **mur infini**, $\varphi$ est continue (et nulle), mais $\varphi^\prime$ peut sauter.
+
+> [!piege]
+> Si la masse change d'une zone à l'autre : raccorder $\varphi$ et $\varphi^\prime/m$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'À un saut **fini** de $V$, quelles quantités sont continues ?'
+options = ['$\varphi$ et $\varphi^\prime$', '$\varphi$ seulement', '$\varphi^\prime$ seulement']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Sur un mur **infini**…'
+options = [
+  '$\varphi$ est nulle, et $\varphi^\prime$ peut sauter',
+  '$\varphi$ et $\varphi^\prime$ sont continues',
+  '$\varphi^\prime$ est nulle',
+]
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'La masse vaut $m_1$ à gauche et $m_2$ à droite. Que raccorde-t-on ?'
+options = ['$\varphi$ et $\varphi^\prime/m$', '$\varphi$ et $\varphi^\prime$', '$\varphi/m$ et $\varphi^\prime$']
+answer = [1]
+explain = 'On intègre l’équation à travers le saut. Le terme cinétique est $\frac{d}{dx}\frac1m\frac{d\varphi}{dx}$.'
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = 'Pour un état lié, on garde l’exponentielle qui diverge à l’infini.'
+answer = false
+explain = 'Elle n’est pas de carré sommable.'
+
+[[concept]]
+id = '4-puits-infini'
+label = 'Puits infini'
+sheet = '''
+TD1. Puits de largeur $L$.
+
+$$\varphi_n(x)=\sqrt{\frac2L}\,\sin\frac{n\pi x}{L},\qquad E_n=\frac{\hbar^2\pi^2n^2}{2mL^2},\qquad n\ge1$$
+
+> [!retenir]
+> - $E_n\propto n^2$.
+> - $E_1>0$ : la particule ne peut pas être au repos.
+> - Si $L\to\infty$, $E_1\to0$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Dans le puits infini, $E_n$ est proportionnel à…'
+options = ['$n^2$', '$n$', '$1/n^2$']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = 'Que vaut $E_3/E_1$ ?'
+answer = 9
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'On double la largeur $L$. Le niveau $E_1$ est…'
+options = ['divisé par 4', 'divisé par 2', 'inchangé']
+answer = [1]
+explain = '$E_1\propto1/L^2$.'
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = 'Le niveau fondamental du puits infini peut avoir une énergie nulle.'
+answer = false
+explain = 'Pour $n=0$, $\varphi=0$ : ce n’est pas un état. Et Heisenberg interdit $p=0$ dans une boîte.'
+
+[[concept]]
+id = '4-puits-fini'
+label = 'Puits fini, deutéron'
+sheet = '''
+Poly : 8.3.2. Puits $-V_0$ sur $[-a,a]$.
+
+$V_0=\frac{\hbar^2q_0^2}{2m}$, $E=-\frac{\hbar^2k^2}{2m}$, et $q=\sqrt{q_0^2-k^2}$ dedans.
+
+**États pairs** : $\tan qa=\frac kq$. **États impairs** : $\cot qa=-\frac kq$.
+On résout graphiquement. Un nouvel état apparaît chaque fois que $q_0a$ passe un multiple de $\pi/2$.
+
+> [!retenir]
+> Un puits symétrique à une dimension a **toujours** au moins un état lié (pair).
+
+**Deutéron** (partiel octobre 2018) : mur en $r=0$. Il faut $u(0)=0$.
+On garde seulement les états **impairs** : $q\cot qa=-k$.
+
+> [!retenir]
+> Un état lié existe seulement si $q_0a\ge\frac\pi2$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Le potentiel est pair. Comment chercher les états liés ?'
+options = [
+  'Chercher les états pairs et impairs séparément',
+  'Chercher seulement les états pairs',
+  'La parité ne sert à rien',
+]
+answer = [1]
+explain = '$[\hat H,\hat\Pi]=0$ : on peut prendre des états propres de la parité.'
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = 'Un puits fini symétrique à une dimension a toujours au moins un état lié.'
+answer = true
+explain = 'La courbe des états pairs coupe toujours la première branche.'
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'Deutéron (mur en $r=0$) : quels états du puits fini restent ?'
+options = ['les impairs', 'les pairs', 'tous']
+answer = [1]
+explain = 'Il faut $u(0)=0$, comme un état impair.'
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = 'Deutéron : à quelle condition existe-t-il un état lié ?'
+options = ['$q_0a\ge\pi/2$', '$q_0a\ge\pi$', 'toujours']
+answer = [1]
+explain = 'Il faut atteindre la première branche impaire.'
+
+[[concept]]
+id = '4-marche'
+label = 'Marche de potentiel'
+sheet = '''
+TD2. Marche de hauteur $V_0$.
+
+**Si $E>V_0$** :
+
+$$T=\frac{4k_1k_2}{(k_1+k_2)^2},\qquad R=\left(\frac{k_1-k_2}{k_1+k_2}\right)^2,\qquad R+T=1$$
+
+Une partie est réfléchie, même si la particule a assez d'énergie.
+
+**Si $E<V_0$** : $R=1$. Une onde évanescente $e^{-\kappa x}$ entre un peu dans la marche.
+Elle porte un courant nul.
+
+> [!piege]
+> $R$ et $T$ se calculent avec les **courants**, pas les amplitudes.
+> Les vitesses ne sont pas les mêmes des deux côtés.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = 'Si $E>V_0$, la particule passe toujours la marche ($R=0$).'
+answer = false
+explain = 'Il y a une réflexion partielle, sauf si $k_1=k_2$.'
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Si $E<V_0$…'
+options = [
+  '$R=1$, avec une onde évanescente dans la marche',
+  '$R=0$',
+  '$T=1/2$',
+]
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'Pourquoi calcule-t-on $T$ avec les courants ?'
+options = [
+  'Les vitesses sont différentes des deux côtés',
+  'Les amplitudes sont toujours égales',
+  'Le courant est toujours nul',
+]
+answer = [1]
+explain = '$j=\frac{\hbar k}{m}|A|^2$ : il faut tenir compte de $k$.'
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = 'Marche avec $k_2=k_1/2$. Que vaut $T$ ? (deux décimales)'
+answer = 0.889
+tolerance = 0.01
+explain = '$T=\frac{4\cdot1\cdot\frac12}{(3/2)^2}=\frac{2}{9/4}=\frac89$.'
+
+[[concept]]
+id = '4-barriere'
+label = 'Effet tunnel'
+sheet = '''
+TD2. Barrière de hauteur $V_0$ et de largeur $a$, avec $E<V_0$.
+
+$$T=\left[1+\frac{V_0^2\sinh^2(\kappa a)}{4E(V_0-E)}\right]^{-1}$$
+
+**Barrière épaisse** ($\kappa a\gg1$) :
+
+$$T\simeq\frac{16E(V_0-E)}{V_0^2}\,e^{-2\kappa a}$$
+
+> [!retenir]
+> Classiquement, la particule ne passe pas. En quantique, elle passe un peu.
+> $T$ décroît comme une exponentielle de la largeur.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Pour une barrière épaisse, $T$ est proportionnel à…'
+options = ['$e^{-2\kappa a}$', '$e^{-\kappa a}$', '$1/a$']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Barrière épaisse : on double sa largeur. Le facteur exponentiel de $T$ est…'
+options = ['mis au carré', 'divisé par 2', 'inchangé']
+answer = [1]
+explain = '$e^{-4\kappa a}=\left(e^{-2\kappa a}\right)^2$.'
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = 'En mécanique classique, une particule avec $E<V_0$ ne traverse jamais la barrière.'
+answer = true

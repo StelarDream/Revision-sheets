@@ -1,0 +1,23 @@
+#:schema ../../schema/matiere.schema.json
+id = 'meca-quantique'      # nom de stockage de la progression : ne plus le changer
+title = 'Mécanique quantique 1'
+subtitle = 'L3 PFA'
+
+chapters = [               # dans l'ordre de la frise (ordre du poly)
+  'chapitres/00-contexte.toml',
+  'chapitres/01-outils.toml',
+  'chapitres/02-matrices.toml',
+  'chapitres/03-position-fourier.toml',
+  'chapitres/04-potentiels-1d.toml',
+  'chapitres/05-paquet-gaussien.toml',
+  'chapitres/06-oscillateur.toml',
+  'chapitres/07-liaisons-fortes.toml',
+  'chapitres/08-produit-tensoriel.toml',
+  'chapitres/09-symetries.toml',
+  'chapitres/10-bloch.toml',
+  'chapitres/11-deux-niveaux.toml',
+  'chapitres/12-moment-cinetique.toml',
+  'chapitres/13-spin.toml',
+  'chapitres/14-hydrogene.toml',
+  'chapitres/15-annales.toml',
+]

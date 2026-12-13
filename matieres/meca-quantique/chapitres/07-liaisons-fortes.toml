@@ -1,0 +1,125 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '7'
+title = 'Chimie quantique : liaisons fortes'
+
+[[concept]]
+id = '7-deux-sites'
+label = 'Deux sites : éthylène'
+sheet = '''
+Poly : 10.1. Une orbitale par atome. Énergie de site $E_0$, saut $-A$ avec $A>0$.
+
+$$H=\begin{pmatrix}E_0&-A\cr-A&E_0\end{pmatrix}$$
+
+- Liant : $\frac{1}{\sqrt2}(|1\rangle+|2\rangle)$, énergie $E_0-A$.
+- Antiliant : $\frac{1}{\sqrt2}(|1\rangle-|2\rangle)$, énergie $E_0+A$.
+
+> [!retenir]
+> Chaque niveau reçoit **deux électrons** (spin).
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Avec $A>0$, quel état est le plus bas ?'
+options = [
+  '$\frac{1}{\sqrt2}(|1\rangle+|2\rangle)$, énergie $E_0-A$',
+  '$\frac{1}{\sqrt2}(|1\rangle-|2\rangle)$, énergie $E_0-A$',
+  '$|1\rangle$, énergie $E_0$',
+]
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = 'Combien d’électrons au plus sur un niveau non dégénéré ?'
+answer = 2
+
+[[concept]]
+id = '7-chaine'
+label = 'Chaîne ouverte : butadiène'
+sheet = '''
+Examen mai 2016 (poly p. 72). Chaîne de $N$ sites.
+
+$$-A\,c_{n-1}+\varepsilon\,c_n-A\,c_{n+1}=E\,c_n$$
+
+On ajoute des sites fictifs : $c_0=c_{N+1}=0$. On essaie $c_n=\alpha\sin kn+\beta\cos kn$.
+
+$$\beta=0,\qquad k_p=\frac{p\pi}{N+1},\qquad E_p=\varepsilon-2A\cos k_p$$
+
+**Butadiène** ($N=4$) : 4 électrons remplissent $p=1$ et $p=2$.
+
+$$E_{tot}=4\varepsilon-2\sqrt5\,A\approx4\varepsilon-4{,}47\,A$$
+
+Deux doubles liaisons isolées donnent $4\varepsilon-4A$. Le gain vaut $\approx0{,}47A$.
+La liaison 2-3 est donc un peu plus qu'une liaison simple.
+
+> [!retenir]
+> Extrémités fixées : des **sinus**, comme dans le puits infini.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Énergies d’une chaîne ouverte de $N$ sites ?'
+options = [
+  '$\varepsilon-2A\cos\frac{p\pi}{N+1}$',
+  '$\varepsilon-2A\cos\frac{2\pi p}{N}$',
+  '$\varepsilon-A\,p^2$',
+]
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Pour une chaîne ouverte, les coefficients $c_n$ sont…'
+options = ['des sinus', 'des ondes planes $e^{ikn}$', 'constants']
+answer = [1]
+explain = 'Il faut $c_0=0$, donc $\beta=0$.'
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = 'Butadiène : gain d’énergie par rapport à deux liaisons isolées, en unités de $A$ ? (deux décimales)'
+answer = 0.472
+tolerance = 0.01
+hint = '$\cos36^\circ+\cos72^\circ=\frac{\sqrt5}{2}$.'
+explain = '$4A\cdot\frac{\sqrt5}{2}-4A=(2\sqrt5-4)A\approx0{,}47A$.'
+
+[[concept]]
+id = '7-cycle'
+label = 'Cycle : benzène'
+sheet = '''
+Poly : 10.2. Cycle de $N$ sites : $c_{n+N}=c_n$, donc $c_n\propto e^{ikn}$.
+
+$$E_q=E_0-2A\cos\frac{2\pi q}{N},\qquad q=0,\dots,N-1$$
+
+**Benzène** ($N=6$) : $E_0-2A$ (une fois), $E_0-A$ (deux fois), $E_0+A$ (deux fois), $E_0+2A$ (une fois).
+
+> [!retenir]
+> Cycle : ondes planes. Chaîne : sinus.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Énergies d’un cycle de $N$ sites ?'
+options = [
+  '$E_0-2A\cos\frac{2\pi q}{N}$',
+  '$E_0-2A\cos\frac{q\pi}{N+1}$',
+  '$E_0-qA$',
+]
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = 'Benzène : combien de fois le premier niveau excité $E_0-A$ apparaît-il ?'
+answer = 2
+explain = '$q=1$ et $q=5$ donnent le même cosinus.'
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = 'Benzène, 6 électrons : énergie totale moins $6E_0$, en unités de $A$ ?'
+answer = -8
+explain = '$2(E_0-2A)+4(E_0-A)=6E_0-8A$.'

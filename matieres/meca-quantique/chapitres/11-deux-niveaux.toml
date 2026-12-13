@@ -1,0 +1,265 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '11'
+title = 'Systèmes à deux niveaux'
+
+[[concept]]
+id = '11-h2plus'
+label = 'Double puits, ion $H_2^+$'
+sheet = '''
+Poly : 13.2 et 13.3. Corrigé décembre 2025, partie 1.
+
+Un électron, deux puits. États $|\varphi_1\rangle$ et $|\varphi_2\rangle$. Couplage par effet tunnel :
+
+$$H=\begin{pmatrix}E_0&-A\cr-A&E_0\end{pmatrix},\qquad E_\mp=E_0\mp A$$
+
+- Fondamental : $|S\rangle=\frac{1}{\sqrt2}(|\varphi_1\rangle+|\varphi_2\rangle)$, énergie $E_0-A$.
+- Excité : $|AS\rangle=\frac{1}{\sqrt2}(|\varphi_1\rangle-|\varphi_2\rangle)$, énergie $E_0+A$.
+
+**Partir de $|S\rangle$** : état stationnaire. $P_1(t)=\frac12$ toujours.
+
+**Partir de $|\varphi_1\rangle$** : oscillation de Rabi.
+
+$$P_1(t)=\cos^2\frac{At}{\hbar},\qquad P_2(t)=\sin^2\frac{At}{\hbar}$$
+
+> [!retenir]
+> Une mesure de l'énergie donne $E_0-A$ ou $E_0+A$, avec la probabilité $\frac12$ chacune.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Avec $A>0$, quel est l’état fondamental ?'
+options = [
+  '$\frac{1}{\sqrt2}(|\varphi_1\rangle+|\varphi_2\rangle)$, énergie $E_0-A$',
+  '$\frac{1}{\sqrt2}(|\varphi_1\rangle-|\varphi_2\rangle)$, énergie $E_0-A$',
+  '$|\varphi_1\rangle$, énergie $E_0$',
+]
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'On part de $|\varphi_1\rangle$. Probabilité d’être dans le puits 1 au temps $t$ ?'
+options = ['$\cos^2(At/\hbar)$', '$\cos(At/\hbar)$', '$\frac12$']
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = 'Premier instant où la particule est toute dans le puits 2, en unités de $\hbar/A$ ? (deux décimales)'
+answer = 1.571
+tolerance = 0.01
+after = 'b'
+explain = '$\cos^2(At/\hbar)=0$ pour $At/\hbar=\pi/2$.'
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = 'On part de $|S\rangle$. La probabilité d’être dans le puits 1 vaut $\frac12$ à tout instant.'
+answer = true
+explain = '$|S\rangle$ est un état propre de $H$ : il est stationnaire.'
+
+[[concept]]
+id = '11-parite'
+label = 'Parité'
+sheet = '''
+Corrigé décembre 2025. La parité échange les deux puits :
+
+$$\Pi=\begin{pmatrix}0&1\cr1&0\end{pmatrix},\qquad \Pi\varphi_1=\varphi_2,\qquad \Pi\varphi_2=\varphi_1$$
+
+$\Pi$ est hermitien et $\Pi^2=\mathbb 1$. Valeurs propres : $\pm1$.
+
+> [!retenir]
+> $[\Pi,H]=0$ : on peut chercher des états propres communs.
+> $|S\rangle$ est pair ($+1$), $|AS\rangle$ est impair ($-1$).
+
+> [!piege]
+> Le corrigé écrit « $\Pi\varphi_1=\Pi\varphi_2$ ». Il faut $\Pi\varphi_1=\varphi_2$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Que vaut $\Pi\varphi_1$ ?'
+options = ['$\varphi_2$', '$\varphi_1$', '$-\varphi_1$']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Valeurs propres de la parité ?'
+options = ['$\pm1$', '$0$ et $1$', '$\pm i$']
+answer = [1]
+explain = '$\Pi^2=\mathbb 1$.'
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = 'Si $[\Pi,H]=0$, on peut chercher une base propre commune à $\Pi$ et $H$.'
+answer = true
+
+[[concept]]
+id = '11-anticroisement'
+label = 'Deux énergies différentes : anticroisement'
+sheet = '''
+Cas général :
+
+$$H=\begin{pmatrix}E_1&W\cr W^*&E_2\end{pmatrix},\qquad E_\pm=\frac{E_1+E_2}{2}\pm\sqrt{\left(\frac{E_1-E_2}{2}\right)^2+|W|^2}$$
+
+> [!retenir]
+> Sans couplage, les niveaux se croisent quand $E_1=E_2$.
+> Avec couplage, ils s'évitent. L'écart minimal vaut $2|W|$.
+
+On part de $|1\rangle$. Probabilité de passer en $|2\rangle$ :
+
+$$P_{1\to2}(t)=\frac{|W|^2}{\left(\frac{E_1-E_2}{2}\right)^2+|W|^2}\,\sin^2\frac{(E_+-E_-)\,t}{2\hbar}$$
+
+L'oscillation est complète seulement si $E_1=E_2$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Valeurs propres de $\begin{pmatrix}E_1&W\cr W^*&E_2\end{pmatrix}$ ?'
+options = [
+  '$\frac{E_1+E_2}{2}\pm\sqrt{\left(\frac{E_1-E_2}{2}\right)^2+|W|^2}$',
+  '$E_1\pm|W|$ et $E_2\pm|W|$',
+  '$\frac{E_1+E_2}{2}\pm|W|$',
+]
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = 'Avec $|W|=0{,}5$ (même unité que $E$), que vaut l’écart minimal entre les deux niveaux ?'
+answer = 1
+tolerance = 0.001
+explain = 'Au croisement $E_1=E_2$, l’écart vaut $2|W|=1$.'
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = 'Avec un couplage $W\neq0$, les deux niveaux se croisent.'
+answer = false
+explain = 'Ils s’évitent : c’est un anticroisement.'
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = 'Si $E_1\neq E_2$, on peut quand même passer à 100 % de $|1\rangle$ à $|2\rangle$.'
+answer = false
+explain = 'L’amplitude maximale vaut $\frac{|W|^2}{(\Delta E/2)^2+|W|^2}<1$.'
+
+[[concept]]
+id = '11-neutrinos'
+label = 'Oscillations de neutrinos'
+sheet = '''
+Partiel novembre 2017 (poly p. 90). Deux saveurs, $\nu_e$ et $\nu_\mu$.
+
+$$|\nu_1\rangle=\alpha|\nu_e\rangle+\beta|\nu_\mu\rangle,\qquad |\nu_2\rangle=-\beta|\nu_e\rangle+\alpha|\nu_\mu\rangle$$
+
+Avec $\alpha=\cos\frac\theta2$ et $\beta=\sin\frac\theta2$. Donc $|\nu_e\rangle=\alpha|\nu_1\rangle-\beta|\nu_2\rangle$.
+
+$$P_{\nu_e}(t)=1-\sin^2\theta\,\sin^2\frac{\Delta E\,t}{2\hbar}$$
+
+Ultra-relativiste : $\Delta E\simeq\frac{\Delta(m^2)\,c^4}{2pc}$.
+
+> [!retenir]
+> Sans mélange ($\theta=0$), pas d'oscillation. C'est pourquoi les oscillations prouvent que les neutrinos ont une masse.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Probabilité de retrouver un $\nu_e$ au temps $t$ ?'
+options = [
+  '$1-\sin^2\theta\,\sin^2\frac{\Delta Et}{2\hbar}$',
+  '$\sin^2\theta\,\sin^2\frac{\Delta Et}{2\hbar}$',
+  '$\cos^2\frac{\Delta Et}{\hbar}$',
+]
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = 'Sans mélange ($\theta=0$), il n’y a pas d’oscillation.'
+answer = true
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = 'Mélange maximal ($\sin^2\theta=1$) : valeur minimale de $P_{\nu_e}$ ?'
+answer = 0
+after = 'a'
+
+[[concept]]
+id = '11-instable'
+label = 'État instable, hamiltonien non hermitien'
+sheet = '''
+Examen novembre 2019 (poly p. 91).
+
+Une énergie $E_0-\frac i2\hbar\Gamma$ : l'amplitude décroît en $e^{-\Gamma t/2}$.
+La probabilité décroît en $e^{-\Gamma t}$. Durée de vie : $1/\Gamma$.
+
+**Méthode.** $\hat H=\hat\Sigma+\hat\Delta$, avec $\hat\Sigma=(E_0-\frac i4\hbar\Gamma)\,\mathbb 1$ :
+
+$$\hat\Delta=\begin{pmatrix}-\frac i4\hbar\Gamma&W\cr W&\frac i4\hbar\Gamma\end{pmatrix},\qquad \hat\Delta^2=\left(W^2-\frac{\hbar^2\Gamma^2}{16}\right)\mathbb 1$$
+
+> [!retenir]
+> - $W>\hbar\Gamma/4$ : énergies séparées, même durée de vie.
+> - $W<\hbar\Gamma/4$ : même énergie, durées de vie différentes.
+> - $W=\hbar\Gamma/4$ : la matrice n'est pas diagonalisable.
+
+On part de l'état stable $|\varphi_2\rangle$ (cas $W>\hbar\Gamma/4$) :
+
+$$P_{12}(t)=\frac{W^2}{\varepsilon_0^2}\,\sin^2\frac{\varepsilon_0t}{\hbar}\,e^{-\Gamma t/2}$$
+
+C'est une oscillation de Rabi amortie.
+
+> [!piege]
+> $\hat H$ n'est pas hermitien : ses vecteurs propres ne sont pas orthogonaux en général.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Énergie $E_0-\frac i2\hbar\Gamma$. Comment décroît la **probabilité** ?'
+options = ['$e^{-\Gamma t}$', '$e^{-\Gamma t/2}$', '$e^{-2\Gamma t}$']
+answer = [1]
+explain = 'L’amplitude décroît en $e^{-\Gamma t/2}$. On prend le module au carré.'
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = 'Avec $\Gamma=2\ \mathrm{s}^{-1}$, quelle est la durée de vie, en secondes ?'
+answer = 0.5
+tolerance = 0.001
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = 'Les vecteurs propres d’un hamiltonien non hermitien sont toujours orthogonaux.'
+answer = false
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = 'Que se passe-t-il quand $W>\hbar\Gamma/4$ ?'
+options = [
+  'Énergies séparées, même durée de vie',
+  'Même énergie, durées de vie différentes',
+  'La matrice ne se diagonalise pas',
+]
+answer = [1]
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = 'Et quand $W=\hbar\Gamma/4$ exactement ?'
+options = [
+  '''La matrice n'est pas diagonalisable''',
+  'Les deux états sont stables',
+  'Le couplage disparaît',
+]
+answer = [1]
+explain = '$\hat\Delta^2=0$ mais $\hat\Delta\neq0$.'
