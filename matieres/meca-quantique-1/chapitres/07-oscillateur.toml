@@ -1,0 +1,332 @@
+#:schema ../../../schema/chapitre.schema.json
+id = 'oscillateur'
+kicker = 'Poly · §9'
+title = 'Oscillateur harmonique'
+
+[[concept]]
+id = 'os-echelles'
+label = 'Échelles et estimations'
+sheet = '''
+$$\hat H = \frac{\hat p^2}{2m} + \frac12m\omega^2\hat x^2, \qquad b = \sqrt{\frac{\hbar}{m\omega}}$$
+
+$b$ est la **longueur caractéristique**, et $\hbar\omega$ l'énergie caractéristique.
+
+**Estimation par Heisenberg.** Si $\Delta x \sim b$, alors $\Delta p \sim \hbar/b$ :
+
+$$E(b) \sim \frac{\hbar^2}{2mb^2} + \frac12m\omega^2b^2$$
+
+Le minimum est en $b^2 = \hbar/m\omega$ et donne $E_0 \sim \hbar\omega$.
+Avec $\Delta x\,\Delta p \geq \hbar/2$, on trouve la valeur exacte $\hbar\omega/2$.
+
+**Estimation par de Broglie.** La largeur classique contient $n$ demi-longueurs d'onde.
+On trouve $E_n \simeq n\,\dfrac{\pi}{4}\,\hbar\omega$ : **linéaire en $n$** (au lieu de $n^2$ dans un puits infini).
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''La longueur caractéristique de l'oscillateur est :'''
+options = ['$\sqrt{\hbar/m\omega}$', '$\hbar/m\omega$', '$\sqrt{m\omega/\hbar}$', '$\hbar\omega$']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Avec $\Delta p \sim \hbar/b$, quelle énergie minimale trouve-t-on, en unités de $\hbar\omega$ ?'''
+answer = 1
+explain = '''$\frac{\hbar\omega}{2} + \frac{\hbar\omega}{2}$ en $b^2 = \hbar/m\omega$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''L'énergie exacte du fondamental vaut $\hbar\omega/2$.'''
+answer = true
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Selon l'estimation de de Broglie, $E_n$ varie avec $n$ comme :'''
+options = ['$n$', '$n^2$', '$\sqrt n$', '$1/n^2$']
+answer = [1]
+
+[[concept]]
+id = 'os-echelle'
+label = '''Opérateurs d'échelle'''
+sheet = '''
+On pose $\hat X = \hat x/b$ et $\hat P = \hat p\,b/\hbar$, donc $[\hat X,\hat P] = i$.
+
+$$\hat a = \frac{\hat X + i\hat P}{\sqrt2}, \qquad \hat a^\dagger = \frac{\hat X - i\hat P}{\sqrt2}, \qquad [\hat a,\hat a^\dagger] = 1$$
+
+$$\hat H = \hbar\omega\left(\hat a^\dagger\hat a + \frac12\right), \qquad E_n = \hbar\omega\left(n + \frac12\right), \quad n \in \mathbb N$$
+
+$$\hat a|n\rangle = \sqrt n\,|n-1\rangle, \qquad \hat a^\dagger|n\rangle = \sqrt{n+1}\,|n+1\rangle, \qquad \hat a|0\rangle = 0$$
+
+- $\hat a$ **descend** d'un niveau, $\hat a^\dagger$ **monte**.
+- $\hat a^\dagger\hat a$ est positif, donc la descente doit s'arrêter : c'est $\hat a|0\rangle = 0$.
+
+[Voir l'annexe : pourquoi $\hat a$ descend →](#annexe)
+'''
+annexe = '''
+On pose $\hat n = \hat a^\dagger\hat a$. Avec $[\hat a,\hat a^\dagger] = 1$ :
+
+$$[\hat n,\hat a] = -\hat a, \qquad [\hat n,\hat a^\dagger] = \hat a^\dagger$$
+
+Si $\hat n|n\rangle = n|n\rangle$ :
+
+$$\hat n\,(\hat a|n\rangle) = (\hat a\hat n - \hat a)|n\rangle = (n-1)\,\hat a|n\rangle$$
+
+Donc $\hat a|n\rangle$ est vecteur propre avec la valeur $n - 1$.
+
+**Norme :** $\|\hat a|n\rangle\|^2 = \langle n|\hat a^\dagger\hat a|n\rangle = n \geq 0$.
+Si $n$ n'était pas entier, on descendrait vers des valeurs négatives : impossible.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Que vaut $[\hat a,\hat a^\dagger]$ ?'''
+options = ['$1$', '$-1$', '$0$', '$i$']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Que vaut $E_3$, en unités de $\hbar\omega$ ?'''
+answer = 3.5
+tolerance = 0.001
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''$\hat a^\dagger|2\rangle = c\,|3\rangle$. Que vaut $c$ ?'''
+answer = 1.732
+tolerance = 0.005
+explain = '''$\sqrt{2+1} = \sqrt3$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''$\hat a|0\rangle = 0$.'''
+answer = true
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Que vaut $\hat H$ avec les opérateurs d'échelle ?'''
+options = ['$\hbar\omega(\hat a^\dagger\hat a + 1/2)$', '$\hbar\omega\,\hat a\hat a^\dagger$', '$\hbar\omega(\hat a^\dagger\hat a - 1/2)$', '$\hbar\omega(\hat a + \hat a^\dagger)$']
+answer = [1]
+
+[[concept.question]]
+id = 'f'
+type = 'numeric'
+text = '''$\hat a|4\rangle = c\,|3\rangle$. Que vaut $c$ ?'''
+answer = 2
+
+[[concept.question]]
+id = 'g'
+type = 'mcq'
+text = '''Pourquoi les valeurs de $n$ sont-elles des entiers positifs ?'''
+options = ['''$\hat a^\dagger\hat a$ est positif, donc la descente doit s'arrêter.''', '''$\hat H$ est hermitien.''', '''$b$ est réel.''', '''Par convention.''']
+answer = [1]
+
+[[concept]]
+id = 'os-elements'
+label = 'Éléments de matrice de $x$ et $p$'
+sheet = '''
+$$\hat x = \frac{b}{\sqrt2}\left(\hat a + \hat a^\dagger\right), \qquad \hat p = \frac{i\hbar}{b\sqrt2}\left(\hat a^\dagger - \hat a\right)$$
+
+- $\langle m|\hat x|n\rangle \neq 0$ seulement si $m = n \pm 1$.
+- $\langle 1|\hat x|0\rangle = b/\sqrt2$.
+- $\langle x\rangle_n = \langle p\rangle_n = 0$.
+
+$$\langle x^2\rangle_n = b^2\left(n + \frac12\right), \qquad \langle p^2\rangle_n = \frac{\hbar^2}{b^2}\left(n + \frac12\right)$$
+
+$$\Delta x\,\Delta p = \hbar\left(n + \frac12\right)$$
+
+Le fondamental atteint le minimum de Heisenberg, $\hbar/2$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''Que vaut $\langle x^2\rangle_2$, en unités de $b^2$ ?'''
+answer = 2.5
+tolerance = 0.001
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Que vaut $\Delta x\,\Delta p$ dans le fondamental, en unités de $\hbar$ ?'''
+answer = 0.5
+tolerance = 0.001
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Que vaut $\langle 1|\hat x|0\rangle$, en unités de $b$ ?'''
+answer = 0.707
+tolerance = 0.005
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''$\langle 3|\hat x|1\rangle \neq 0$.'''
+answer = false
+explain = '''$\hat x$ change $n$ de $\pm1$ seulement.'''
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Que vaut $\langle x\rangle_n$ ?'''
+options = ['0', '$b\sqrt n$', '$b/2$', '$b(n+1/2)$']
+answer = [1]
+
+[[concept.question]]
+id = 'f'
+type = 'mcq'
+text = '''$\hat x$ en fonction des opérateurs d'échelle :'''
+options = ['$\frac{b}{\sqrt2}(\hat a + \hat a^\dagger)$', '$\frac{b}{\sqrt2}(\hat a - \hat a^\dagger)$', '$b\,\hat a^\dagger\hat a$', '$\frac{i b}{\sqrt2}(\hat a^\dagger - \hat a)$']
+answer = [1]
+
+[[concept]]
+id = 'os-fonctions'
+label = '''Fonctions d'onde et méthode des séries'''
+sheet = '''
+Avec $\xi = x/b$ : $\psi_0 \propto e^{-\xi^2/2}$ (car $\hat a|0\rangle = 0$).
+$\psi_n = H_n(\xi)\,e^{-\xi^2/2}$, avec $H_n$ un polynôme de Hermite de degré $n$.
+- Parité de $\psi_n$ : $(-1)^n$.
+- $\psi_n$ a $n$ **nœuds**.
+
+**Méthode des séries (partiel 2018).**
+1. Équation sans dimension : $\psi'' + (2\varepsilon - X^2)\psi = 0$, avec $\varepsilon = E/\hbar\omega$.
+2. À l'infini, $\psi \sim e^{-X^2/2}$.
+3. On pose $\psi = h(X)e^{-X^2/2}$ : $h'' - 2Xh' + (2\varepsilon - 1)h = 0$.
+4. Série paire : $a_{2k+2} = \dfrac{4k + 1 - 2\varepsilon}{(2k+2)(2k+1)}\,a_{2k}$.
+5. Une série infinie croît comme $e^{X^2}$ : il faut la **couper**. On obtient $\varepsilon = 2k + \tfrac12$.
+
+Exemple : $\psi_2 \propto (1 - 2X^2)\,e^{-X^2/2}$, $E_2 = \tfrac52\hbar\omega$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''Combien de nœuds a $\psi_3$ ?'''
+answer = 3
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''$\psi_3$ est une fonction impaire.'''
+answer = true
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Pourquoi faut-il couper la série ?'''
+options = ['''Une série infinie croît comme $e^{X^2}$ : $\psi$ ne serait pas normalisable.''', '''Pour simplifier le calcul.''', '''Parce que $\varepsilon$ est entier.''', '''Parce que le potentiel est pair.''']
+answer = [1]
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Série paire coupée après $a_2$ ($k = 1$). Que vaut $\varepsilon = E/\hbar\omega$ ?'''
+answer = 2.5
+tolerance = 0.001
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Que vaut $\psi_2$, à une constante près ($X = x/b$) ?'''
+options = ['$(1 - 2X^2)e^{-X^2/2}$', '$X\,e^{-X^2/2}$', '$(1 + 2X^2)e^{-X^2/2}$', '$X^2 e^{+X^2/2}$']
+answer = [1]
+
+[[concept.question]]
+id = 'f'
+type = 'mcq'
+text = '''Le fondamental de l'oscillateur est :'''
+options = ['''une gaussienne $e^{-x^2/2b^2}$''', '''un sinus''', '''une exponentielle $e^{-|x|/b}$''', '''une constante''']
+answer = [1]
+
+[[concept]]
+id = 'os-champ'
+label = 'Oscillateur dans un champ'
+sheet = '''
+On ajoute une force constante : $V = \frac12m\omega^2x^2 - \eta x$.
+
+**On complète le carré :**
+
+$$V = \frac12m\omega^2\left(x - x_0\right)^2 - \frac{\eta^2}{2m\omega^2}, \qquad x_0 = \frac{\eta}{m\omega^2}$$
+
+$$E_n = \hbar\omega\left(n + \frac12\right) - \frac{\eta^2}{2m\omega^2}$$
+
+- L'**écart** entre niveaux ne change pas.
+- Les états sont **décalés** de $x_0$.
+
+Avec les opérateurs d'échelle : on pose $\hat\alpha = \hat a + \zeta$, et $[\hat\alpha,\hat\alpha^\dagger] = 1$ reste vrai.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = '''Une force constante change l'écart entre deux niveaux voisins de l'oscillateur.'''
+answer = false
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''De combien les niveaux sont-ils décalés ?'''
+options = ['$-\eta^2/2m\omega^2$', '$+\eta^2/2m\omega^2$', '$-\eta x_0/2$ fois $n$', '''Ils ne bougent pas.''']
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Où est le nouveau centre de l'oscillateur ?'''
+options = ['$x_0 = \eta/m\omega^2$', '$x_0 = \eta/m\omega$', '$x_0 = 0$', '$x_0 = \eta\,b$']
+answer = [1]
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Quelle technique résout ce problème le plus vite ?'''
+options = ['Compléter le carré', 'Méthode des séries', 'Effet tunnel', 'Transformée de Fourier']
+answer = [1]
+
+[[concept]]
+id = 'os-2d'
+label = 'Oscillateur à 2 et 3 dimensions'
+sheet = '''
+Oscillateur isotrope à 2D : $\hat H = \hat H_x + \hat H_y$.
+On sépare les variables : $\psi = \psi_{n_x}(x)\,\psi_{n_y}(y)$.
+
+$$E = \hbar\omega\,(n_x + n_y + 1) = \hbar\omega\,(N + 1)$$
+
+Le niveau $N$ est **dégénéré $N + 1$ fois**.
+
+À 3D : $E = \hbar\omega\left(N + \frac32\right)$, avec une dégénérescence $\dfrac{(N+1)(N+2)}{2}$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''Oscillateur isotrope 2D. Énergie du fondamental, en unités de $\hbar\omega$ ?'''
+answer = 1
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Oscillateur isotrope 2D. Dégénérescence du niveau $N = 3$ ?'''
+answer = 4
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Oscillateur isotrope 3D. Dégénérescence du niveau $N = 2$ ?'''
+answer = 6
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Pourquoi peut-on séparer les variables $x$ et $y$ ?'''
+options = ['''$\hat H$ est une somme d'un terme en $x$ et d'un terme en $y$.''', '''Le potentiel est nul.''', '''Les fonctions sont réelles.''', '''$\hat H$ n'est pas hermitien.''']
+answer = [1]

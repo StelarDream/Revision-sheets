@@ -1,0 +1,234 @@
+#:schema ../../../schema/chapitre.schema.json
+id = 'hydrogene'
+kicker = 'Poly · §16'
+title = '''L'atome d'hydrogène'''
+
+[[concept]]
+id = 'hy-kepler'
+label = 'Le problème de Kepler'
+sheet = '''
+Un proton et un électron, avec $V(r) = -e^2/r$ (où $e^2 = q^2/4\pi\varepsilon_0$).
+- On sépare centre de masse et mouvement relatif. Masse réduite : $\mu = \dfrac{m\,m_p}{m + m_p} \approx m$.
+- Force centrale : $\mathbf L$ est **conservé**, l'orbite est plane.
+
+$$E = \frac{p_r^2}{2m} + \frac{|\mathbf L|^2}{2mr^2} - \frac{e^2}{r} = \frac{p_r^2}{2m} + V_\text{eff}(r)$$
+
+- $E < 0$ : état **lié** (ellipse).
+- $E = 0$ : parabole.
+- $E > 0$ : diffusion (hyperbole).
+
+En classique l'électron accéléré rayonne : ce modèle ne tient pas.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = '''Pour une force centrale, le moment cinétique est conservé.'''
+answer = true
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Un état lié correspond à :'''
+options = ['$E < 0$', '$E = 0$', '$E > 0$', '$E = V_\text{eff}(0)$']
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''La masse réduite vaut :'''
+options = ['$\mu = m\,m_p/(m + m_p)$', '$\mu = m + m_p$', '$\mu = m_p/m$', '$\mu = \sqrt{m\,m_p}$']
+answer = [1]
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Le potentiel effectif est :'''
+options = ['$|\mathbf L|^2/2mr^2 - e^2/r$', '$-e^2/r$', '$|\mathbf L|^2/2mr^2$', '$-e^2/r^2$']
+answer = [1]
+
+[[concept]]
+id = 'hy-radial'
+label = '''L'équation radiale'''
+sheet = '''
+$\hat H$ commute avec $\hat L^2$ et $\hat L_z$. On sépare :
+
+$$\psi_{n\ell m}(r,\theta,\varphi) = \frac{\chi_{n\ell}(r)}{r}\;Y_\ell^m(\theta,\varphi)$$
+
+$$-\frac{\hbar^2}{2m}\chi'' + \left[\frac{\hbar^2\ell(\ell+1)}{2mr^2} - \frac{Ze^2}{r}\right]\chi = E\,\chi$$
+
+C'est un problème à **une dimension** sur $r > 0$, avec $\chi(0) = 0$.
+
+Pour $\ell = 0$, pas de barrière centrifuge : l'électron peut approcher le noyau.
+
+**Rayon de Bohr :** $a_0 = \dfrac{\hbar^2}{me^2} \approx 0{,}53$ Å.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Comment écrit-on $\psi_{n\ell m}$ ?'''
+options = ['$\frac{\chi_{n\ell}(r)}{r}Y_\ell^m(\theta,\varphi)$', '$\chi_{n\ell}(r)\,r\,Y_\ell^m$', '$R(r)\,e^{im\theta}$', '$\chi(r)\sin\theta$']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''Pour $\ell = 0$, le potentiel effectif n'a pas de terme centrifuge.'''
+answer = true
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Rayon de Bohr, en ångströms ?'''
+answer = 0.53
+tolerance = 0.01
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Quelle condition impose-t-on à $\chi$ en $r = 0$ ?'''
+options = ['$\chi(0) = 0$', '$\chi(0) = 1$', '''$\chi'(0) = 0$''', 'Aucune']
+answer = [1]
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Le rayon de Bohr vaut :'''
+options = ['$\hbar^2/me^2$', '$e^2/\hbar^2$', '$\hbar/me$', '$me^2/\hbar^2$']
+answer = [1]
+
+[[concept]]
+id = 'hy-niveaux'
+label = '''Niveaux d'énergie'''
+sheet = '''
+$$E_n = -\frac{Z^2\hbar^2}{2ma_0^2}\,\frac{1}{n^2} = -13{,}6\ \text{eV}\times\frac{Z^2}{n^2}$$
+
+- $n = 1, 2, 3, \dots$ : nombre quantique **principal**.
+- $\ell = 0, 1, \dots, n-1$ et $-\ell \leq m \leq \ell$.
+- L'énergie ne dépend que de $n$. Dégénérescence : $n^2$ (ou $2n^2$ avec le spin).
+
+**Fonctions radiales :**
+
+$$R_{10} = 2\left(\frac{Z}{a_0}\right)^{3/2}e^{-Zr/a_0}, \qquad R_{20} \propto \left(2 - \frac{Zr}{a_0}\right)e^{-Zr/2a_0}, \qquad R_{21} \propto r\,e^{-Zr/2a_0}$$
+
+$R_{20}$ s'annule en $r = 2a_0/Z$ : c'est un **nœud radial**. $R_{n\ell}$ a $n - \ell - 1$ nœuds.
+
+Transition $2 \to 1$ dans l'hydrogène : $13{,}6\times\frac34 = 10{,}2$ eV.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''Énergie du niveau $n = 2$ de l'hydrogène, en eV ?'''
+answer = -3.4
+tolerance = 0.05
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Dégénérescence du niveau $n = 3$, sans le spin ?'''
+answer = 9
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Énergie du fondamental de l'ion $\mathrm{He}^+$ ($Z = 2$), en eV ?'''
+answer = -54.4
+tolerance = 0.2
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Énergie du photon émis lors de la transition $2 \to 1$ dans l'hydrogène, en eV ?'''
+answer = 10.2
+tolerance = 0.05
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''Dans l'atome d'hydrogène (sans spin), l'énergie dépend de $\ell$.'''
+answer = false
+
+[[concept.question]]
+id = 'f'
+type = 'numeric'
+text = '''Valeur maximale de $\ell$ pour $n = 4$ ?'''
+answer = 3
+
+[[concept.question]]
+id = 'g'
+type = 'mcq'
+text = '''Le fondamental $R_{10}$ est proportionnel à :'''
+options = ['$e^{-Zr/a_0}$', '$r\,e^{-Zr/a_0}$', '$e^{-r^2/a_0^2}$', '$\sin(r/a_0)$']
+answer = [1]
+
+[[concept.question]]
+id = 'h'
+type = 'numeric'
+text = '''Et en comptant le spin ?'''
+answer = 18
+after = 'b'
+explain = '''Chaque état orbital existe avec le spin $\uparrow$ et $\downarrow$ : $2n^2 = 18$.'''
+
+[[concept.question]]
+id = 'i'
+type = 'mcq'
+text = '''Quelle fonction radiale s'annule pour un $r > 0$ (un nœud) ?'''
+options = ['$R_{20}$', '$R_{10}$', '$R_{21}$']
+answer = [1]
+explain = '''$2 - Zr/a_0 = 0$ pour $r = 2a_0/Z$. En général, $R_{n\ell}$ a $n - \ell - 1$ nœuds.'''
+
+[[concept]]
+id = 'hy-echelle'
+label = '''Opérateurs d'échelle radiaux'''
+sheet = '''
+On note $\hat O_{n\ell}$ l'opérateur de l'équation radiale. On le factorise :
+
+$$\hat b_\ell = \frac{d}{dr} + \frac\ell r - \frac{Z}{\ell a_0}, \qquad \hat b_\ell^\dagger = -\frac{d}{dr} + \frac\ell r - \frac{Z}{\ell a_0}$$
+
+$$\hat O_{n\ell} = \hat b_\ell^\dagger\hat b_\ell + \frac{Z^2}{a_0^2}\left(\frac{1}{n^2} - \frac{1}{\ell^2}\right)$$
+
+- $\hat b_\ell$ fait passer de $\ell$ à $\ell - 1$, $\hat b_{\ell+1}^\dagger$ de $\ell$ à $\ell + 1$.
+- Les normes doivent être positives : cela impose $\ell \leq n - 1$.
+- On s'arrête avec $\hat b_n^\dagger|n, n-1\rangle = 0$. Cela impose $n$ entier.
+
+État de plus haut $\ell$ :
+
+$$\chi_{n,n-1}(r) \propto r^n\,e^{-Zr/na_0}, \qquad R_{n,n-1}(r) \propto r^{n-1}\,e^{-Zr/na_0}$$
+
+C'est la même idée que pour l'oscillateur harmonique.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''L'état $\chi_{n,n-1}$ est proportionnel à :'''
+options = ['$r^n e^{-Zr/na_0}$', '$r^{n-1}e^{-Zr/a_0}$', '$e^{-Zr/na_0}$', '$r^n e^{-Zr/a_0}$']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''Cette méthode ressemble à celle des opérateurs d'échelle de l'oscillateur.'''
+answer = true
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Qu'est-ce qui impose $\ell \leq n - 1$ ?'''
+options = ['''La positivité des normes $\alpha^2$ et $\beta^2$''', '''La parité''', '''Le spin''', '''La condition $\chi(\infty) = 1$''']
+answer = [1]
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Pour $n = 3$, exposant de $r$ dans $R_{3,2}(r)$ ?'''
+answer = 2
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''$\hat b_\ell$ fait passer de $\ell$ à :'''
+options = ['$\ell - 1$', '$\ell + 1$', '$\ell$', '$n - 1$']
+answer = [1]

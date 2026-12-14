@@ -1,0 +1,141 @@
+#:schema ../../../schema/chapitre.schema.json
+id = 'bloch'
+kicker = 'Poly · §12'
+title = 'Potentiels périodiques et Bloch'
+
+[[concept]]
+id = 'bl-theoreme'
+label = 'Le théorème de Bloch'
+sheet = '''
+Potentiel périodique : $V(x + \ell) = V(x)$.
+La translation $\hat T_\ell$ commute avec $\hat H$. Elle est unitaire, donc ses valeurs propres sont des phases $e^{-iq\ell}$.
+
+> [!retenir]
+> **Théorème de Bloch.** Les états propres s'écrivent
+> $$\varphi_q(x) = e^{iqx}\,u_q(x), \qquad u_q(x + \ell) = u_q(x)$$
+
+- $\hbar q$ est la **quasi-impulsion**.
+- $q$ n'est défini qu'à $2\pi/\ell$ près. On le prend dans la **première zone de Brillouin** $[-\pi/\ell, \pi/\ell]$.
+- Si $V$ est pair, $E(-q) = E(q)$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Selon Bloch, les états propres d'un potentiel de période $\ell$ s'écrivent :'''
+options = ['$e^{iqx}u_q(x)$ avec $u_q$ de période $\ell$', '$e^{iqx}$ seulement', '$u_q(x)$ de période $\ell$ seulement', '$\sin(qx)$']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''$q$ et $q + 2\pi/\ell$ décrivent le même état de Bloch.'''
+answer = true
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Largeur de la première zone de Brillouin, en unités de $\pi/\ell$ ?'''
+answer = 2
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Si $V$ est pair, $E(q) = E(-q)$.'''
+answer = true
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Pourquoi les valeurs propres de $\hat T_\ell$ sont-elles de module 1 ?'''
+options = ['$\hat T_\ell$ est unitaire.', '$\hat T_\ell$ est hermitien.', '$V$ est réel.', '$\ell$ est petit.']
+answer = [1]
+
+[[concept]]
+id = 'bl-bandes'
+label = '''Bandes d'énergie'''
+sheet = '''
+**Modèle de Kronig–Penney** : une suite de barrières de Dirac, de période $\ell$.
+On obtient :
+
+$$\cos(q\ell) = \cos(k\ell) + \frac{g}{2k}\sin(k\ell), \qquad E = \frac{\hbar^2k^2}{2m}$$
+
+Le membre de gauche est entre $-1$ et $1$.
+Si le membre de droite sort de $[-1, 1]$, l'énergie est **interdite**.
+
+On obtient des **bandes permises** séparées par des **gaps**.
+
+Lien avec le benzène : un cycle de $N$ sites donne $E_q = E_0 - 2A\cos(2\pi q/N)$.
+Quand $N$ devient très grand, les niveaux remplissent une bande.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Une énergie est interdite (dans un gap) quand :'''
+options = ['''$|\cos(k\ell) + \frac{g}{2k}\sin(k\ell)| > 1$''', '''$\cos(k\ell) = 0$''', '''$k\ell = \pi$ exactement''', '''$g = 0$''']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''Sans barrières ($g = 0$), il n'y a pas de gap.'''
+answer = true
+explain = '''Alors $\cos(q\ell) = \cos(k\ell)$ a toujours une solution.'''
+
+[[concept.question]]
+id = 'c'
+type = 'fill'
+text = '''Une zone d'énergies interdites entre deux bandes s'appelle un ____.'''
+answer = ['gap', 'bande interdite']
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Dans Kronig–Penney, quelle relation lie $E$ et $k$ ?'''
+options = ['$E = \hbar^2k^2/2m$', '$E = \hbar k$', '$E = \hbar^2q^2/2m$ exactement', '$E = g\,k$']
+answer = [1]
+
+[[concept]]
+id = 'bl-densite'
+label = '''Densité d'états et solides'''
+sheet = '''
+En 3D, dans une boîte de côté $L$, chaque mode occupe le volume $\Omega_k = (2\pi/L)^3$ de l'espace des $k$.
+
+$$dN = \frac{4\pi k^2}{\Omega_k}\,dk, \qquad n(E) = n(k)\,\frac{dk}{dE}$$
+
+Électrons libres : $E \propto k^2$, donc $n(E) \propto \sqrt E$.
+
+Les électrons sont des fermions : un seul par état (deux avec le spin).
+On remplit jusqu'au **niveau de Fermi**.
+- Niveau de Fermi dans une bande : **conducteur**.
+- Niveau de Fermi dans un gap : **isolant** ou **semi-conducteur** (selon la largeur du gap).
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Pour des électrons libres à 3D, la densité d'états varie comme :'''
+options = ['$\sqrt E$', '$E$', '$1/\sqrt E$', '''une constante''']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Un matériau dont le niveau de Fermi tombe dans un large gap est :'''
+options = ['un isolant', 'un conducteur', 'un métal normal', 'un supraconducteur']
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Deux électrons de même spin peuvent occuper le même état.'''
+answer = false
+explain = '''Principe de Pauli.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Volume occupé par un mode dans l'espace des $k$ (boîte périodique de côté $L$) :'''
+options = ['$(2\pi/L)^3$', '$L^3$', '$(\pi/L)^3$', '$4\pi k^2$']
+answer = [1]

@@ -1,0 +1,394 @@
+#:schema ../../../schema/chapitre.schema.json
+id = 'spin'
+kicker = 'Poly · §15'
+title = 'Le spin'
+
+[[concept]]
+id = 'sp-experiences'
+label = 'Les preuves expérimentales'
+sheet = '''
+**Stern et Gerlach.** Des atomes d'argent traversent un champ magnétique **inhomogène**.
+L'argent n'a pas de moment orbital (un électron $4s$, $\ell = 0$).
+Pourtant le faisceau se sépare en **deux** taches.
+
+La force vaut $\pm\mu_z\,\partial_zB$. Deux taches donnent deux valeurs de $\mu_z$ : $\pm\hbar/2$ pour $S_z$, donc **spin 1/2**.
+
+$$\hat{\boldsymbol\mu}_S = g_e\,\frac{-|e|}{2m_e}\,\hat{\mathbf S}, \qquad g_e \approx 2$$
+
+Le facteur $g_e = 2$ ne s'explique qu'avec l'équation de Dirac.
+
+**Autres indices :**
+- la désintégration du $\Lambda^0$ (sans moment orbital) donne un état final avec du moment cinétique ;
+- les niveaux de l'hydrogène ont une dégénérescence $2(2\ell+1)$ au lieu de $2\ell + 1$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''Combien de taches dans l'expérience de Stern et Gerlach avec l'argent ?'''
+answer = 2
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Le facteur de Landé de l'électron vaut environ :'''
+options = ['2', '1', '1/2', '0']
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''L'atome d'argent a un moment cinétique orbital non nul.'''
+answer = false
+explain = '''Son électron célibataire est $4s$ : $\ell = 0$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Pourquoi faut-il un champ inhomogène ?'''
+options = ['''La force vaut $\mu_z\,\partial_zB$ : sans gradient, pas de force.''', '''Pour chauffer les atomes.''', '''Pour ioniser les atomes.''', '''Pour aligner le spin sur $Ox$.''']
+answer = [1]
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''En tenant compte du spin, la dégénérescence orbitale $2\ell + 1$ devient :'''
+options = ['$2(2\ell+1)$', '$2\ell + 2$', '$(2\ell+1)^2$', '''Elle ne change pas.''']
+answer = [1]
+
+[[concept]]
+id = 'sp-pauli'
+label = 'Matrices de Pauli'
+sheet = '''
+$$\hat{\mathbf S} = \frac\hbar2\,\boldsymbol\sigma, \qquad \sigma_x = \begin{pmatrix}0&1\\1&0\end{pmatrix}, \quad \sigma_y = \begin{pmatrix}0&-i\\i&0\end{pmatrix}, \quad \sigma_z = \begin{pmatrix}1&0\\0&-1\end{pmatrix}$$
+
+- $\sigma_i^2 = \mathbb 1$, $\mathrm{Tr}\,\sigma_i = 0$.
+- $[\sigma_i,\sigma_j] = 2i\,\epsilon_{ijk}\,\sigma_k$.
+- $\hat S^2 = \frac34\hbar^2\,\mathbb 1$.
+
+**Vecteurs propres** (base $|{+}\rangle, |{-}\rangle$ de $S_z$) :
+- $S_x$ : $\frac{1}{\sqrt2}(1, \pm1)$ ;
+- $S_y$ : $\frac{1}{\sqrt2}(1, \pm i)$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''Valeur propre de $\hat S^2$ pour un spin 1/2, en unités de $\hbar^2$ ?'''
+answer = 0.75
+tolerance = 0.001
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Quelle est la matrice $\sigma_y$ ?'''
+options = ['$\begin{pmatrix}0&-i\\i&0\end{pmatrix}$', '$\begin{pmatrix}0&i\\-i&0\end{pmatrix}$', '$\begin{pmatrix}0&1\\1&0\end{pmatrix}$', '$\begin{pmatrix}1&0\\0&-1\end{pmatrix}$']
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Que vaut $\mathrm{Tr}\,\sigma_x$ ?'''
+answer = 0
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Vecteur propre de $S_x$ pour $+\hbar/2$ :'''
+options = ['$\frac{1}{\sqrt2}(1, 1)$', '$\frac{1}{\sqrt2}(1, i)$', '$(1, 0)$', '$\frac{1}{\sqrt2}(1, -1)$']
+answer = [1]
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Que vaut $\sigma_x^2$ ?'''
+options = ['$\mathbb 1$', '$\sigma_x$', '$0$', '$-\mathbb 1$']
+answer = [1]
+
+[[concept.question]]
+id = 'f'
+type = 'mcq'
+text = '''Que vaut $[\sigma_x,\sigma_y]$ ?'''
+options = ['$2i\sigma_z$', '$i\sigma_z$', '$0$', '$-2i\sigma_z$']
+answer = [1]
+
+[[concept]]
+id = 'sp-mesure'
+label = 'Mesurer un spin dans une direction'
+sheet = '''
+L'état « spin $+$ selon $\mathbf n(\theta,\varphi)$ » :
+
+$$|{+}_\mathbf n\rangle = \cos\frac\theta2\,|{+}\rangle + e^{i\varphi}\sin\frac\theta2\,|{-}\rangle$$
+
+Donc $P(S_z = +\hbar/2) = \cos^2(\theta/2)$.
+
+- Les valeurs propres de $\boldsymbol\sigma\cdot\mathbf n$ sont $\pm1$, quelle que soit la direction.
+- Une mesure dans **n'importe quelle** direction donne $\pm\hbar/2$.
+- Dans $|{+}_x\rangle$ : $\langle S_z\rangle = 0$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''Spin préparé selon $\theta = \pi/2$. Probabilité de mesurer $S_z = +\hbar/2$ ?'''
+answer = 0.5
+tolerance = 0.001
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Spin préparé selon $\theta = \pi/3$. Probabilité de mesurer $S_z = +\hbar/2$ ?'''
+answer = 0.75
+tolerance = 0.001
+explain = '''$\cos^2(\pi/6) = 3/4$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Une mesure du spin dans une direction quelconque donne $+\hbar/2$ ou $-\hbar/2$.'''
+answer = true
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Dans l'état $|{+}_x\rangle$, que vaut $\langle S_z\rangle$ ?'''
+answer = 0
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''L'état $|{+}_\mathbf n\rangle$ pour la direction $(\theta, \varphi)$ :'''
+options = ['$\cos\frac\theta2|{+}\rangle + e^{i\varphi}\sin\frac\theta2|{-}\rangle$', '$\cos\theta|{+}\rangle + e^{i\varphi}\sin\theta|{-}\rangle$', '$\cos\frac\varphi2|{+}\rangle + e^{i\theta}\sin\frac\varphi2|{-}\rangle$', '$\frac{1}{\sqrt2}(|{+}\rangle + |{-}\rangle)$']
+answer = [1]
+
+[[concept]]
+id = 'sp-rotation'
+label = '''Rotation d'un spineur'''
+sheet = '''
+Rotation d'angle $\alpha$ autour de $\mathbf n$ :
+
+$$e^{-i\frac\alpha2\boldsymbol\sigma\cdot\mathbf n} = \cos\frac\alpha2\,\mathbb 1 - i\,(\boldsymbol\sigma\cdot\mathbf n)\sin\frac\alpha2$$
+
+(on utilise $(\boldsymbol\sigma\cdot\mathbf n)^2 = \mathbb 1$.)
+
+- Pour $\alpha = 2\pi$ : on obtient $-\mathbb 1$. Le spineur **change de signe**.
+- Il faut $4\pi$ pour revenir au départ.
+
+Ce signe est une phase globale : il ne se voit pas sur un seul faisceau.
+Il se voit en interférométrie (deux faisceaux, un seul tourné).
+
+> [!piege]
+> Le poly écrit un $+i$ devant $\sin$. Le bon signe est $-i$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Une rotation de $2\pi$ agit sur un spineur comme :'''
+options = ['$-\mathbb 1$', '$\mathbb 1$', '$i\mathbb 1$', '$\sigma_z$']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Angle de rotation pour retrouver exactement le spineur de départ, en unités de $\pi$ ?'''
+answer = 4
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Que vaut $e^{-i\frac\alpha2\boldsymbol\sigma\cdot\mathbf n}$ ?'''
+options = ['$\cos\frac\alpha2\,\mathbb 1 - i(\boldsymbol\sigma\cdot\mathbf n)\sin\frac\alpha2$', '$\cos\alpha\,\mathbb 1 - i(\boldsymbol\sigma\cdot\mathbf n)\sin\alpha$', '$e^{-i\alpha/2}\,\mathbb 1$', '$\mathbb 1 - i\frac\alpha2\boldsymbol\sigma\cdot\mathbf n$ exactement']
+answer = [1]
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Le changement de signe après $2\pi$ se voit en mesurant un seul faisceau.'''
+answer = false
+explain = '''C'est une phase globale. Il faut une interférence entre deux faisceaux.'''
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Quelle propriété permet de sommer la série de l'exponentielle ?'''
+options = ['$(\boldsymbol\sigma\cdot\mathbf n)^2 = \mathbb 1$', '$\mathrm{Tr}\,\sigma = 0$', '$\det\sigma = 1$', '$\sigma$ est réel']
+answer = [1]
+
+[[concept]]
+id = 'sp-precession'
+label = 'Précession dans un champ'
+sheet = '''
+**Équation de Pauli** : l'équation de Schrödinger pour un spineur $(\psi_\uparrow, \psi_\downarrow)$.
+Elle contient le terme $-\hat{\boldsymbol\mu}\cdot\mathbf B$.
+
+Avec $\mathbf B$ selon $Oz$ : $\hat H = \omega_0\,\hat S_z$.
+
+On part de $|{+}_x\rangle$ :
+
+$$|\psi(t)\rangle = \frac{1}{\sqrt2}\left(e^{-i\omega_0t/2}|{+}\rangle + e^{+i\omega_0t/2}|{-}\rangle\right)$$
+
+$$\langle S_x\rangle = \frac\hbar2\cos\omega_0t, \qquad \langle S_y\rangle = \frac\hbar2\sin\omega_0t, \qquad \langle S_z\rangle = 0$$
+
+Le spin **tourne** autour de $\mathbf B$ à la pulsation $\omega_0$ : c'est la **précession de Larmor**.
+$\langle S_z\rangle$ est conservé car $[\hat H,\hat S_z] = 0$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''$\hat H = \omega_0\hat S_z$, départ $|{+}_x\rangle$. Que vaut $\langle S_x\rangle$ à $\omega_0t = \pi$, en unités de $\hbar/2$ ?'''
+answer = -1
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''Avec $\hat H = \omega_0\hat S_z$, $\langle S_z\rangle$ ne dépend pas du temps.'''
+answer = true
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Période de la précession ?'''
+options = ['$2\pi/\omega_0$', '$\pi/\omega_0$', '$4\pi/\omega_0$', '$1/\omega_0$']
+answer = [1]
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Même situation. Probabilité de mesurer $S_x = +\hbar/2$ à $\omega_0t = \pi$ ?'''
+answer = 0
+explain = '''Le spin pointe alors selon $-x$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'fill'
+text = '''La rotation du spin autour du champ s'appelle la précession de ____.'''
+answer = ['Larmor']
+
+[[concept]]
+id = 'sp-couplage'
+label = 'Couplage spin-orbite'
+sheet = '''
+Moment total : $\hat{\mathbf J} = \hat{\mathbf L} + \hat{\mathbf S}$.
+Avec un spin 1/2 : $j = \ell + \tfrac12$ ou $j = \ell - \tfrac12$ (si $\ell \geq 1$).
+
+$$\hat{\mathbf L}\cdot\hat{\mathbf S} = \frac12\left(\hat J^2 - \hat L^2 - \hat S^2\right)$$
+
+Valeurs propres de $\hat{\mathbf L}\cdot\hat{\mathbf S}$ :
+- $j = \ell + \tfrac12$ : $\dfrac{\ell\hbar^2}{2}$ ;
+- $j = \ell - \tfrac12$ : $-\dfrac{(\ell+1)\hbar^2}{2}$.
+
+**Comptage :** $2(2\ell+1) = (2\ell + 2) + 2\ell$.
+
+Un état $|\ell\,j\,m\rangle$ est une combinaison de $|m - \tfrac12, \uparrow\rangle$ et $|m + \tfrac12, \downarrow\rangle$ (Clebsch–Gordan).
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''$\ell = 1$ et $j = 3/2$. Combien d'états ?'''
+answer = 4
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''$\ell = 1$, $j = 3/2$. Valeur propre de $\hat{\mathbf L}\cdot\hat{\mathbf S}$, en unités de $\hbar^2$ ?'''
+answer = 0.5
+tolerance = 0.001
+explain = '''$\frac12\left(\frac{15}{4} - 2 - \frac34\right) = \frac12$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''$\ell = 1$, $j = 1/2$. Valeur propre de $\hat{\mathbf L}\cdot\hat{\mathbf S}$, en unités de $\hbar^2$ ?'''
+answer = -1
+explain = '''$\frac12\left(\frac34 - 2 - \frac34\right) = -1$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Pour $\ell = 0$, il n'y a qu'une valeur possible : $j = 1/2$.'''
+answer = true
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Que vaut $\hat{\mathbf L}\cdot\hat{\mathbf S}$ ?'''
+options = ['$\frac12(\hat J^2 - \hat L^2 - \hat S^2)$', '$\hat J^2 - \hat L^2 - \hat S^2$', '$\hat L_z\hat S_z$', '$\frac12(\hat J^2 + \hat L^2 + \hat S^2)$']
+answer = [1]
+
+[[concept]]
+id = 'sp-harmoniques'
+label = '''Harmoniques sphériques généralisées'''
+sheet = '''
+Poly : 15.5. On couple $\hat{\mathbf L}$ à un spin $\tfrac12$. On écrit $|\ell\,j\,m\rangle$ dans la base $|\ell\,m_\ell\,m_s\rangle$.
+
+Comme $m = m_\ell + m_s$, seuls deux états entrent :
+
+$$|\ell\,j\,m\rangle = A_\uparrow\,|\ell,\,m - \tfrac12,\,\uparrow\rangle + A_\downarrow\,|\ell,\,m + \tfrac12,\,\downarrow\rangle$$
+
+On trouve $A_\uparrow$ et $A_\downarrow$ en faisant agir $\hat{\mathbf L}\cdot\hat{\mathbf S} = \hat L_z\hat S_z + \tfrac12(\hat L_+\hat S_- + \hat L_-\hat S_+)$.
+
+**Si $j = \ell + \tfrac12$ :**
+
+$$|\ell\,j\,m\rangle = \sqrt{\frac{j+m}{2j}}\,|m - \tfrac12, \uparrow\rangle + \sqrt{\frac{j-m}{2j}}\,|m + \tfrac12, \downarrow\rangle$$
+
+**Si $j = \ell - \tfrac12$ :**
+
+$$|\ell\,j\,m\rangle = -\sqrt{\frac{j-m+1}{2(j+1)}}\,|m - \tfrac12, \uparrow\rangle + \sqrt{\frac{j+m+1}{2(j+1)}}\,|m + \tfrac12, \downarrow\rangle$$
+
+**En position**, on obtient un spineur à deux composantes :
+
+$$\mathcal Y_{\ell,\,\ell+\frac12,\,m}(\theta,\varphi) = \frac{1}{\sqrt{2\ell+1}}\begin{pmatrix}\sqrt{\ell+m+\frac12}\;Y_\ell^{m-\frac12}\\[2pt] \sqrt{\ell-m+\frac12}\;Y_\ell^{m+\frac12}\end{pmatrix}$$
+
+$$\mathcal Y_{\ell,\,\ell-\frac12,\,m}(\theta,\varphi) = \frac{1}{\sqrt{2\ell+1}}\begin{pmatrix}-\sqrt{\ell-m+\frac12}\;Y_\ell^{m-\frac12}\\[2pt] \sqrt{\ell+m+\frac12}\;Y_\ell^{m+\frac12}\end{pmatrix}$$
+
+> [!retenir]
+> Le carré d'un coefficient est une **probabilité**. Par exemple, $\frac{j+m}{2j}$ est la probabilité de trouver le spin $\uparrow$ dans l'état $j = \ell + \tfrac12$.
+
+> [!piege]
+> La composante $\uparrow$ porte $Y_\ell^{m-1/2}$, pas $Y_\ell^m$. Le signe $-$ du cas $j = \ell - \tfrac12$ dépend de la convention.
+
+Ces spineurs servent pour l'électron d'un atome avec couplage spin-orbite :
+$\psi(\mathbf r) = \frac1r f_{j\ell}(r)\,\mathcal Y_{\ell j m}(\theta,\varphi)$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = '''Dans $|\ell\,j\,m\rangle$, la composante de spin $\uparrow$ a $m_\ell = m - \tfrac12$.'''
+answer = true
+explain = '''$m = m_\ell + m_s$ et $m_s = +\tfrac12$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''$\ell = 2$, $j = 5/2$, $m = 1/2$. Probabilité de trouver le spin $\uparrow$ ?'''
+answer = 0.6
+tolerance = 0.01
+explain = '''$\frac{j+m}{2j} = \frac{3}{5} = 0{,}6$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''$\ell = 1$, $j = 1/2$, $m = 1/2$. Probabilité de trouver le spin $\uparrow$ ?'''
+answer = 0.333
+tolerance = 0.01
+explain = '''$\frac{j-m+1}{2(j+1)} = \frac{1}{3}$. Le reste, $\frac23$, est pour le spin $\downarrow$ avec $m_\ell = 1$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''$j = \ell + \tfrac12$ et $m = j$ (état « tout en haut »). Que vaut $|\ell\,j\,m\rangle$ ?'''
+options = ['$|\ell,\,\ell,\,\uparrow\rangle$', '$|\ell,\,\ell,\,\downarrow\rangle$', '$\frac{1}{\sqrt2}\left(|\ell,\,\ell,\,\uparrow\rangle + |\ell,\,\ell-1,\,\downarrow\rangle\right)$', '$|\ell,\,\ell-1,\,\uparrow\rangle$']
+answer = [1]
+explain = '''$\frac{j-m}{2j} = 0$ : seul le terme $\uparrow$ reste, avec $m_\ell = \ell$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Une harmonique sphérique généralisée $\mathcal Y_{\ell j m}(\theta,\varphi)$ est :'''
+options = ['Un spineur à deux composantes, chacune proportionnelle à une $Y_\ell^{m\mp1/2}$', 'Une seule $Y_\ell^m$ multipliée par $|\uparrow\rangle$', 'Une $Y_j^m$ avec $j$ demi-entier', 'Un produit $Y_\ell^m\,Y_{1/2}^{m_s}$']
+answer = [1]
+explain = '''Il n'existe pas de $Y_j^m$ avec $j$ demi-entier. On combine des $Y_\ell$ ordinaires avec les deux états de spin.'''

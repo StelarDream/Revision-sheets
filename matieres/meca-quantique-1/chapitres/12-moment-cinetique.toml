@@ -1,0 +1,279 @@
+#:schema ../../../schema/chapitre.schema.json
+id = 'moment-cinetique'
+kicker = 'Poly · §14'
+title = 'Rotations et moment cinétique'
+
+[[concept]]
+id = 'mc-operateurs'
+label = 'Les opérateurs $\hat L$'
+sheet = '''
+$$\hat{\mathbf L} = \hat{\mathbf R}\times\hat{\mathbf P}, \qquad \hat L_z = -i\hbar\left(x\,\partial_y - y\,\partial_x\right) = -i\hbar\,\partial_\varphi$$
+
+$\hat{\mathbf L}$ est le générateur des rotations : $\hat S_{\boldsymbol\alpha} = e^{-i\boldsymbol\alpha\cdot\hat{\mathbf L}/\hbar}$.
+
+$\hat L^2$ est la partie angulaire du laplacien :
+
+$$-\frac{\hbar^2}{2m}\Delta = -\frac{\hbar^2}{2m}\frac{1}{r^2}\partial_r\left(r^2\partial_r\right) + \frac{\hat L^2}{2mr^2}$$
+
+Le dernier terme est le terme **centrifuge**. C'est de l'énergie cinétique.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''En coordonnées sphériques, $\hat L_z$ s'écrit :'''
+options = ['$-i\hbar\,\partial_\varphi$', '$-i\hbar\,\partial_\theta$', '$-\hbar^2\partial_\varphi^2$', '$i\hbar\,\partial_r$']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Le terme centrifuge de l'énergie cinétique est :'''
+options = ['$\hat L^2/2mr^2$', '$\hat L_z^2/2m$', '$\hat L^2/2m$', '$\hbar^2/2mr^2$']
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''$\hat{\mathbf L}$ est le générateur des rotations.'''
+answer = true
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''En coordonnées cartésiennes, $\hat L_z$ vaut :'''
+options = ['$-i\hbar(x\partial_y - y\partial_x)$', '$-i\hbar(y\partial_x - x\partial_y)$', '$-i\hbar(x\partial_x + y\partial_y)$', '$x\hat P_y + y\hat P_x$']
+answer = [1]
+
+[[concept]]
+id = 'mc-algebre'
+label = '''L'algèbre de Lie'''
+sheet = '''
+$$[\hat L_x,\hat L_y] = i\hbar\hat L_z \quad\text{(et permutations circulaires)}, \qquad [\hat L_i,\hat L_j] = i\hbar\,\epsilon_{ijk}\hat L_k$$
+
+$$[\hat L^2,\hat L_i] = 0$$
+
+**Opérateurs échelle** : $\hat L_\pm = \hat L_x \pm i\hat L_y$.
+
+$$[\hat L_z,\hat L_\pm] = \pm\hbar\hat L_\pm, \qquad \hat L_+\hat L_- = \hat L^2 - \hat L_z^2 + \hbar\hat L_z$$
+
+On choisit une base propre commune à $\hat L^2$ et $\hat L_z$.
+$\hat L_x$ et $\hat L_z$ ne commutent pas : pas de base commune.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Que vaut $[\hat L_y,\hat L_z]$ ?'''
+options = ['$i\hbar\hat L_x$', '$-i\hbar\hat L_x$', '$0$', '$i\hbar\hat L_y$']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Que vaut $[\hat L_z,\hat L_+]$ ?'''
+options = ['$\hbar\hat L_+$', '$-\hbar\hat L_+$', '$0$', '$\hbar\hat L_z$']
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''On peut mesurer $L_x$ et $L_z$ en même temps avec des valeurs certaines.'''
+answer = false
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''$[\hat L^2,\hat L_x] = 0$.'''
+answer = true
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Que vaut $\hat L_+\hat L_-$ ?'''
+options = ['$\hat L^2 - \hat L_z^2 + \hbar\hat L_z$', '$\hat L^2 - \hat L_z^2 - \hbar\hat L_z$', '$\hat L^2$', '$\hat L_x^2 - \hat L_y^2$']
+answer = [1]
+
+[[concept]]
+id = 'mc-spectre'
+label = 'Valeurs propres $\ell$ et $m$'
+sheet = '''
+$$\hat L^2|\ell m\rangle = \hbar^2\ell(\ell+1)|\ell m\rangle, \qquad \hat L_z|\ell m\rangle = \hbar m|\ell m\rangle$$
+
+- $2\ell \in \mathbb N$ : $\ell$ entier ou demi-entier.
+- $-\ell \leq m \leq \ell$ : il y a $2\ell + 1$ valeurs de $m$.
+- Pour le moment **orbital**, $\ell$ et $m$ sont entiers.
+
+$$\hat L_\pm|\ell m\rangle = \hbar\sqrt{\ell(\ell+1) - m(m\pm1)}\;|\ell, m\pm1\rangle$$
+
+$\hat L_+|\ell, \ell\rangle = 0$ et $\hat L_-|\ell, -\ell\rangle = 0$.
+
+[Voir l'annexe : d'où viennent les bornes →](#annexe)
+'''
+annexe = '''
+**La borne sur $m$.** La norme de $\hat L_-|\ell m\rangle$ est positive :
+
+$$\langle\ell m|\hat L_+\hat L_-|\ell m\rangle = \hbar^2\left[\ell(\ell+1) - m^2 + m\right] \geq 0$$
+
+De même avec $\hat L_-\hat L_+$. On en tire $-\ell \leq m \leq \ell$.
+
+**$2\ell$ entier.** On part de $m = -\ell$ et on monte avec $\hat L_+$, par pas de 1.
+On doit tomber exactement sur $m = +\ell$, sinon on dépasserait la borne.
+Donc $2\ell$ est un entier.
+
+**$\ell$ entier pour l'orbital.** $Y_\ell^m \propto e^{im\varphi}$ doit reprendre sa valeur après un tour : $m$ est entier.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''Combien de valeurs de $m$ pour $\ell = 2$ ?'''
+answer = 5
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''$\hat L_+|1, 0\rangle = c\,\hbar\,|1, 1\rangle$. Que vaut $c$ ?'''
+answer = 1.414
+tolerance = 0.005
+explain = '''$\sqrt{2 - 0} = \sqrt2$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''$\hat L_-|2, 1\rangle = c\,\hbar\,|2, 0\rangle$. Que vaut $c$ ?'''
+answer = 2.449
+tolerance = 0.005
+explain = '''$\sqrt{6 - 1\times0} = \sqrt6$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Pour $\ell = 1$, que vaut $\sqrt{\langle\hat L^2\rangle}$, en unités de $\hbar$ ?'''
+answer = 1.414
+tolerance = 0.005
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''Un moment cinétique orbital peut avoir $\ell = 3/2$.'''
+answer = false
+
+[[concept.question]]
+id = 'f'
+type = 'numeric'
+text = '''Que donne $\hat L_+|1, 1\rangle$ ? (donner le coefficient)'''
+answer = 0
+
+[[concept.question]]
+id = 'g'
+type = 'mcq'
+text = '''Pour un moment cinétique quelconque, $\ell$ peut être :'''
+options = ['entier ou demi-entier', 'seulement entier', 'seulement demi-entier', '''n'importe quel réel positif''']
+answer = [1]
+
+[[concept]]
+id = 'mc-harmoniques'
+label = 'Harmoniques sphériques'
+sheet = '''
+$Y_\ell^m(\theta,\varphi) = \langle\theta,\varphi|\ell m\rangle$. Elles sont normées sur la sphère : $\int|Y_\ell^m|^2\,d\Omega = 1$.
+
+- $Y_\ell^m \propto e^{im\varphi}$.
+- $Y_\ell^\ell \propto \sin^\ell\theta\;e^{i\ell\varphi}$ (on l'obtient avec $\hat L_+Y_\ell^\ell = 0$).
+- Parité : $(-1)^\ell$.
+
+**Les premières :**
+
+$$Y_0^0 = \frac{1}{\sqrt{4\pi}}, \qquad Y_1^0 \propto \cos\theta, \qquad Y_1^{\pm1} \propto \sin\theta\,e^{\pm i\varphi}$$
+
+$|Y_\ell^m|^2$ ne dépend **pas** de $\varphi$ : la densité est symétrique autour de $Oz$.
+
+> [!piege]
+> Les signes devant les $Y_\ell^m$ changent d'un livre à l'autre.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''Valeur de $Y_0^0$ ?'''
+answer = 0.282
+tolerance = 0.002
+explain = '''$1/\sqrt{4\pi} \approx 0{,}282$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''$Y_1^0$ est proportionnelle à :'''
+options = ['$\cos\theta$', '$\sin\theta$', '$e^{i\varphi}$', '$1$']
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''La parité de $Y_\ell^m$ vaut :'''
+options = ['$(-1)^\ell$', '$(-1)^m$', '$+1$ toujours', '$(-1)^{\ell+m}$']
+answer = [1]
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''$|Y_1^1|^2$ dépend de l'angle $\varphi$.'''
+answer = false
+explain = '''$|e^{i\varphi}|^2 = 1$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''$Y_\ell^\ell$ est proportionnelle à :'''
+options = ['$\sin^\ell\theta\,e^{i\ell\varphi}$', '$\cos^\ell\theta$', '$e^{-i\ell\varphi}$', '$\sin\theta\,e^{i\varphi}$ pour tout $\ell$']
+answer = [1]
+
+[[concept]]
+id = 'mc-matrices'
+label = 'Matrices pour $\ell = 1$ (partiels)'
+sheet = '''
+Dans la base $\{|{+1}\rangle, |0\rangle, |{-1}\rangle\}$ de $\hat L_z$ (avec $\hbar = 1$) :
+
+$$\hat L_x = \frac{1}{\sqrt2}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}, \qquad \hat L_z = \begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix}$$
+
+$\hat L_x$ a les mêmes valeurs propres $1, 0, -1$. Ses vecteurs propres :
+
+$$|{+1}_x\rangle = \left(\tfrac12, \tfrac{1}{\sqrt2}, \tfrac12\right), \quad |0_x\rangle = \left(\tfrac{1}{\sqrt2}, 0, -\tfrac{1}{\sqrt2}\right), \quad |{-1}_x\rangle = \left(\tfrac12, -\tfrac{1}{\sqrt2}, \tfrac12\right)$$
+
+**Exemple.** On part de $m_z = -1$ et on mesure $L_x$ : $P = \tfrac14, \tfrac12, \tfrac14$ pour $+1, 0, -1$.
+
+Dans $|m_z = 1\rangle$, $\langle L_x\rangle = 0$ (diagonale nulle).
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''État $m_z = -1$. Probabilité de mesurer $L_x = +1$ ?'''
+answer = 0.25
+tolerance = 0.001
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''État $m_z = -1$. Probabilité de mesurer $L_x = 0$ ?'''
+answer = 0.5
+tolerance = 0.001
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Dans l'état $m_z = +1$, que vaut $\langle L_x\rangle$ ?'''
+answer = 0
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''$\hat L_x$ et $\hat L_z$ ont les mêmes valeurs propres.'''
+answer = true
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Vecteur propre de $\hat L_x$ pour la valeur propre 0 :'''
+options = ['$(1/\sqrt2, 0, -1/\sqrt2)$', '$(0, 1, 0)$', '$(1/2, 1/\sqrt2, 1/2)$', '$(1, 0, 1)$']
+answer = [1]

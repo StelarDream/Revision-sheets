@@ -1,0 +1,21 @@
+#:schema ../../schema/matiere.schema.json
+id = 'meca-quantique-1'          # nom de stockage de la progression : ne plus le changer
+title = 'Mécanique quantique 1'
+subtitle = 'L3 PFA · poly de B. Berche'
+
+chapters = [               # dans l'ordre du poly
+  'chapitres/01-limites-classiques.toml',
+  'chapitres/02-ondulatoire.toml',
+  'chapitres/03-outils-maths.toml',
+  'chapitres/04-postulats.toml',
+  'chapitres/05-formalisme.toml',
+  'chapitres/06-puits-marches.toml',
+  'chapitres/07-oscillateur.toml',
+  'chapitres/08-chimie.toml',
+  'chapitres/09-symetries.toml',
+  'chapitres/10-bloch.toml',
+  'chapitres/11-deux-niveaux.toml',
+  'chapitres/12-moment-cinetique.toml',
+  'chapitres/13-spin.toml',
+  'chapitres/14-hydrogene.toml',
+]

@@ -1,0 +1,402 @@
+#:schema ../../../schema/chapitre.schema.json
+id = 'puits'
+kicker = 'Poly · §8'
+title = 'Marches, puits, diffusion'
+
+[[concept]]
+id = 'pu-methode'
+label = 'La méthode des régions'
+sheet = '''
+1. Couper l'espace en régions où $V$ est constant.
+2. Dans chaque région : $\varphi'' + \dfrac{2m}{\hbar^2}(E - V)\varphi = 0$.
+   - Si $E > V$ : $\varphi \sim e^{\pm ikx}$ (ou cos, sin), avec $k^2 = \dfrac{2m(E-V)}{\hbar^2}$.
+   - Si $E < V$ : $\varphi \sim e^{\pm\kappa x}$, avec $\kappa^2 = \dfrac{2m(V-E)}{\hbar^2}$.
+3. État lié : supprimer l'exponentielle qui **diverge**.
+4. Raccorder $\varphi$ et $\varphi'$ à chaque frontière.
+5. Si $V$ est pair, $[\hat H,\hat\Pi] = 0$ : chercher des solutions **paires** et **impaires** à part.
+
+> [!piege]
+> - Mur **infini** : $\varphi = 0$ au mur, et $\varphi'$ n'est **pas** continue.
+> - Masse qui change d'une région à l'autre : c'est $\varphi'/m$ qui est continue.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Dans une région où $E < V$, la solution est de la forme :'''
+options = ['$e^{\pm\kappa x}$', '$e^{\pm ikx}$', '$x^n$', '$\delta(x)$']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''À une marche de potentiel finie, $\varphi$ et $\varphi'$ sont continues.'''
+answer = true
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Contre un mur de potentiel infini, $\varphi'$ est continue.'''
+answer = false
+explain = '''$\varphi = 0$ dans le mur, mais $\varphi'$ saute.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Si la masse effective change à une interface, quelle quantité est continue (avec $\varphi$) ?'''
+options = ['''$\varphi'/m$''', '''$\varphi'$''', '''$m\varphi'$''', '''$\varphi''$''']
+answer = [1]
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Pourquoi chercher des solutions paires et impaires pour un potentiel pair ?'''
+options = ['$\hat H$ commute avec la parité.', 'Toutes les solutions sont paires.', '''L'énergie est toujours nulle.''', '''$\varphi'$ est discontinue.''']
+answer = [1]
+
+[[concept.question]]
+id = 'f'
+type = 'tf'
+text = '''Pour un état lié, on garde l'exponentielle qui diverge à l'infini.'''
+answer = false
+
+[[concept]]
+id = 'pu-infini'
+label = 'Puits infini (TD1, TD6)'
+sheet = '''
+Puits de largeur $L$ ($0 < x < L$) :
+
+$$\varphi_n(x) = \sqrt{\frac2L}\sin\frac{n\pi x}{L}, \qquad E_n = \frac{\hbar^2\pi^2 n^2}{2mL^2}, \qquad n \geq 1$$
+
+- Les $\varphi_n$ sont **orthonormées**.
+- $E_n \propto n^2$. Le niveau fondamental n'est pas nul : la particule ne peut pas être au repos.
+- Quand $L \to \infty$, $E_1 \to 0$.
+
+**Moyennes (TD6) :**
+
+$$\langle x\rangle = \frac L2, \qquad \langle x^2\rangle = L^2\left(\frac13 - \frac{1}{2n^2\pi^2}\right), \qquad \Delta x = L\sqrt{\frac{1}{12} - \frac{1}{2n^2\pi^2}}$$
+
+$$\langle p\rangle = 0, \qquad \Delta p = \frac{n\pi\hbar}{L}$$
+
+Pour $n = 1$ : $\Delta x\,\Delta p \approx 0{,}57\,\hbar$, bien au-dessus de $\hbar/2$.
+
+> [!retenir]
+> $\langle p\rangle = 0$ car $\varphi_n$ est réelle.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''Puits infini. Que vaut $E_2/E_1$ ?'''
+answer = 4
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Puits infini de largeur $L$. Que vaut $\langle x\rangle/L$ dans n'importe quel état $\varphi_n$ ?'''
+answer = 0.5
+tolerance = 0.001
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Puits infini, $n = 1$. Que vaut $\Delta p$, en unités de $\pi\hbar/L$ ?'''
+answer = 1
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Puits infini, $n = 1$. Que vaut $\Delta x\,\Delta p$, en unités de $\hbar$ ?'''
+answer = 0.568
+tolerance = 0.01
+explain = '''$\pi\sqrt{1/12 - 1/(2\pi^2)} \approx 0{,}568$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''Dans un puits infini, la particule peut avoir une énergie nulle.'''
+answer = false
+
+[[concept.question]]
+id = 'f'
+type = 'mcq'
+text = '''Pourquoi $\langle p\rangle = 0$ dans un état $\varphi_n$ du puits infini ?'''
+options = ['$\varphi_n$ est réelle.', '$E_n$ est positive.', '$\varphi_n$ est paire.', '''Le puits est infini.''']
+answer = [1]
+
+[[concept.question]]
+id = 'g'
+type = 'mcq'
+text = '''Quand la largeur $L$ du puits tend vers l'infini, $E_1$ :'''
+options = ['tend vers 0', '''tend vers l'infini''', 'ne change pas', 'devient négative']
+answer = [1]
+
+[[concept]]
+id = 'pu-fini'
+label = 'Puits fini et deutéron'
+sheet = '''
+Puits $-V_0$ sur $[-a, a]$. On pose :
+
+$$V_0 = \frac{\hbar^2q_0^2}{2m}, \qquad E = -\frac{\hbar^2k^2}{2m}, \qquad q = \sqrt{q_0^2 - k^2}$$
+
+Dedans : $\cos qx$ ou $\sin qx$. Dehors : $e^{-k|x|}$.
+
+**États pairs :** $q\tan(qa) = k$. **États impairs :** $q\cot(qa) = -k$.
+
+On résout **graphiquement**, avec la variable $qa$ et le rayon $q_0a$.
+- Il y a **toujours au moins un** état pair.
+- Nombre d'états liés : $N = \lfloor 2q_0a/\pi\rfloor + 1$.
+
+**Deutéron (partiel 2018).** Il y a un mur en $r = 0$, donc $u(0) = 0$.
+Seuls les états **impairs** existent : $q\cot(qa) = -k$.
+Un état lié existe seulement si $q_0a \geq \pi/2$.
+
+[Voir l'annexe : le raccordement →](#annexe)
+'''
+annexe = '''
+**Cas pair.** Dedans $\varphi = C\cos qx$, dehors $\varphi = De^{-kx}$.
+On prend la dérivée logarithmique $\varphi'/\varphi$ en $x = a$ :
+
+$$-q\tan(qa) = -k \quad\Rightarrow\quad q\tan(qa) = k$$
+
+**Cas impair.** Dedans $\varphi = C\sin qx$ :
+
+$$q\cot(qa) = -k$$
+
+La dérivée logarithmique fait disparaître les constantes $C$ et $D$.
+
+**Comptage.** Avec $k^2 + q^2 = q_0^2$, on cherche les points du cercle de rayon $q_0a$.
+Un nouvel état apparaît chaque fois que $q_0a$ passe un multiple de $\pi/2$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Condition de quantification des états pairs du puits fini :'''
+options = ['$q\tan(qa) = k$', '$q\cot(qa) = -k$', '$\tan(qa) = q/k$', '$qa = n\pi$']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''Un puits fini symétrique à une dimension a toujours au moins un état lié.'''
+answer = true
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Puits fini avec $q_0a = 5$. Combien d'états liés ?'''
+answer = 4
+explain = '''$\lfloor 10/\pi\rfloor + 1 = 3 + 1$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Le deutéron a un état lié quelle que soit la profondeur du puits.'''
+answer = false
+explain = '''Le mur en $r=0$ ne garde que les états impairs. Il faut $q_0a \geq \pi/2$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'numeric'
+text = '''Deutéron : valeur minimale de $q_0a$ pour un état lié, en unités de $\pi$ ?'''
+answer = 0.5
+tolerance = 0.001
+
+[[concept.question]]
+id = 'f'
+type = 'mcq'
+text = '''Pourquoi utilise-t-on la dérivée logarithmique $\varphi'/\varphi$ ?'''
+options = ['''Elle élimine les constantes inconnues.''', '''Elle rend $\varphi$ réelle.''', '''Elle donne directement l'énergie.''', '''Elle rend le potentiel pair.''']
+answer = [1]
+
+[[concept.question]]
+id = 'g'
+type = 'mcq'
+text = '''Le deutéron correspond à quels états du puits fini ?'''
+options = ['Les impairs', 'Les pairs', 'Tous', 'Aucun']
+answer = [1]
+
+[[concept]]
+id = 'pu-marche'
+label = 'Marche de potentiel (TD2)'
+sheet = '''
+Marche de hauteur $V_0$, particule venant de la gauche.
+
+**Si $E > V_0$ :** $k_1 = \sqrt{2mE}/\hbar$ et $k_2 = \sqrt{2m(E-V_0)}/\hbar$.
+
+$$R = \left(\frac{k_1 - k_2}{k_1 + k_2}\right)^2, \qquad T = \frac{4k_1k_2}{(k_1 + k_2)^2}, \qquad R + T = 1$$
+
+$T$ se calcule avec les **courants** : le facteur $k_2/k_1$ vient de la vitesse.
+En classique, la particule passerait toujours ($R = 0$).
+
+**Si $E < V_0$ :** $R = 1$. Mais l'onde **pénètre** dans la marche :
+
+$$\varphi \propto e^{-\kappa x}, \qquad \kappa = \frac{\sqrt{2m(V_0-E)}}{\hbar}$$
+
+Cette onde évanescente est réelle : elle ne porte aucun courant.
+
+**Exemple.** $E = \tfrac43V_0$ donne $k_2 = k_1/2$, donc $R = 1/9$ et $T = 8/9$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''Marche avec $E = \tfrac43 V_0$, donc $k_2 = k_1/2$. Que vaut $R$ ?'''
+answer = 0.111
+tolerance = 0.005
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Marche avec $k_2 = k_1/2$. Que vaut $T$ ?'''
+answer = 0.889
+tolerance = 0.005
+explain = '''$4\cdot\frac12/(3/2)^2 = 8/9$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Pour $E < V_0$, la probabilité de trouver la particule dans la marche est nulle.'''
+answer = false
+explain = '''L'onde évanescente $e^{-\kappa x}$ y pénètre sur une longueur $1/\kappa$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Pourquoi $T$ contient-il le facteur $k_2/k_1$ ?'''
+options = ['''$T$ est un rapport de courants, et le courant contient la vitesse.''', '''Pour que $T < 1$.''', '''À cause de la normalisation.''', '''Parce que $V_0 > 0$.''']
+answer = [1]
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''Pour $E > V_0$, une particule classique serait toujours transmise.'''
+answer = true
+
+[[concept.question]]
+id = 'f'
+type = 'mcq'
+text = '''Pour $E < V_0$, que vaut le courant dans la marche ?'''
+options = ['0', '$\hbar\kappa/m$', '$\hbar k_1/m$', 'Il est infini']
+answer = [1]
+explain = '''$e^{-\kappa x}$ est réelle.'''
+
+[[concept]]
+id = 'pu-barriere'
+label = 'Barrière et effet tunnel (TD2)'
+sheet = '''
+Barrière de hauteur $V_0$ et de largeur $a$, avec $E < V_0$ :
+
+$$T = \left[1 + \frac{V_0^2\,\sinh^2(\kappa a)}{4E(V_0-E)}\right]^{-1}$$
+
+La particule traverse alors qu'en classique elle ne pourrait pas : c'est l'**effet tunnel**.
+
+**Barrière épaisse** ($\kappa a \gg 1$) :
+
+$$T \simeq \frac{16E(V_0-E)}{V_0^2}\,e^{-2\kappa a}$$
+
+$T$ diminue **exponentiellement** avec la largeur $a$ et avec $\sqrt{V_0 - E}$.
+
+> [!retenir]
+> Les matrices de passage se multiplient : une interface après l'autre.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = '''Pour $E < V_0$, une particule quantique peut traverser une barrière de largeur finie.'''
+answer = true
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Pour une barrière épaisse, $T$ dépend de la largeur $a$ comme :'''
+options = ['$e^{-2\kappa a}$', '$1/a^2$', '$e^{-\kappa a/2}$', '$\cos(\kappa a)$']
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Barrière épaisse. $\kappa a$ passe de 2 à 3. Par combien $T$ est-il multiplié, environ ?'''
+answer = 0.135
+tolerance = 0.005
+explain = '''$e^{-2\times3}/e^{-2\times2} = e^{-2}$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Quelle fonction apparaît dans la formule exacte de $T$ pour $E < V_0$ ?'''
+options = ['$\sinh^2(\kappa a)$', '$\sin^2(\kappa a)$', '$\cosh(\kappa a)$ seul', '$e^{+\kappa a}$']
+answer = [1]
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''Si on augmente $V_0 - E$, l'effet tunnel devient plus probable.'''
+answer = false
+
+[[concept]]
+id = 'pu-periodique'
+label = 'Boîte périodique et anneau'
+sheet = '''
+**Boîte de côté $L$, conditions périodiques** (examen 2016) :
+
+$$\mathbf k = \frac{2\pi}{L}(n_x, n_y, n_z), \quad n_i \in \mathbb Z, \qquad \psi_\mathbf k = L^{-3/2}\,e^{i\mathbf k\cdot\mathbf r}$$
+
+- $\rho = 1/L^3$ (uniforme) et $\mathbf j = \rho\,\hbar\mathbf k/m$.
+- Un potentiel couple $\mathbf k$ et $\mathbf k'$ par la transformée de Fourier de $V$ en $\mathbf k - \mathbf k'$.
+
+**Anneau de rayon $a$** (partiel 2015) :
+
+$$\psi_l = \frac{e^{il\varphi}}{\sqrt{2\pi}}, \quad l \in \mathbb Z, \qquad E_l = \frac{\hbar^2 l^2}{2ma^2}$$
+
+Les niveaux $\pm l$ sont **dégénérés** (sauf $l = 0$).
+
+**Avec un flux magnétique $\Phi$ :**
+
+$$E_l = \frac{\hbar^2}{2ma^2}\left(l - \frac{\Phi}{\Phi_0}\right)^2, \qquad \Phi_0 = \frac{2\pi\hbar}{e} = \frac he$$
+
+Le spectre est **périodique** en $\Phi$, de période $\Phi_0$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Avec des conditions périodiques sur une longueur $L$, les $k$ permis sont :'''
+options = ['$2\pi n/L$', '$n\pi/L$', '$\pi/L$ seulement', '''tous les réels''']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Anneau sans flux. Quelle est la dégénérescence du niveau $E_2$ ?'''
+answer = 2
+explain = '''$l = +2$ et $l = -2$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Sur un anneau traversé par un flux $\Phi$, le spectre est périodique en $\Phi$.'''
+answer = true
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Que vaut le quantum de flux $\Phi_0$ ?'''
+options = ['$h/e$', '$e/h$', '$\hbar/2e$', '$2\pi e$']
+answer = [1]
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Dans la boîte périodique, la densité de probabilité de $\psi_\mathbf k$ vaut :'''
+options = ['$1/L^3$', '$L^3$', '$\hbar k/m$', '''Elle dépend de $\mathbf r$.''']
+answer = [1]
+
+[[concept.question]]
+id = 'f'
+type = 'mcq'
+text = '''Un potentiel $V$ couple $\mathbf k$ et $\mathbf k'$ par :'''
+options = ['''la transformée de Fourier de $V$ en $\mathbf k - \mathbf k'$''', '''la valeur de $V$ en $\mathbf r = 0$''', '''la moyenne de $V$''', '''la dérivée de $V$''']
+answer = [1]

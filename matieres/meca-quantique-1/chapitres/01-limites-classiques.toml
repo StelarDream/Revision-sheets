@@ -1,0 +1,133 @@
+#:schema ../../../schema/chapitre.schema.json
+id = 'classique'
+kicker = 'Poly · §2–3'
+title = 'Les limites du classique'
+
+[[concept]]
+id = 'cl-atome'
+label = 'Thomson ou Rutherford ?'
+sheet = '''
+En 1909, Geiger et Marsden envoient des particules $\alpha$ sur une feuille d'or.
+Leur énergie vaut $E_\alpha \approx 5\ \text{MeV}$.
+Quelques particules **repartent vers l'arrière**.
+
+**Atome de Thomson.** La charge positive est étalée dans tout l'atome.
+L'interaction reste faible : $E_\text{int} \approx 10Z\ \text{eV}$.
+L'angle typique vaut $\theta \sim E_\text{int}/E_\alpha \sim 10^{-4}\ \text{rad}$.
+Aucun retour en arrière n'est possible.
+
+**Atome de Rutherford.** Toute la charge positive est dans un noyau presque ponctuel.
+Le potentiel coulombien $2Ze^2/r$ n'est **pas borné**.
+Si le paramètre d'impact $b$ est assez petit, l'angle devient grand :
+
+$$\theta \approx \frac{2Ze^2}{b\,E_\alpha}$$
+
+La section efficace exacte varie comme $\dfrac{1}{\sin^4(\theta/2)}$.
+
+> [!retenir]
+> Un potentiel non borné permet toujours une grande déviation, quelle que soit l'énergie.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = '''Le modèle de Thomson explique les particules $\alpha$ renvoyées vers l'arrière.'''
+answer = false
+explain = '''L'interaction avec la charge étalée est bornée, de l'ordre de $10Z$ eV. Elle est bien trop faible face à 5 MeV.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Pourquoi le modèle de Rutherford permet-il de grands angles ?'''
+options = [
+  '''Le potentiel du noyau ponctuel n'est pas borné.''',
+  '''Les électrons sont plus lourds que les particules $\alpha$.''',
+  '''La charge positive est étalée dans tout l'atome.''',
+  '''Les particules $\alpha$ ont une énergie très faible.''',
+]
+answer = [1]
+explain = '''Près d'un noyau ponctuel, $2Ze^2/r$ devient aussi grand qu'on veut.'''
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Ordre de grandeur de l'angle de déviation dans le modèle de Thomson ?'''
+options = ['$10^{-4}$ rad', '$1$ rad', '$\pi$ rad', '$10^{-12}$ rad']
+answer = [1]
+explain = '''$\theta \sim E_\text{int}/E_\alpha \sim 10Z\ \text{eV} / 5\ \text{MeV} \sim 10^{-4}$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Pour Rutherford, la section efficace différentielle varie comme :'''
+options = ['$1/\sin^4(\theta/2)$', '$\sin^2\theta$', '$1/\theta$', 'une constante']
+answer = [1]
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Avec $\theta \approx 2Ze^2/(bE_\alpha)$, si le paramètre d'impact $b$ est divisé par 2, l'angle :'''
+options = ['double', 'est divisé par 2', 'ne change pas', 'est multiplié par 4']
+answer = [1]
+
+[[concept]]
+id = 'cl-crise'
+label = 'Pourquoi une nouvelle théorie'
+sheet = '''
+**L'atome classique n'est pas stable.**
+L'électron tourne, donc il est accéléré.
+Une charge accélérée rayonne et perd de l'énergie.
+L'électron devrait tomber sur le noyau en un temps très court (ns à ps).
+
+**D'autres faits restent inexpliqués :**
+- les raies spectrales discrètes des atomes ;
+- le rayonnement du corps noir ;
+- l'effet photoélectrique.
+
+**Ce qu'est une théorie.**
+Une théorie est valable dans un domaine.
+Elle est **falsifiable** : l'expérience peut la contredire.
+La mécanique de Schrödinger cesse de marcher à haute énergie (il faut la relativité).
+
+Les **interprétations** (Copenhague, variables cachées…) sont un discours autour de la théorie.
+Elles sont acceptables tant qu'elles ne contredisent aucune expérience.
+
+> [!retenir]
+> Stabilité de la matière et raies discrètes : deux échecs majeurs du classique.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = '''Dans le modèle classique, l'électron d'un atome rayonne et perd de l'énergie.'''
+answer = true
+explain = '''Il est accéléré sur son orbite, donc il rayonne.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Quels faits la physique classique n'explique-t-elle pas ?'''
+options = ['Les raies spectrales discrètes', 'La stabilité des atomes', 'Le corps noir', '''La diffusion à petit angle des particules $\alpha$''']
+answer = [1, 2, 3]
+explain = '''Les petits angles s'expliquent très bien classiquement.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Une théorie scientifique doit pouvoir être contredite par une expérience.'''
+answer = true
+explain = '''C'est le critère de falsifiabilité.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''En combien de temps un électron classique tomberait-il sur le noyau ?'''
+options = ['Entre la ns et la ps', 'Environ une seconde', 'Environ un an', 'Jamais']
+answer = [1]
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''L'équation de Schrödinger reste valable à toutes les énergies.'''
+answer = false
+explain = '''À haute énergie il faut une théorie relativiste.'''

@@ -1,0 +1,593 @@
+#:schema ../../../schema/chapitre.schema.json
+id = 'maths'
+kicker = 'Poly · §5'
+title = 'Outils mathématiques'
+
+[[concept]]
+id = 'ma-dirac'
+label = 'Kets, bras, bases'
+sheet = '''
+Un état est un **ket** $|\psi\rangle$. Son dual est le **bra** $\langle\psi|$.
+
+**Produit scalaire** (sesquilinéaire) :
+
+$$\langle a|b\rangle = \langle b|a\rangle^*, \qquad \langle a|\lambda b\rangle = \lambda\langle a|b\rangle, \qquad \langle\lambda a|b\rangle = \lambda^*\langle a|b\rangle$$
+
+**Base orthonormée** $\{|u_i\rangle\}$ : $\langle u_i|u_j\rangle = \delta_{ij}$.
+- Composantes : $c_i = \langle u_i|\psi\rangle$.
+- Produit scalaire : $\langle a|b\rangle = \sum_i a_i^*\,b_i$.
+- Norme : $\|a\|^2 = \sum_i |a_i|^2$.
+
+**Relation de fermeture :**
+
+$$\sum_i |u_i\rangle\langle u_i| = \mathbb 1$$
+
+**Trace :** $\mathrm{Tr}\,\hat A = \sum_i \langle u_i|\hat A|u_i\rangle$. Elle ne dépend pas de la base, et $\mathrm{Tr}(\hat A\hat B) = \mathrm{Tr}(\hat B\hat A)$.
+
+> [!piege]
+> Dans un espace de dimension $d$, plus de $d$ vecteurs ne sont **jamais** libres.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Que vaut $\langle\lambda a|b\rangle$ ?'''
+options = ['$\lambda^*\langle a|b\rangle$', '$\lambda\langle a|b\rangle$', '$|\lambda|^2\langle a|b\rangle$', '$\langle a|b\rangle$']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''$|a\rangle = |1\rangle + i|2\rangle$ dans une base orthonormée. Que vaut $\langle a|a\rangle$ ?'''
+answer = 2
+explain = '''$|1|^2 + |i|^2 = 2$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''$|a\rangle = |1\rangle + i|2\rangle$ et $|b\rangle = |1\rangle + |2\rangle$. Que vaut la partie imaginaire de $\langle a|b\rangle$ ?'''
+answer = -1
+explain = '''$\langle a|b\rangle = 1^*\cdot 1 + i^*\cdot 1 = 1 - i$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Quatre vecteurs d'un espace de dimension 2 peuvent former une famille libre.'''
+answer = false
+
+[[concept.question]]
+id = 'e'
+type = 'fill'
+text = '''$\sum_i |u_i\rangle\langle u_i| = \mathbb 1$ s'appelle la relation de ____.'''
+answer = ['fermeture']
+
+[[concept.question]]
+id = 'f'
+type = 'tf'
+text = '''Pour deux opérateurs quelconques, $\mathrm{Tr}(\hat A\hat B) = \mathrm{Tr}(\hat B\hat A)$.'''
+answer = true
+explain = '''On insère une relation de fermeture et on échange les deux sommes.'''
+
+[[concept.question]]
+id = 'g'
+type = 'mcq'
+text = '''La composante $c_i$ de $|\psi\rangle$ sur $|u_i\rangle$ (base orthonormée) vaut :'''
+options = ['$\langle u_i|\psi\rangle$', '$\langle\psi|u_i\rangle$', '$|\langle u_i|\psi\rangle|^2$', '$\langle u_i|u_i\rangle$']
+answer = [1]
+
+[[concept]]
+id = 'ma-hermitien'
+label = 'Adjoint et opérateurs hermitiens'
+sheet = '''
+**Adjoint** : $\langle\varphi|\hat A\psi\rangle = \langle\hat A^\dagger\varphi|\psi\rangle$ pour tous $\varphi, \psi$.
+- Pour une matrice : $\hat A^\dagger$ = transposée **conjuguée**.
+- $(\hat A\hat B)^\dagger = \hat B^\dagger\hat A^\dagger$ et $(\lambda\hat A)^\dagger = \lambda^*\hat A^\dagger$.
+
+**Hermitien** : $\hat A^\dagger = \hat A$. Alors :
+1. ses valeurs propres sont **réelles** ;
+2. deux vecteurs propres de valeurs propres différentes sont **orthogonaux**.
+
+**Opérateurs différentiels** : on intègre par parties, les termes de bord sont nuls.
+- $d/dx$ est **anti-hermitien** : $(d/dx)^\dagger = -d/dx$.
+- $\hat P = -i\hbar\,d/dx$ et $d^2/dx^2$ sont hermitiens. $\hat X = x$ aussi.
+- $\hat H = \hat P^2/2m + V$ est hermitien si $V$ est **réel**.
+
+**Produits :** $(\hat X\hat P)^\dagger = \hat P\hat X$, donc $\hat X\hat P$ n'est **pas** hermitien.
+$\tfrac12(\hat X\hat P + \hat P\hat X)$ l'est. Le commutateur $[\hat X,\hat P] = i\hbar$ est anti-hermitien.
+
+[Voir l'annexe : les démonstrations du TD6 →](#annexe)
+'''
+annexe = '''
+**$\hat P$ est hermitien.** On intègre par parties :
+
+$$(\hat P\phi_1,\phi_2) = \int (-i\hbar\phi_1')^*\phi_2\,dx = i\hbar\int \phi_1^{*\prime}\phi_2\,dx = -i\hbar\int\phi_1^*\phi_2'\,dx = (\phi_1,\hat P\phi_2)$$
+
+Le terme de bord $[\phi_1^*\phi_2]$ est nul car les fonctions de $L^2$ s'annulent à l'infini.
+
+**Valeurs propres réelles.** Si $\hat A\phi = a\phi$ avec $\phi \neq 0$ :
+
+$$a^*(\phi,\phi) = (\hat A\phi,\phi) = (\phi,\hat A\phi) = a(\phi,\phi) \;\Rightarrow\; a = a^*$$
+
+**Orthogonalité.** Si $\hat A\phi_1 = a_1\phi_1$ et $\hat A\phi_2 = a_2\phi_2$ avec $a_1 \neq a_2$ :
+
+$$(a_1 - a_2)(\phi_1,\phi_2) = 0 \;\Rightarrow\; (\phi_1,\phi_2) = 0$$
+
+**Le commutateur.** $[\hat X,\hat P]^\dagger = [\hat P,\hat X] = -[\hat X,\hat P]$ : il est anti-hermitien. Normal : il vaut $i\hbar$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = '''Les valeurs propres d'un opérateur hermitien sont réelles.'''
+answer = true
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Que vaut $(\hat A\hat B)^\dagger$ ?'''
+options = ['$\hat B^\dagger\hat A^\dagger$', '$\hat A^\dagger\hat B^\dagger$', '$\hat A\hat B$', '$\hat B\hat A$']
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Sur $L^2(\mathbb R)$, l'opérateur $d/dx$ est :'''
+options = ['anti-hermitien', 'hermitien', 'unitaire', '''ni l'un ni l'autre''']
+answer = [1]
+explain = '''Une intégration par parties fait apparaître un signe moins.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''L'opérateur $\hat X\hat P$ est hermitien.'''
+answer = false
+explain = '''$(\hat X\hat P)^\dagger = \hat P\hat X \neq \hat X\hat P$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''$\hat H = \hat P^2/2m + V(\hat X)$ est hermitien si $V$ est réel.'''
+answer = true
+
+[[concept.question]]
+id = 'f'
+type = 'mcq'
+text = '''Quelles matrices sont hermitiennes ?'''
+options = [
+  '$\begin{pmatrix}1 & i\\ -i & 2\end{pmatrix}$',
+  '$\begin{pmatrix}1 & i\\ i & 2\end{pmatrix}$',
+  '$\begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix}$',
+  '$\begin{pmatrix}i & 0\\ 0 & 1\end{pmatrix}$',
+]
+answer = [1, 3]
+explain = '''Diagonale réelle, et $A_{21} = A_{12}^*$.'''
+
+[[concept.question]]
+id = 'g'
+type = 'tf'
+text = '''Deux vecteurs propres d'un opérateur hermitien, de valeurs propres différentes, sont orthogonaux.'''
+answer = true
+
+[[concept.question]]
+id = 'h'
+type = 'mcq'
+text = '''Pourquoi peut-on oublier le terme de bord en intégrant par parties ?'''
+options = ['''Les fonctions de $L^2$ s'annulent à l'infini.''', '''Les fonctions sont réelles.''', '''L'opérateur est linéaire.''', '''Le potentiel est nul.''']
+answer = [1]
+
+[[concept]]
+id = 'ma-diag'
+label = 'Diagonaliser une matrice'
+sheet = '''
+**Méthode :**
+1. Regarder la structure : diagonale, blocs, hermitienne, $M^2 = \mathbb 1$…
+2. Résoudre $\det(M - \lambda\mathbb 1) = 0$.
+3. Vérifier : $\sum\lambda = \mathrm{Tr}\,M$ et $\prod\lambda = \det M$.
+4. Pour chaque $\lambda$, résoudre $(M - \lambda\mathbb 1)v = 0$.
+5. Valeur propre **dégénérée** : choisir des vecteurs **orthogonaux** dans le sous-espace propre (Gram–Schmidt).
+6. Normaliser.
+
+**Matrice $2\times2$ hermitienne :**
+
+$$\begin{pmatrix}a & b\\ b^* & d\end{pmatrix} \;\Rightarrow\; \lambda_\pm = \frac{a+d}{2} \pm \sqrt{\left(\frac{a-d}{2}\right)^2 + |b|^2}$$
+
+**Opérateurs qui commutent** : ils ont une base propre commune.
+
+**Exemple (partiel 2018).**
+$\Omega = \begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix}$ a pour valeurs propres $0, 2, 2$.
+- $\lambda = 0$ : $(1,0,-1)/\sqrt2$.
+- $\lambda = 2$ (dégénérée) : $(1,0,1)/\sqrt2$ et $(0,1,0)$.
+
+**Exemple (partiel 2015).**
+$M = \begin{pmatrix}0&0&0&1\\0&0&1&0\\0&1&0&0\\1&0&0&0\end{pmatrix}$ vérifie $M^2 = \mathbb 1$. Donc $\lambda = \pm1$.
+Comme $\mathrm{Tr}\,M = 0$, chaque valeur apparaît **deux fois**.
+- $\lambda = +1$ : $(1,0,0,1)/\sqrt2$ et $(0,1,1,0)/\sqrt2$.
+- $\lambda = -1$ : $(1,0,0,-1)/\sqrt2$ et $(0,1,-1,0)/\sqrt2$.
+
+> [!piege]
+> Les vecteurs d'un sous-espace dégénéré ne sont pas orthogonaux d'office.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''Plus grande valeur propre de $\begin{pmatrix}1 & 2\\ 2 & 1\end{pmatrix}$ ?'''
+answer = 3
+explain = '''$\lambda = 1 \pm 2$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Plus grande valeur propre de $\begin{pmatrix}3 & 4\\ 4 & -3\end{pmatrix}$ ?'''
+answer = 5
+explain = '''$\lambda = 0 \pm \sqrt{9 + 16}$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Deux vecteurs propres associés à la même valeur propre sont toujours orthogonaux.'''
+answer = false
+explain = '''Dans un sous-espace dégénéré, il faut les orthogonaliser.'''
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Pour $\Omega = \begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix}$, quelle est la dégénérescence de la valeur propre 2 ?'''
+answer = 2
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Les valeurs propres d'une matrice $3\times3$ sont $\lambda_1, \lambda_2, \lambda_3$. Que vaut leur somme ?'''
+options = ['$\mathrm{Tr}\,M$', '$\det M$', '$0$', '$\mathrm{Tr}\,M^2$']
+answer = [1]
+
+[[concept.question]]
+id = 'f'
+type = 'tf'
+text = '''Si $[\hat A,\hat B] = 0$, on peut trouver une base de vecteurs propres communs à $\hat A$ et $\hat B$.'''
+answer = true
+
+[[concept.question]]
+id = 'g'
+type = 'mcq'
+text = '''Une matrice vérifie $M^2 = \mathbb 1$. Ses valeurs propres possibles sont :'''
+options = ['$\pm1$', '$0$ et $1$', '$\pm i$', '$1$ seulement']
+answer = [1]
+explain = '''$Mv = \lambda v \Rightarrow v = \lambda^2 v$, donc $\lambda^2 = 1$.'''
+
+[[concept.question]]
+id = 'h'
+type = 'numeric'
+text = '''Matrice $4\times4$ avec des 1 sur l'antidiagonale et des 0 ailleurs. Combien de fois apparaît la valeur propre $+1$ ?'''
+answer = 2
+hint = '''Calculer $M^2$, puis utiliser la trace.'''
+explain = '''$M^2 = \mathbb 1$ donc $\lambda = \pm1$. La trace est nulle : deux fois $+1$, deux fois $-1$.'''
+
+[[concept.question]]
+id = 'i'
+type = 'mcq'
+text = '''Même matrice. Quelle paire forme une base orthonormée du sous-espace $\lambda = +1$ ?'''
+options = ['$(1,0,0,1)/\sqrt2$ et $(0,1,1,0)/\sqrt2$', '$(1,0,0,-1)/\sqrt2$ et $(0,1,-1,0)/\sqrt2$', '$(1,0,0,1)/\sqrt2$ et $(1,0,0,-1)/\sqrt2$', '$(1,1,1,1)/2$ et $(1,0,0,1)/\sqrt2$']
+answer = [1]
+after = 'h'
+explain = '''$M$ échange les composantes 1 ↔ 4 et 2 ↔ 3. Un vecteur propre pour $+1$ reste le même après l'échange. La dernière paire n'est pas orthogonale.'''
+
+[[concept]]
+id = 'ma-matrice'
+label = '''Matrice d'un opérateur, changement de base'''
+sheet = '''
+**Éléments de matrice :** $A_{mn} = \langle e_m|\hat A|e_n\rangle$ (ligne $m$, colonne $n$).
+
+> [!retenir]
+> La colonne $n$ contient les composantes de $\hat A|e_n\rangle$.
+
+- $n$ vecteurs forment une base (dimension $n$) $\Leftrightarrow$ $\det \neq 0$.
+- $\hat A^{-1}$ existe $\Leftrightarrow$ aucune valeur propre n'est nulle.
+- **Changement de base unitaire** ($\hat U^\dagger\hat U = \mathbb 1$) : $\hat A' = \hat U\hat A\hat U^\dagger$.
+  Les valeurs propres, la trace et le déterminant ne changent pas.
+- Dans sa base propre, $\hat A$ est diagonal.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''La colonne $n$ de la matrice de $\hat A$ contient :'''
+options = ['''les composantes de $\hat A|e_n\rangle$''', '''les composantes de $\langle e_n|\hat A$''', '''les valeurs propres de $\hat A$''', '''$\langle e_n|e_n\rangle$''']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''$\hat A|e_1\rangle = 2|e_1\rangle + 3|e_2\rangle$ et $\hat A|e_2\rangle = |e_2\rangle$. Que vaut $A_{21} = \langle e_2|\hat A|e_1\rangle$ ?'''
+answer = 3
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Un changement de base unitaire peut modifier la trace d'un opérateur.'''
+answer = false
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Un opérateur qui a une valeur propre nulle est inversible.'''
+answer = false
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Un opérateur $\hat U$ est unitaire si :'''
+options = ['$\hat U^\dagger\hat U = \mathbb 1$', '$\hat U^\dagger = \hat U$', '$\hat U^2 = \mathbb 1$', '$\det\hat U = 0$']
+answer = [1]
+
+[[concept.question]]
+id = 'f'
+type = 'mcq'
+text = '''Trois vecteurs d'un espace de dimension 3 forment une base si :'''
+options = ['''le déterminant de leurs composantes est non nul''', '''ils sont normés''', '''leur somme est non nulle''', '''la trace est non nulle''']
+answer = [1]
+
+[[concept]]
+id = 'ma-position'
+label = 'Représentation position (TD6)'
+sheet = '''
+En représentation position : $\hat X = x$ et $\hat P = -i\hbar\,\dfrac{d}{dx}$.
+
+**Commutateur** (on l'applique à une fonction $f$) :
+
+$$[\hat X,\hat P]f = -i\hbar x f' + i\hbar(xf)' = i\hbar f \quad\Rightarrow\quad [\hat X,\hat P] = i\hbar$$
+
+**États propres de $\hat P$** : des ondes planes, pour tout $p$ réel.
+
+$$\varphi_p(x) = \frac{e^{ipx/\hbar}}{\sqrt{2\pi\hbar}}, \qquad \langle p|p'\rangle = \delta(p - p')$$
+
+Ils ne sont pas dans $L^2$ : on les normalise « à la Dirac ».
+Les états propres de $\hat X$ sont des distributions $\delta(x - x_0)$.
+
+**L'opérateur $\hat D = \tfrac12(\hat X\hat P + \hat P\hat X)$** :
+
+$$\hat D = \hat X\hat P - \frac{i\hbar}{2} = -i\hbar\left(x\frac{d}{dx} + \frac12\right), \qquad f_\lambda(x) = |x|^{-1/2 + i\lambda/\hbar}$$
+
+**$\hat L_z = -i\hbar\,\partial_\varphi$** : fonctions propres $e^{il\varphi}$.
+La fonction doit être la même après un tour, donc $l \in \mathbb Z$ : le spectre est **discret**.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Que vaut $[\hat X,\hat P]$ ?'''
+options = ['$i\hbar$', '$-i\hbar$', '$0$', '$\hbar$']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Les fonctions propres de $\hat P = -i\hbar\,d/dx$ sont :'''
+options = ['$e^{ipx/\hbar}$', '$\delta(x - x_0)$', '$\sin(px/\hbar)$', '$e^{-x^2}$']
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Les fonctions propres de $\hat P$ sont de carré sommable.'''
+answer = false
+explain = '''$|e^{ipx/\hbar}|^2 = 1$ : l'intégrale diverge. On utilise $\langle p|p'\rangle = \delta(p-p')$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Pourquoi les valeurs propres $\hbar l$ de $\hat L_z$ sont-elles discrètes ?'''
+options = ['''La fonction d'onde doit reprendre la même valeur après un tour.''', '''$\hat L_z$ est hermitien.''', '''$r$ est positif.''', '''À cause du spin.''']
+answer = [1]
+explain = '''$e^{il(\varphi + 2\pi)} = e^{il\varphi}$ impose $l \in \mathbb Z$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Que vaut $\hat D = \tfrac12(\hat X\hat P + \hat P\hat X)$ en représentation position ?'''
+options = ['$-i\hbar(x\,d/dx + 1/2)$', '$-i\hbar\,x\,d/dx$', '$-i\hbar(x\,d/dx - 1/2)$', '$i\hbar/2$']
+answer = [1]
+explain = '''$\hat P\hat X = \hat X\hat P - i\hbar$.'''
+
+[[concept.question]]
+id = 'f'
+type = 'mcq'
+text = '''Les états propres de $\hat X$ sont :'''
+options = ['$\delta(x - x_0)$', '$e^{ikx}$', '$x$', '$e^{-x^2/2}$']
+answer = [1]
+
+[[concept]]
+id = 'ma-fourier'
+label = 'Transformée de Fourier (TD7)'
+sheet = '''
+$$\tilde\psi(k) = \frac{1}{\sqrt{2\pi}}\int\psi(x)\,e^{-ikx}dx, \qquad \psi(x) = \frac{1}{\sqrt{2\pi}}\int\tilde\psi(k)\,e^{+ikx}dk$$
+
+**Outil :** $\delta(x) = \dfrac{1}{2\pi}\displaystyle\int e^{iqx}\,dq$.
+
+**Propriétés :**
+- Elle **conserve le produit scalaire** : $(\tilde\psi,\tilde\phi) = (\psi,\phi)$ (Parseval).
+- Dans l'espace des $k$, $\hat P$ devient la multiplication par $\hbar k$.
+- $\hat X$ devient $i\,\partial/\partial k$.
+- Le commutateur reste $[i\partial_k,\hbar k] = i\hbar$.
+
+Une gaussienne reste une gaussienne.
+Plus $\psi$ est étroite en $x$, plus $\tilde\psi$ est large en $k$.
+
+[Voir l'annexe : les démonstrations →](#annexe)
+'''
+annexe = '''
+**Parseval.** On remplace $\tilde\psi$ et $\tilde\phi$ par leurs intégrales :
+
+$$\int\tilde\psi^*\tilde\phi\,dk = \iint\psi^*(x)\,\phi(x')\left[\frac{1}{2\pi}\int e^{ik(x-x')}dk\right]dx\,dx' = \int\psi^*\phi\,dx$$
+
+**$\hat P$ en Fourier.** On dérive la transformée inverse :
+
+$$-i\hbar\,\psi'(x) = \frac{1}{\sqrt{2\pi}}\int\hbar k\,\tilde\psi(k)\,e^{ikx}dk$$
+
+**$\hat X$ en Fourier.** On écrit $x\,e^{ikx} = -i\,\partial_k e^{ikx}$, puis on intègre par parties :
+
+$$x\,\psi(x) = \frac{1}{\sqrt{2\pi}}\int\left(i\,\partial_k\tilde\psi\right)e^{ikx}dk$$
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Dans l'espace des $k$, l'opérateur position s'écrit :'''
+options = ['$i\,\partial/\partial k$', '$-i\,\partial/\partial k$', '$\hbar k$', '$k$']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Dans l'espace des $k$, l'opérateur impulsion s'écrit :'''
+options = ['''la multiplication par $\hbar k$''', '$-i\hbar\,\partial/\partial k$', '$i\,\partial/\partial k$', '''la multiplication par $k^2$''']
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''La transformée de Fourier conserve le produit scalaire.'''
+answer = true
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Quelle représentation de $\delta(x)$ sert à démontrer Parseval ?'''
+options = ['$\frac{1}{2\pi}\int e^{iqx}dq$', '$\int e^{iqx}dq$', '$\frac{1}{\sqrt{2\pi}}\int e^{-q^2x}dq$', '$\lim e^{-x^2}$']
+answer = [1]
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''Une fonction très étroite en $x$ a une transformée de Fourier très large en $k$.'''
+answer = true
+
+[[concept.question]]
+id = 'f'
+type = 'mcq'
+text = '''Dans l'espace des $k$, le commutateur position–impulsion vaut :'''
+options = ['$i\hbar$', '$0$', '$-i\hbar$', '$\hbar k$']
+answer = [1]
+explain = '''$[i\partial_k,\hbar k]\tilde\psi = i\hbar\tilde\psi$ : le même que dans l'espace des $x$.'''
+
+[[concept]]
+id = 'ma-fonctions'
+label = '''Fonctions d'opérateurs'''
+sheet = '''
+**Définition :** si $f(x) = \sum C_n x^n$, alors $f(\hat A) = \sum C_n \hat A^n$.
+
+**Dans la base propre :** $f(\hat A) = \sum_n f(a_n)\,|a_n\rangle\langle a_n|$.
+
+**Astuce $2\times2$.** On écrit $\hat H = \hat\Sigma + \hat\Delta$, avec $\hat\Sigma \propto \mathbb 1$ et $\hat\Delta$ de **trace nulle**.
+Alors $\hat\Delta^2 = \varepsilon_0^2\,\mathbb 1$ et :
+
+$$e^{-i\hat\Delta t/\hbar} = \cos\frac{\varepsilon_0 t}{\hbar}\,\mathbb 1 - i\,\frac{\hat\Delta}{\varepsilon_0}\,\sin\frac{\varepsilon_0 t}{\hbar}$$
+
+Exemple : $e^{i\beta\sigma_x/2} = \cos\frac\beta2\,\mathbb 1 + i\,\sigma_x\sin\frac\beta2$.
+
+- Si $\varepsilon_0$ est imaginaire, cos et sin deviennent cosh et sinh.
+- $\hat U(t) = e^{-i\hat Ht/\hbar}$ est **unitaire** quand $\hat H$ est hermitien.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Si $\hat\Delta^2 = \varepsilon_0^2\,\mathbb 1$, que vaut $e^{-i\hat\Delta t/\hbar}$ ?'''
+options = [
+  '$\cos(\varepsilon_0t/\hbar)\,\mathbb 1 - i(\hat\Delta/\varepsilon_0)\sin(\varepsilon_0t/\hbar)$',
+  '$\cos(\varepsilon_0t/\hbar)\,\mathbb 1 + i(\hat\Delta/\varepsilon_0)\sin(\varepsilon_0t/\hbar)$',
+  '$e^{-i\varepsilon_0t/\hbar}\,\mathbb 1$',
+  '$\mathbb 1 - i\hat\Delta t/\hbar$',
+]
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''Pour que $\hat\Delta^2 \propto \mathbb 1$, il faut d'abord retirer la partie proportionnelle à l'identité (trace nulle).'''
+answer = true
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Que vaut $e^{i\pi\sigma_x}$ ?'''
+options = ['$-\mathbb 1$', '$\mathbb 1$', '$i\sigma_x$', '$\sigma_x$']
+answer = [1]
+explain = '''$\cos\pi\,\mathbb 1 + i\sigma_x\sin\pi = -\mathbb 1$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Si $\hat H$ est hermitien, $e^{-i\hat Ht/\hbar}$ est unitaire.'''
+answer = true
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Dans la base propre de $\hat A$, $f(\hat A)$ s'écrit :'''
+options = ['$\sum_n f(a_n)|a_n\rangle\langle a_n|$', '$f(\sum_n a_n)$', '$\sum_n a_n|f(a_n)\rangle$', '$f(\mathrm{Tr}\,\hat A)$']
+answer = [1]
+
+[[concept.question]]
+id = 'f'
+type = 'mcq'
+text = '''Si $\varepsilon_0$ est imaginaire pur, la formule utilise :'''
+options = ['cosh et sinh', 'cos et sin', 'seulement des exponentielles décroissantes', 'des polynômes']
+answer = [1]
+
+[[concept]]
+id = 'ma-tensoriel'
+label = 'Produit tensoriel'
+sheet = '''
+Deux systèmes ensemble : $\mathcal H = \mathcal H_1\otimes\mathcal H_2$.
+- Dimension : $d_1 \times d_2$.
+- Base : $|i\rangle\otimes|j\rangle$.
+- $\hat A\otimes\mathbb 1$ agit seulement sur le premier système.
+- $(\hat A\otimes\hat B)(|a\rangle\otimes|b\rangle) = \hat A|a\rangle\otimes\hat B|b\rangle$.
+- Deux opérateurs qui agissent sur des facteurs différents **commutent**.
+
+**Factorisable ou intriqué.**
+$|a\rangle\otimes|A\rangle$ est factorisable.
+$\frac{1}{\sqrt2}\left(|a\rangle\otimes|B\rangle + |b\rangle\otimes|A\rangle\right)$ ne l'est pas : il est **intriqué**.
+
+Matrice de $\hat A\otimes\hat B$ : des blocs $A_{ij}\,\hat B$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''Dimension de $\mathcal H_1\otimes\mathcal H_2$ si $\dim\mathcal H_1 = 2$ et $\dim\mathcal H_2 = 3$ ?'''
+answer = 6
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''$\hat A\otimes\mathbb 1$ et $\mathbb 1\otimes\hat B$ commutent toujours.'''
+answer = true
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Lequel de ces états est intriqué ?'''
+options = [
+  '$\frac{1}{\sqrt2}(|a\rangle|B\rangle + |b\rangle|A\rangle)$',
+  '$|a\rangle|A\rangle$',
+  '$\frac{1}{\sqrt2}(|a\rangle + |b\rangle)|A\rangle$',
+  '$\frac12(|a\rangle + |b\rangle)(|A\rangle + |B\rangle)$',
+]
+answer = [1]
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Que donne $(\sigma_z\otimes\mathbb 1)\,|{\downarrow}\rangle\otimes|\varphi\rangle$ ?'''
+options = ['$-|{\downarrow}\rangle\otimes|\varphi\rangle$', '$|{\downarrow}\rangle\otimes|\varphi\rangle$', '$|{\uparrow}\rangle\otimes|\varphi\rangle$', '$0$']
+answer = [1]
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Une base de $\mathcal H_1\otimes\mathcal H_2$ est :'''
+options = ['$\{|i\rangle\otimes|j\rangle\}$', '$\{|i\rangle\}\cup\{|j\rangle\}$', '$\{|i\rangle + |j\rangle\}$', '$\{|i\rangle\langle j|\}$']
+answer = [1]

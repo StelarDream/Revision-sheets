@@ -1,0 +1,154 @@
+#:schema ../../../schema/chapitre.schema.json
+id = 'symetries'
+kicker = 'Poly · §11'
+title = 'Symétries et lois de conservation'
+
+[[concept]]
+id = 'sy-generateurs'
+label = 'Générateurs infinitésimaux'
+sheet = '''
+Chaque transformation continue est l'exponentielle d'un **générateur** :
+
+| Transformation | Opérateur | Générateur |
+| --- | --- | --- |
+| Évolution de $\tau$ | $e^{-i\hat H\tau/\hbar}$ | $\hat H$ |
+| Translation de $\mathbf a$ | $e^{-i\,\mathbf a\cdot\hat{\mathbf P}/\hbar}$ | $\hat{\mathbf P}$ |
+| Rotation de $\boldsymbol\alpha$ | $e^{-i\,\boldsymbol\alpha\cdot\hat{\mathbf L}/\hbar}$ | $\hat{\mathbf L}$ |
+
+En représentation position, la translation donne $\psi(\mathbf r) \to \psi(\mathbf r - \mathbf a)$.
+C'est le développement de Taylor écrit avec $\nabla = \frac{i}{\hbar}\hat{\mathbf P}$.
+
+Forme infinitésimale : $\hat S_{\delta\mathbf a} \simeq \mathbb 1 - \frac{i}{\hbar}\,\delta\mathbf a\cdot\hat{\mathbf P}$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Le générateur des translations dans l'espace est :'''
+options = ['$\hat{\mathbf P}$', '$\hat H$', '$\hat{\mathbf L}$', '$\hat{\mathbf X}$']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Le générateur des rotations est :'''
+options = ['$\hat{\mathbf L}$', '$\hat{\mathbf P}$', '$\hat H$', '$\hat{\mathbf R}$']
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Le générateur des translations dans le temps est :'''
+options = ['$\hat H$', '$\hat{\mathbf P}$', '$\hat{\mathbf L}$', '$i\hbar$']
+answer = [1]
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''L'opérateur de translation de $\mathbf a$ s'écrit :'''
+options = ['$e^{-i\mathbf a\cdot\hat{\mathbf P}/\hbar}$', '$e^{-\mathbf a\cdot\hat{\mathbf P}/\hbar}$', '$e^{-i\mathbf a\cdot\hat{\mathbf X}/\hbar}$', '$\mathbf a\cdot\hat{\mathbf P}$']
+answer = [1]
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Une translation de $\mathbf a$ transforme $\psi(\mathbf r)$ en :'''
+options = ['$\psi(\mathbf r - \mathbf a)$', '$\psi(\mathbf r + \mathbf a)$', '$e^{i\mathbf a}\psi(\mathbf r)$', '$\psi(\mathbf a)$']
+answer = [1]
+
+[[concept]]
+id = 'sy-conservation'
+label = 'Lois de conservation'
+sheet = '''
+**Évolution d'une moyenne** (théorème d'Ehrenfest) :
+
+$$\frac{d}{dt}\langle\hat A\rangle = \frac{i}{\hbar}\langle[\hat H,\hat A]\rangle + \left\langle\frac{\partial\hat A}{\partial t}\right\rangle$$
+
+Si $\hat A$ ne dépend pas du temps et $[\hat H,\hat A] = 0$, alors $\langle\hat A\rangle$ est **conservée**.
+
+**Lien avec les symétries.** $\hat S$ est une symétrie si $[\hat H,\hat S] = 0$.
+- invariance par translation → impulsion conservée ;
+- invariance par rotation → moment cinétique conservé ;
+- invariance dans le temps → énergie conservée.
+
+C'est la version quantique du **théorème de Noether**.
+Elle marche aussi pour des symétries discrètes (comme la parité).
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Que vaut $d\langle\hat A\rangle/dt$ pour $\hat A$ indépendant du temps ?'''
+options = ['$\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle$', '$\frac{-i}{\hbar}\langle[\hat H,\hat A]\rangle$', '$\langle[\hat H,\hat A]\rangle$', '$0$ toujours']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''Si $[\hat H,\hat A] = 0$ et $\hat A$ ne dépend pas du temps, $\langle\hat A\rangle$ est constante.'''
+answer = true
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Un potentiel à symétrie sphérique conserve :'''
+options = ['le moment cinétique', '''l'impulsion''', 'la position', 'rien']
+answer = [1]
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Le lien entre symétrie et conservation ne marche que pour les symétries continues.'''
+answer = false
+explain = '''$[\hat H,\hat S] = 0$ marche aussi pour la parité.'''
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Une particule libre ($V = 0$) conserve :'''
+options = ['''son impulsion''', '''sa position''', '''la largeur de son paquet''', '''rien''']
+answer = [1]
+
+[[concept]]
+id = 'sy-galilee'
+label = 'Invariance galiléenne et jauge'
+sheet = '''
+**Boost de Galilée** : $x \to x + v_0t$, $v \to v + v_0$.
+Il change l'énergie, donc $[\hat H,\hat G] \neq 0$ : ce n'est **pas** une symétrie conservée.
+Mais il impose la forme du hamiltonien :
+
+$$\hat H = \frac{1}{2m}\left(\hat P - A(\hat X)\right)^2 + \phi(\hat X)$$
+
+On reconnaît une particule chargée dans un champ électromagnétique.
+
+**Invariance de jauge globale** : $\psi \to e^{i\alpha}\psi$ ne change rien.
+Elle donne la conservation de la charge électrique :
+
+$$\partial_t\rho + \nabla\cdot\mathbf j = 0$$
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = '''Le boost de Galilée conserve l'énergie.'''
+answer = false
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Quelle est la forme la plus générale de $\hat H$ compatible avec l'invariance galiléenne ?'''
+options = ['$\frac{1}{2m}(\hat P - A(\hat X))^2 + \phi(\hat X)$', '$\frac{\hat P^2}{2m}$ seulement', '$\frac{\hat P^2}{2m} + \hat P\hat X$', '$\phi(\hat P)$']
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''L'invariance par changement de phase global $\psi \to e^{i\alpha}\psi$ donne :'''
+options = ['la conservation de la charge', '''la conservation de l'impulsion''', '''la quantification de l'énergie''', '''le spin''']
+answer = [1]
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''L'invariance galiléenne contraint la dynamique, mais ne donne pas de loi de conservation.'''
+answer = true

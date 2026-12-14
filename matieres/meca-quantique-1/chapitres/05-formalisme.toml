@@ -1,0 +1,194 @@
+#:schema ../../../schema/chapitre.schema.json
+id = 'formalisme'
+kicker = 'Poly · §7'
+title = 'Questions de formalisme'
+
+[[concept]]
+id = 'fo-complexes'
+label = 'Pourquoi des nombres complexes ?'
+sheet = '''
+Les grandeurs mesurées restent **réelles** : ce sont des $\langle\psi|\hat A|\psi\rangle$ avec $\hat A$ hermitien.
+
+**D'où vient le $i$ ?**
+On veut que la norme soit conservée :
+$$\frac{d}{dt}\langle\phi|\psi\rangle = 0 \quad\Rightarrow\quad \left(\frac{d}{dt}\right)^\dagger = -\frac{d}{dt}$$
+Donc $d/dt$ est **anti-hermitien**, et $i\,d/dt$ est hermitien.
+L'évolution s'écrit $i\hbar\,\frac{d}{dt}|\psi\rangle = \hat H|\psi\rangle$, avec $\hat H$ hermitien.
+Le $i$ vient des maths. Le $\hbar$ vient de la physique.
+
+**Phase globale.** Changer toutes les phases par $e^{i\gamma}$ ne change rien : c'est une **symétrie**.
+Par le théorème de Noether, elle donne la **conservation de la charge électrique**.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = '''En mécanique quantique, les résultats de mesure peuvent être des nombres complexes.'''
+answer = false
+explain = '''Ce sont les valeurs propres d'opérateurs hermitiens : des réels.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''La conservation de la norme impose que $d/dt$ soit :'''
+options = ['anti-hermitien', 'hermitien', 'nul', 'unitaire']
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''La symétrie par changement de phase globale est liée à la conservation :'''
+options = ['de la charge électrique', '''de l'énergie''', '''de l'impulsion''', '''du moment cinétique''']
+answer = [1]
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Dans l'équation de Schrödinger, le $i$ est imposé par des raisons mathématiques et $\hbar$ par la physique.'''
+answer = true
+
+[[concept]]
+id = 'fo-xp'
+label = '''Est-ce que vraiment $[\hat X,\hat P] = i\hbar$ ?'''
+sheet = '''
+**Une fausse preuve** que le commutateur est nul. On prend un état propre $|p\rangle$ de $\hat P_x$ :
+
+$$\langle p|[\hat X,\hat P]|p\rangle = p\left(\langle p|\hat X|p\rangle - \langle p|\hat X|p\rangle\right) = 0 \quad ???$$
+
+**Où est l'erreur ?**
+- $\hat X$ et $\hat P$ ne sont **pas bornés**.
+- $|p\rangle$ n'est pas dans $L^2$.
+- $\langle p|\hat X|p\rangle$ est **infini** : la position moyenne d'une onde plane n'est pas définie.
+
+On ne peut donc pas écrire « $p \times (\infty - \infty) = 0$ ».
+
+**En dimension finie, c'est impossible.**
+$\mathrm{Tr}[\hat X,\hat P] = 0$, mais $\mathrm{Tr}(i\hbar\,\mathbb 1) = i\hbar\,d \neq 0$.
+Il faut un espace de dimension infinie.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Où échoue la « preuve » que $\langle p|[\hat X,\hat P]|p\rangle = 0$ ?'''
+options = ['''$\langle p|\hat X|p\rangle$ n'est pas défini (infini).''', '''$\hat P$ n'est pas hermitien.''', '''$p$ est complexe.''', '''Le calcul est correct : le commutateur est nul.''']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''On peut trouver deux matrices $3\times3$ avec $[\hat X,\hat P] = i\hbar\,\mathbb 1$.'''
+answer = false
+explain = '''La trace d'un commutateur est nulle, celle de $i\hbar\,\mathbb 1$ vaut $3i\hbar$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Quel argument montre que $[\hat X,\hat P] = i\hbar$ exige une dimension infinie ?'''
+options = ['La trace', 'Le déterminant', 'La norme', 'La parité']
+answer = [1]
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Les opérateurs $\hat X$ et $\hat P$ sont bornés.'''
+answer = false
+
+[[concept]]
+id = 'fo-evolution'
+label = 'Évolution par les états propres de $\hat H$'
+sheet = '''
+**C'est sans doute la chose la plus importante du cours.**
+
+1. Diagonaliser $\hat H$ : $\hat H|\varphi_n\rangle = E_n|\varphi_n\rangle$.
+2. Décomposer l'état de départ : $c_n = \langle\varphi_n|\psi(t_0)\rangle$.
+3. Chaque coefficient prend une phase :
+$$|\psi(t)\rangle = \sum_n c_n\,e^{-iE_n(t-t_0)/\hbar}\,|\varphi_n\rangle$$
+
+**Conséquences :**
+- Les probabilités d'**énergie** $|c_n|^2$ ne changent pas.
+- Les probabilités d'une autre observable oscillent, aux fréquences de Bohr $(E_n - E_m)/\hbar$.
+- Un état propre de $\hat H$ ne prend qu'une phase globale.
+
+> [!piege]
+> L'état de départ est souvent donné dans une autre base. Il faut d'abord le réécrire sur les $|\varphi_n\rangle$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''L'état vaut $\sum_n c_n|\varphi_n\rangle$ à l'instant $\tau$. Que vaut-il à l'instant $t$ ?'''
+options = ['$\sum_n c_n e^{-iE_n(t-\tau)/\hbar}|\varphi_n\rangle$', '$\sum_n c_n e^{-iE_nt/\hbar}|\varphi_n\rangle$', '$\sum_n c_n e^{+iE_n(t-\tau)/\hbar}|\varphi_n\rangle$', '$e^{-iE_1(t-\tau)/\hbar}\sum_n c_n|\varphi_n\rangle$']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''$|\psi(0)\rangle = \frac{1}{\sqrt2}(|E_1\rangle + |E_2\rangle)$. Probabilité de mesurer $E_1$ à l'instant $t$ ?'''
+answer = 0.5
+tolerance = 0.001
+explain = '''$|c_1 e^{-iE_1t/\hbar}|^2 = |c_1|^2$ : constante.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Les probabilités de mesure d'une observable qui ne commute pas avec $\hat H$ peuvent varier avec le temps.'''
+answer = true
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Les probabilités qui varient oscillent aux pulsations :'''
+options = ['$(E_n - E_m)/\hbar$', '$E_n/\hbar$ seulement', '$(E_n + E_m)/\hbar$', '$E_n E_m/\hbar^2$']
+answer = [1]
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Quelle est la première étape pour trouver $|\psi(t)\rangle$ ?'''
+options = ['''Trouver les états propres de $\hat H$.''', '''Normaliser $|\psi(t)\rangle$.''', '''Calculer $\langle\hat X\rangle$.''', '''Prendre la transformée de Fourier.''']
+answer = [1]
+
+[[concept]]
+id = 'fo-ouvert'
+label = 'Système ouvert, système fermé'
+sheet = '''
+Jusqu'ici le système est **fermé** : il n'interagit avec rien. Son évolution est **unitaire**.
+
+En vrai, on sépare l'univers en **système** $S$ et **environnement** $E$ :
+
+$$\hat H_\text{tot} = \hat H_S + \hat H_E + \hat H_{SE}, \qquad \mathcal H = \mathcal H_S\otimes\mathcal H_E$$
+
+**Hypothèse forte :** l'état total est **factorisable**, $|\Psi\rangle = |\psi_S\rangle\otimes|E\rangle$, et l'environnement est lent.
+On obtient alors un hamiltonien effectif hermitien :
+$$\hat H_\text{eff} = \hat H_S + V(x_\alpha) + F_0$$
+
+Sinon, l'état peut être **intriqué**.
+Le hamiltonien effectif contient des termes **non hermitiens** et l'évolution n'est plus unitaire (équations de Lindblad).
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = '''L'évolution d'un système fermé est unitaire.'''
+answer = true
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Quelle hypothèse donne un hamiltonien effectif hermitien pour le système seul ?'''
+options = ['''L'état total est factorisable et l'environnement est lent.''', '''Le système et l'environnement sont intriqués.''', '''L'environnement est très rapide.''', '''Le système est en dimension infinie.''']
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Pour un système ouvert, le hamiltonien effectif peut avoir des termes non hermitiens.'''
+answer = true
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''L'état $\frac{1}{\sqrt2}(|a\rangle\otimes|B\rangle + |b\rangle\otimes|A\rangle)$ est :'''
+options = ['intriqué', 'factorisable', 'non normé', 'un état propre de $\hat H_S$']
+answer = [1]

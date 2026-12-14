@@ -1,0 +1,229 @@
+#:schema ../../../schema/chapitre.schema.json
+id = 'postulats'
+kicker = 'Poly · §6'
+title = 'Postulats et mesure'
+
+[[concept]]
+id = 'po-axiomes'
+label = 'Les postulats'
+sheet = '''
+1. **État** : un ket normé $|\psi\rangle$. $|\psi\rangle$ et $e^{i\gamma}|\psi\rangle$ décrivent le même état.
+2. **Observable** : un opérateur **hermitien** $\hat A$.
+3. **Résultats possibles** : les valeurs propres $a_n$ de $\hat A$.
+4. **Probabilité** (valeur propre non dégénérée) :
+$$P(a_n) = |\langle a_n|\psi\rangle|^2$$
+5. **Réduction** : juste après avoir obtenu $a_n$, l'état est $|a_n\rangle$.
+6. **Évolution** entre deux mesures :
+$$i\hbar\,\frac{d}{dt}|\psi(t)\rangle = \hat H|\psi(t)\rangle$$
+
+> [!retenir]
+> Refaire la même mesure tout de suite redonne le même résultat, avec certitude.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Les résultats possibles d'une mesure de $\hat A$ sont :'''
+options = ['''les valeurs propres de $\hat A$''', '''les éléments diagonaux de $\hat A$''', '''les composantes de $|\psi\rangle$''', '''n'importe quel réel''']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''$|\psi\rangle = \frac{1}{\sqrt5}(|a_1\rangle + 2|a_2\rangle)$. Probabilité d'obtenir $a_2$ ?'''
+answer = 0.8
+tolerance = 0.001
+explain = '''$|2/\sqrt5|^2 = 4/5$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Une phase globale $e^{i\gamma}$ change les probabilités de mesure.'''
+answer = false
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Si on refait immédiatement la même mesure, on retrouve le même résultat.'''
+answer = true
+explain = '''L'état est devenu $|a_n\rangle$ : la probabilité de $a_n$ vaut 1.'''
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Juste après une mesure qui donne $a_n$ (non dégénérée), l'état est :'''
+options = ['$|a_n\rangle$', '''l'état d'avant''', '$a_n|\psi\rangle$', '$\hat A|\psi\rangle$']
+answer = [1]
+
+[[concept.question]]
+id = 'f'
+type = 'mcq'
+text = '''Une observable est représentée par un opérateur :'''
+options = ['hermitien', 'unitaire', 'anti-hermitien', 'quelconque']
+answer = [1]
+explain = '''Ses valeurs propres, les résultats de mesure, doivent être réelles.'''
+
+[[concept]]
+id = 'po-degenere'
+label = 'Mesure et dégénérescence'
+sheet = '''
+Si la valeur propre $a$ a plusieurs vecteurs propres $|a,k\rangle$ :
+
+$$P(a) = \sum_k |\langle a,k|\psi\rangle|^2 = \langle\psi|\hat\Pi_a|\psi\rangle, \qquad \hat\Pi_a = \sum_k |a,k\rangle\langle a,k|$$
+
+**État après la mesure** : on projette, puis on **renormalise**.
+
+$$|\psi'\rangle = \frac{\hat\Pi_a|\psi\rangle}{\sqrt{P(a)}}$$
+
+**Exemple.** Les vecteurs $|1\rangle, |2\rangle$ ont la valeur propre $a$, et $|3\rangle$ la valeur $b$.
+On part de $|\psi\rangle = \tfrac12|1\rangle + \tfrac12|2\rangle + \tfrac{1}{\sqrt2}|3\rangle$.
+- $P(a) = \tfrac14 + \tfrac14 = \tfrac12$.
+- Après la mesure : $\tfrac{1}{\sqrt2}\left(|1\rangle + |2\rangle\right)$.
+
+> [!piege]
+> Oublier de renormaliser. Ou ne garder qu'un seul vecteur du sous-espace.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''$|1\rangle, |2\rangle$ ont la valeur propre $a$, $|3\rangle$ la valeur $b$. $|\psi\rangle = \tfrac12|1\rangle + \tfrac12|2\rangle + \tfrac{1}{\sqrt2}|3\rangle$. Que vaut $P(a)$ ?'''
+answer = 0.5
+tolerance = 0.001
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Même situation. Quel est l'état juste après avoir obtenu $a$ ?'''
+options = ['$\frac{1}{\sqrt2}(|1\rangle + |2\rangle)$', '$\frac12(|1\rangle + |2\rangle)$', '$|1\rangle$', '$|3\rangle$']
+answer = [1]
+after = 'a'
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''$|1\rangle, |2\rangle$ ont la valeur propre $a$, $|3\rangle$ la valeur $b$. $|\psi\rangle = \frac{1}{\sqrt3}(|1\rangle + |2\rangle + |3\rangle)$. Que vaut $P(a)$ ?'''
+answer = 0.667
+tolerance = 0.01
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Le projecteur sur le sous-espace propre de $a$ s'écrit :'''
+options = ['$\sum_k |a,k\rangle\langle a,k|$', '$|a\rangle$', '$a\,\mathbb 1$', '$\sum_k \langle a,k|a,k\rangle$']
+answer = [1]
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''Après une mesure, l'état projeté doit être renormalisé.'''
+answer = true
+
+[[concept]]
+id = 'po-moyenne'
+label = 'Valeur moyenne et écart type'
+sheet = '''
+$$\langle\hat A\rangle = \langle\psi|\hat A|\psi\rangle = \sum_n a_n\,P(a_n)$$
+
+$$(\Delta A)^2 = \langle\hat A^2\rangle - \langle\hat A\rangle^2$$
+
+- Dans un état propre de $\hat A$ : $\Delta A = 0$.
+- **Heisenberg :**
+$$\Delta x\,\Delta p \geq \frac{\hbar}{2}$$
+- En général : $\Delta A\,\Delta B \geq \dfrac12\left|\langle[\hat A,\hat B]\rangle\right|$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''On mesure 1 avec la probabilité 0,25 et 3 avec la probabilité 0,75. Que vaut $\langle A\rangle$ ?'''
+answer = 2.5
+tolerance = 0.001
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''On mesure 1 avec la probabilité 0,25 et 3 avec la probabilité 0,75. Que vaut $\Delta A$ ?'''
+answer = 0.866
+tolerance = 0.005
+explain = '''$\langle A^2\rangle = 0{,}25 + 6{,}75 = 7$. $(\Delta A)^2 = 7 - 6{,}25 = 0{,}75$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Dans un état propre de $\hat A$, l'écart type $\Delta A$ est nul.'''
+answer = true
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''La relation de Heisenberg position–impulsion est :'''
+options = ['$\Delta x\,\Delta p \geq \hbar/2$', '$\Delta x\,\Delta p \geq \hbar$', '$\Delta x\,\Delta p = \hbar/2$', '$\Delta x\,\Delta p \leq \hbar/2$']
+answer = [1]
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Dans le cas général, $\Delta A\,\Delta B$ est supérieur ou égal à :'''
+options = ['$\frac12|\langle[\hat A,\hat B]\rangle|$', '$|\langle\hat A\hat B\rangle|$', '$\hbar/2$', '$0$ seulement']
+answer = [1]
+
+[[concept.question]]
+id = 'f'
+type = 'mcq'
+text = '''$\langle\hat A\rangle$ se calcule par :'''
+options = ['$\langle\psi|\hat A|\psi\rangle$', '$\langle\psi|\psi\rangle$', '$\mathrm{Tr}\,\hat A$', '$|\langle\psi|\hat A\rangle|^2$']
+answer = [1]
+
+[[concept]]
+id = 'po-successives'
+label = 'Mesures successives'
+sheet = '''
+**Si $[\hat A,\hat B] = 0$ :**
+- il existe une base propre commune ;
+- l'ordre des mesures ne change pas les résultats ;
+- mesurer $\hat B$ ne détruit pas le résultat de $\hat A$.
+
+**Si $[\hat A,\hat B] \neq 0$ :** l'ordre compte. Mesurer $\hat B$ efface l'information sur $\hat A$.
+
+**Exemple (spin 1/2).** On mesure $S_z = +\hbar/2$, puis $S_x$ : $\tfrac12$ pour chaque résultat.
+Puis on remesure $S_z$ : encore $\tfrac12$ pour chaque résultat.
+
+**Entre deux mesures**, l'état évolue avec $\hat H$. Sauf si c'est un état propre de $\hat H$.
+
+> [!retenir]
+> Seules les **phases relatives** entre composantes changent les probabilités.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = '''Si $[\hat A,\hat B] = 0$, l'ordre des mesures de $\hat A$ et $\hat B$ ne change pas les probabilités.'''
+answer = true
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Spin 1/2. On mesure $S_z = +\hbar/2$, puis $S_x$, puis de nouveau $S_z$. Probabilité de retrouver $+\hbar/2$ à la fin ?'''
+answer = 0.5
+tolerance = 0.001
+explain = '''Après $S_x$, l'état est $|\pm x\rangle$, qui contient $|+z\rangle$ avec le poids $\tfrac12$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Changer une phase relative entre deux composantes peut changer des probabilités de mesure.'''
+answer = true
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''On mesure $\hat A$ et on obtient $a$. L'état $|a\rangle$ n'est pas un état propre de $\hat H$. Que se passe-t-il ensuite ?'''
+options = ['''L'état évolue : une nouvelle mesure de $\hat A$ plus tard peut donner autre chose.''', '''L'état reste $|a\rangle$ pour toujours.''', '''L'état devient un état propre de $\hat H$.''', '''La norme diminue.''']
+answer = [1]
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''Si $[\hat A,\hat B] \neq 0$, mesurer $\hat B$ juste après $\hat A$ conserve toujours le résultat de $\hat A$.'''
+answer = false

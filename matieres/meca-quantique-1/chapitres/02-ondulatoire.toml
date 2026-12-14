@@ -1,0 +1,364 @@
+#:schema ../../../schema/chapitre.schema.json
+id = 'ondulatoire'
+kicker = 'Poly · §4'
+title = 'Mécanique ondulatoire'
+
+[[concept]]
+id = 'ond-schrodinger'
+label = '''L'équation de Schrödinger'''
+sheet = '''
+$$i\hbar\,\frac{\partial\psi}{\partial t} = -\frac{\hbar^2}{2m}\,\Delta\psi + V(\mathbf r)\,\psi$$
+
+- **Premier ordre en temps.** Connaître $\psi(\mathbf r, 0)$ suffit pour connaître $\psi$ plus tard.
+- **Linéaire.** Une somme de solutions est encore une solution : c'est le principe de **superposition**.
+- **Interprétation de Born.** $|\psi(\mathbf r,t)|^2$ est une densité de **probabilité** de présence.
+
+**Particule libre** ($V = 0$). Les ondes planes sont solutions :
+
+$$\psi = A\,e^{i(kx-\omega t)}, \qquad \omega = \frac{\hbar k^2}{2m}$$
+
+$\omega$ n'est pas proportionnelle à $k$ : la propagation est **dispersive**.
+
+> [!piege]
+> $\psi$ elle-même n'est pas mesurable. Seul $|\psi|^2$ a un sens de probabilité.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = '''Si $\psi_1$ et $\psi_2$ sont solutions de l'équation de Schrödinger, $\psi_1 + \psi_2$ l'est aussi.'''
+answer = true
+explain = '''L'équation est linéaire.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Pour connaître $\psi(\mathbf r, t)$ à tout instant, il suffit de connaître :'''
+options = ['$\psi(\mathbf r, 0)$', '''$\psi(\mathbf r, 0)$ et $\partial_t\psi(\mathbf r, 0)$''', '''$|\psi(\mathbf r, 0)|^2$''', 'Seulement $V$']
+answer = [1]
+explain = '''L'équation est du premier ordre en temps.'''
+
+[[concept.question]]
+id = 'c'
+type = 'fill'
+text = '''$|\psi|^2$ est une densité de ____ de présence.'''
+answer = ['probabilité', 'probabilite']
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Pour une particule libre, la relation de dispersion est :'''
+options = ['$\omega = \hbar k^2/2m$', '$\omega = ck$', '$\omega = \hbar k/m$', '$\omega = k^2/2m\hbar$']
+answer = [1]
+explain = '''On injecte $e^{i(kx-\omega t)}$ : $\hbar\omega = \hbar^2k^2/2m$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''Pour une particule libre, la propagation des ondes de matière n'est pas dispersive.'''
+answer = false
+explain = '''$\omega \propto k^2$, donc la vitesse dépend de $k$ : le milieu est dispersif.'''
+
+[[concept]]
+id = 'ond-stationnaires'
+label = 'États stationnaires'
+sheet = '''
+Si $V$ ne dépend pas du temps, on sépare les variables :
+
+$$\psi(\mathbf r, t) = \varphi(\mathbf r)\,e^{-iEt/\hbar}, \qquad \hat H\varphi = E\varphi$$
+
+- $|\psi|^2 = |\varphi|^2$ ne dépend pas du temps : l'état est **stationnaire**.
+- $E$ est **réelle**. Sinon $|\psi|^2 \propto e^{2\,\mathrm{Im}(E)\,t/\hbar}$ et la norme ne serait pas conservée.
+
+**Solution générale :**
+
+$$\psi(\mathbf r,t) = \sum_n c_n\,\varphi_n(\mathbf r)\,e^{-iE_nt/\hbar}$$
+
+Une superposition de deux énergies **n'est pas** stationnaire.
+$|\psi|^2$ oscille alors à la **pulsation de Bohr** :
+
+$$\omega_{21} = \frac{E_2 - E_1}{\hbar}$$
+
+> [!retenir]
+> Trouver les états propres de $\hat H$ donne l'évolution de n'importe quel état.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Un état stationnaire d'énergie $E$ dépend du temps par le facteur :'''
+options = ['$e^{-iEt/\hbar}$', '$e^{+iEt/\hbar}$', '$e^{-Et/\hbar}$', '$\cos(Et/\hbar)$']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''Pour un état stationnaire, la densité de probabilité $|\psi|^2$ ne dépend pas du temps.'''
+answer = true
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Une superposition de deux états stationnaires d'énergies différentes est stationnaire.'''
+answer = false
+explain = '''Le terme croisé oscille à la pulsation $(E_2-E_1)/\hbar$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''On superpose $E_1 = \hbar\omega_0$ et $E_2 = 4\hbar\omega_0$. Pulsation des oscillations de $|\psi|^2$, en unités de $\omega_0$ ?'''
+answer = 3
+explain = '''$(E_2 - E_1)/\hbar = 3\omega_0$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Pourquoi l'énergie $E$ d'un état stationnaire est-elle réelle ?'''
+options = ['''Sinon la norme de $\psi$ varierait avec le temps.''', '''Parce que $V$ est toujours positif.''', '''Parce que $\varphi$ est réelle.''', '''Par convention.''']
+answer = [1]
+explain = '''$|e^{-iEt/\hbar}|^2 = e^{2\,\mathrm{Im}(E)\,t/\hbar}$ doit valoir 1.'''
+
+[[concept.question]]
+id = 'f'
+type = 'mcq'
+text = '''Quelle est la solution générale si $V$ ne dépend pas du temps ?'''
+options = ['$\sum_n c_n\varphi_n e^{-iE_nt/\hbar}$', '$\sum_n c_n e^{-iE_nt/\hbar}\varphi_n^2$', '$\prod_n \varphi_n e^{-iE_nt/\hbar}$', '$\varphi_1 e^{-iE_1t/\hbar}$ seulement']
+answer = [1]
+
+[[concept]]
+id = 'ond-courant'
+label = 'Densité et courant de probabilité'
+sheet = '''
+$$\rho = |\psi|^2, \qquad \mathbf j = \frac{\hbar}{m}\,\mathrm{Im}\left(\psi^*\nabla\psi\right) = \frac{-i\hbar}{2m}\left(\psi^*\nabla\psi - \psi\nabla\psi^*\right)$$
+
+**Équation de continuité** (valable si $V$ est **réel**) :
+
+$$\frac{\partial\rho}{\partial t} + \nabla\cdot\mathbf j = 0$$
+
+Dans un volume $\Omega$, la probabilité varie selon le flux de $\mathbf j$ à travers le bord.
+
+**Valeurs utiles :**
+- Onde plane $A e^{i(kx-\omega t)}$ : $j = \dfrac{\hbar k}{m}|A|^2 = v\,\rho$.
+- $a\,e^{ikx} + b\,e^{-ikx}$ : $j = \dfrac{\hbar k}{m}\left(|a|^2 - |b|^2\right)$. Les termes croisés s'annulent.
+- Fonction **réelle** (à une phase constante près) : $j = 0$.
+- État stationnaire à 1D : $j$ ne dépend pas de $x$.
+
+[Voir l'annexe : la démonstration →](#annexe)
+'''
+annexe = '''
+**Démonstration.**
+
+1. $\partial_t\rho = \psi^*\partial_t\psi + \psi\,\partial_t\psi^*$.
+2. On écrit Schrödinger pour $\psi$ et pour $\psi^*$ (avec $V$ réel) :
+$$i\hbar\,\partial_t\psi = -\frac{\hbar^2}{2m}\Delta\psi + V\psi, \qquad -i\hbar\,\partial_t\psi^* = -\frac{\hbar^2}{2m}\Delta\psi^* + V\psi^*$$
+3. Les termes en $V$ se compensent :
+$$\partial_t\rho = \frac{i\hbar}{2m}\left(\psi^*\Delta\psi - \psi\Delta\psi^*\right)$$
+4. On utilise $\psi^*\Delta\psi - \psi\Delta\psi^* = \nabla\cdot\left(\psi^*\nabla\psi - \psi\nabla\psi^*\right)$.
+5. On reconnaît $\partial_t\rho = -\nabla\cdot\mathbf j$.
+
+Si $V$ avait une partie imaginaire, les termes en $V$ ne se compenseraient pas.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Courant de l'onde plane $A\,e^{i(kx-\omega t)}$ ?'''
+options = ['$\hbar k|A|^2/m$', '$0$', '$\hbar k^2|A|^2/2m$', '$|A|^2$']
+answer = [1]
+explain = '''$j = v\rho$ avec $v = \hbar k/m$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''Une fonction d'onde réelle transporte un courant nul.'''
+answer = true
+explain = '''$\mathrm{Im}(\psi^*\nabla\psi) = 0$ si $\psi$ est réelle.'''
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Quelle condition faut-il pour avoir $\partial_t\rho + \nabla\cdot\mathbf j = 0$ ?'''
+options = ['$V$ réel', '$V = 0$', '$\psi$ réelle', '$V$ pair']
+answer = [1]
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''$\psi = e^{ikx} + \tfrac12 e^{-ikx}$. Que vaut $j$, en unités de $\hbar k/m$ ?'''
+answer = 0.75
+tolerance = 0.001
+explain = '''$j = \frac{\hbar k}{m}\left(1 - \frac14\right)$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''Pour un état stationnaire à une dimension, le courant $j$ ne dépend pas de $x$.'''
+answer = true
+explain = '''$\partial_t\rho = 0$, donc $dj/dx = 0$.'''
+
+[[concept.question]]
+id = 'f'
+type = 'mcq'
+text = '''La probabilité dans un volume $\Omega$ diminue quand :'''
+options = ['''le flux de $\mathbf j$ sortant du bord est positif''', '''$\rho$ est réelle''', '''$\mathbf j$ est nul sur le bord''', '''$V$ est réel''']
+answer = [1]
+
+[[concept]]
+id = 'ond-norme'
+label = 'Normalisation'
+sheet = '''
+Une fonction d'onde physique est **de carré sommable** ($\psi \in L^2$) :
+
+$$\int |\psi(\mathbf r,t)|^2\,d^3r = 1$$
+
+- La norme est **conservée** : le flux de $\mathbf j$ à l'infini est nul.
+- Une **onde plane** n'est pas normalisable. C'est une idéalisation. Un état physique est un **paquet d'ondes**.
+- $\psi$ et $e^{i\gamma}\psi$ ($\gamma$ constant) décrivent le **même état** : une phase globale ne change rien.
+
+> [!piege]
+> Normaliser, c'est fixer le module de la constante. La phase reste libre.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = '''Une onde plane $e^{ikx}$ sur tout $\mathbb R$ est normalisable.'''
+answer = false
+explain = '''$\int |e^{ikx}|^2 dx = \int 1\,dx$ diverge.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Pourquoi la norme de $\psi$ reste-t-elle égale à 1 au cours du temps ?'''
+options = ['''Le flux du courant à l'infini est nul.''', '''$\psi$ est toujours réelle.''', '''$V$ est nul à l'infini.''', '''On renormalise à la main.''']
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''$\psi(x) = A$ sur $[0, 4]$ et $0$ ailleurs. Que vaut $|A|$ ?'''
+answer = 0.5
+tolerance = 0.001
+explain = '''$|A|^2 \times 4 = 1$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Multiplier $\psi$ par $e^{i\pi/3}$ change les probabilités de présence.'''
+answer = false
+explain = '''$|e^{i\pi/3}\psi|^2 = |\psi|^2$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'fill'
+text = '''Un état physique bien localisé, superposition d'ondes planes, s'appelle un ____ d'ondes.'''
+answer = ['paquet']
+
+[[concept]]
+id = 'ond-paquet'
+label = 'Le paquet gaussien (TD7)'
+sheet = '''
+**Départ dans l'espace de Fourier :**
+
+$$\tilde\psi(k,0) = \left(\frac{1}{\alpha\pi}\right)^{1/4} e^{-(k-k_0)^2/2\alpha}$$
+
+**Évolution.** Chaque $k$ prend seulement une phase :
+
+$$\tilde\psi(k,t) = \tilde\psi(k,0)\,e^{-i\hbar k^2 t/2m}$$
+
+Donc $|\tilde\psi(k,t)|$ ne change pas : **$\Delta p$ est constant**.
+
+**Dans l'espace des positions :**
+- le centre avance à $v_0 = \hbar k_0/m$ ;
+- la largeur augmente :
+
+$$\Delta x(t) = \Delta x_0\sqrt{1+\beta^2}, \qquad \beta = \frac{\hbar\alpha t}{m}, \qquad \Delta x_0 = \frac{1}{\sqrt{2\alpha}}$$
+
+$$\Delta p = \hbar\sqrt{\alpha/2}, \qquad \Delta x_0\,\Delta p = \frac{\hbar}{2}$$
+
+À $t = 0$ le paquet est **minimal**. Aux temps longs, $\Delta x \approx \Delta p\,t/m$ : il s'étale linéairement.
+
+**Intégrale utile** ($\mathrm{Re}\,A > 0$) :
+
+$$\int_{-\infty}^{+\infty} e^{-(Ax^2+Bx+C)}\,dx = \sqrt{\frac{\pi}{A}}\;e^{B^2/4A - C}$$
+
+**Courant de probabilité du paquet :**
+
+$$j(x,t) = \left[v_0 + \frac{\hbar\alpha}{m}\,\frac{\beta\,(x - v_0 t)}{1 + \beta^2}\right]\rho(x,t)$$
+
+- À $t = 0$ ($\beta = 0$) : $j = v_0\rho$.
+- Pour $t > 0$, le terme en plus est positif **devant** le centre et négatif **derrière**.
+- L'avant va plus vite que l'arrière : c'est l'**étalement**.
+
+> [!piege]
+> Le courant n'est pas $v_0\rho$ pour $t > 0$. Le corrigé de TD écrit $j = v_0\rho$ : c'est vrai seulement à $t = 0$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = '''Pour une particule libre, la dispersion en impulsion $\Delta p$ d'un paquet reste constante.'''
+answer = true
+explain = '''$|\tilde\psi(k,t)| = |\tilde\psi(k,0)|$ : seule la phase change.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''À quelle vitesse se déplace le centre du paquet ?'''
+options = ['$\hbar k_0/m$', '$\hbar k_0/2m$', '$\hbar k_0^2/2m$', '$\hbar\alpha/m$']
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''À l'instant où $\beta = \hbar\alpha t/m = 1$, que vaut $\Delta x(t)/\Delta x_0$ ?'''
+answer = 1.414
+tolerance = 0.01
+explain = '''$\sqrt{1+1} = \sqrt2$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''À $t = 0$, que vaut $\Delta x_0\,\Delta p$, en unités de $\hbar$ ?'''
+answer = 0.5
+tolerance = 0.001
+explain = '''$\frac{1}{\sqrt{2\alpha}}\cdot\hbar\sqrt{\frac\alpha2} = \frac\hbar2$ : le minimum de Heisenberg.'''
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Aux temps longs, la largeur $\Delta x(t)$ :'''
+options = ['croît linéairement en $t$', 'reste constante', 'croît comme $\sqrt t$', 'décroît']
+answer = [1]
+explain = '''$\Delta x \approx \Delta x_0\,\beta = \Delta p\,t/m$.'''
+
+[[concept.question]]
+id = 'f'
+type = 'mcq'
+text = '''Que vaut $\int e^{-(Ax^2+Bx+C)}dx$ sur $\mathbb R$ ($\mathrm{Re}\,A>0$) ?'''
+options = ['$\sqrt{\pi/A}\;e^{B^2/4A - C}$', '$\sqrt{\pi A}\;e^{B^2/4A - C}$', '$\sqrt{\pi/A}\;e^{-B^2/4A + C}$', '$\pi/A\;e^{B^2/2A}$']
+answer = [1]
+
+[[concept.question]]
+id = 'g'
+type = 'tf'
+text = '''Pour le paquet gaussien libre, $j = v_0\rho$ à tout instant.'''
+answer = false
+explain = '''C'est vrai seulement à $t = 0$, quand $\beta = 0$. Ensuite, un terme en $(x - v_0 t)$ s'ajoute.'''
+
+[[concept.question]]
+id = 'h'
+type = 'mcq'
+text = '''Dans le courant du paquet, que traduit le terme en $(x - v_0 t)$ ?'''
+options = ["L'étalement : l'avant va plus vite que l'arrière", 'Une réflexion du paquet', 'Une perte de probabilité', 'Un recul du centre du paquet']
+answer = [1]
+explain = '''Le centre avance toujours à $v_0$. Le terme change seulement la vitesse autour du centre.'''
+
+[[concept.question]]
+id = 'i'
+type = 'mcq'
+text = '''Pour $t > 0$, devant le centre ($x > v_0 t$), la vitesse locale $j/\rho$ est :'''
+options = ['Plus grande que $v_0$', 'Égale à $v_0$', 'Plus petite que $v_0$', 'Nulle']
+answer = [1]
+fixed_order = true
+explain = '''Le terme $\beta\,(x - v_0 t)$ est positif devant le centre.'''

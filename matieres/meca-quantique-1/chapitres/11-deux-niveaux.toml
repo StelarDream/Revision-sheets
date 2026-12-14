@@ -1,0 +1,369 @@
+#:schema ../../../schema/chapitre.schema.json
+id = 'deux-niveaux'
+kicker = 'Poly · §13'
+title = 'Systèmes à deux niveaux'
+
+[[concept]]
+id = 'dn-classique'
+label = 'Deux pendules couplés'
+sheet = '''
+Deux pendules identiques reliés par un ressort. On change de variables :
+
+$$\alpha_S = \frac{\theta_1 + \theta_2}{\sqrt2}, \qquad \alpha_{AS} = \frac{\theta_1 - \theta_2}{\sqrt2}$$
+
+- Mode **symétrique** : les pendules oscillent ensemble, le ressort ne travaille pas.
+- Mode **antisymétrique** : fréquence plus haute.
+Le couplage **lève la dégénérescence**.
+
+On lance un seul pendule : l'énergie passe de l'un à l'autre (**battements**).
+
+$$\langle E_1\rangle \propto \cos^2\left(\frac{\Delta\omega}{2}t\right), \qquad \langle E_2\rangle \propto \sin^2\left(\frac{\Delta\omega}{2}t\right)$$
+
+**Analogies :**
+
+| Classique | Quantique |
+| --- | --- |
+| couplage par le ressort | barrière finie (effet tunnel) |
+| fréquences propres | énergies propres |
+| modes normaux | états stationnaires |
+| énergie localisée | particule localisée (Rabi) |
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = '''Dans le mode symétrique, le ressort de couplage ne travaille pas.'''
+answer = true
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''L'analogue quantique des modes normaux est :'''
+options = ['les états stationnaires', '''l'effet tunnel''', 'la mesure', 'la phase globale']
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Si on lance seulement le pendule 1, l'énergie du pendule 2 varie comme :'''
+options = ['$\sin^2(\Delta\omega\,t/2)$', '$\cos^2(\Delta\omega\,t/2)$', '''une constante''', '$e^{-t}$']
+answer = [1]
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''L'analogue quantique du ressort de couplage est :'''
+options = ['''une barrière finie (effet tunnel)''', '''un mur infini''', '''la mesure''', '''l'oscillateur''']
+answer = [1]
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''Le couplage rend égales les fréquences des deux modes.'''
+answer = false
+explain = '''Il lève la dégénérescence : les deux fréquences deviennent différentes.'''
+
+[[concept]]
+id = 'dn-h2plus'
+label = '''L'ion $\mathrm H_2^+$ et Rabi'''
+sheet = '''
+Un électron, deux protons. Base : électron sur le proton 1 ou sur le proton 2.
+
+$$\hat H = \begin{pmatrix}E_0 & -A\\ -A & E_0\end{pmatrix}$$
+
+- Fondamental : $E_0 - A$, état $|S\rangle = \frac{1}{\sqrt2}(|1\rangle + |2\rangle)$.
+- Excité : $E_0 + A$, état $|AS\rangle = \frac{1}{\sqrt2}(|1\rangle - |2\rangle)$.
+
+**On part de $|S\rangle$** : $P_1(t) = \tfrac12$ à tout instant. L'énergie vaut $E_S$ avec certitude.
+
+**On part de $|1\rangle$** (oscillation de Rabi) :
+
+$$P_1(t) = \cos^2\left(\frac{At}{\hbar}\right), \qquad P_2(t) = \sin^2\left(\frac{At}{\hbar}\right)$$
+
+L'électron passe d'un proton à l'autre. Une mesure d'énergie donne $E_0 \mp A$ avec la probabilité $\tfrac12$ chacune.
+
+**Parité** : $\hat\Pi$ échange $|1\rangle$ et $|2\rangle$. Elle commute avec $\hat H$.
+$|S\rangle$ est pair ($+1$), $|AS\rangle$ est impair ($-1$).
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''On part de $|1\rangle$. Que vaut $P_1$ à l'instant $t = \pi\hbar/4A$ ?'''
+answer = 0.5
+tolerance = 0.001
+explain = '''$\cos^2(\pi/4) = 1/2$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Période de $P_1(t) = \cos^2(At/\hbar)$, en unités de $\pi\hbar/A$ ?'''
+answer = 1
+explain = '''$\cos^2$ a pour période $\pi$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Si on part de $|S\rangle$, la probabilité de trouver l'électron sur le proton 1 reste $\tfrac12$.'''
+answer = true
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Quelle est la parité de l'état fondamental $|S\rangle$ ?'''
+options = ['$+1$', '$-1$', '$0$', '''Elle n'est pas définie.''']
+answer = [1]
+
+[[concept.question]]
+id = 'e'
+type = 'numeric'
+text = '''Écart entre les deux niveaux, en unités de $A$ ?'''
+answer = 2
+
+[[concept.question]]
+id = 'f'
+type = 'tf'
+text = '''On part de $|1\rangle$. Une mesure de l'énergie donne $E_0 - A$ avec certitude.'''
+answer = false
+explain = '''$|1\rangle = \frac{1}{\sqrt2}(|S\rangle + |AS\rangle)$ : chaque énergie a la probabilité $\tfrac12$.'''
+
+[[concept.question]]
+id = 'g'
+type = 'mcq'
+text = '''La parité $\hat\Pi$ agit ainsi :'''
+options = ['$\hat\Pi|1\rangle = |2\rangle$ et $\hat\Pi|2\rangle = |1\rangle$', '$\hat\Pi|1\rangle = |1\rangle$ et $\hat\Pi|2\rangle = |2\rangle$', '$\hat\Pi|1\rangle = -|1\rangle$', '$\hat\Pi|1\rangle = |2\rangle$ et $\hat\Pi|2\rangle = -|1\rangle$']
+answer = [1]
+
+[[concept]]
+id = 'dn-general'
+label = 'Cas général et anticroisement'
+sheet = '''
+$$\hat H = \begin{pmatrix}E_1 & W\\ W^* & E_2\end{pmatrix}, \qquad \delta = E_1 - E_2$$
+
+$$\lambda_\pm = \frac{E_1 + E_2}{2} \pm \frac12\sqrt{\delta^2 + 4|W|^2}$$
+
+**Anticroisement.** On trace $\lambda_\pm$ en fonction de $\delta$.
+- Loin de $\delta = 0$ : les niveaux suivent $E_1$ et $E_2$.
+- En $\delta = 0$ : l'écart est **minimal** et vaut $2|W|$. Les niveaux ne se croisent pas.
+
+**Formule de Rabi.** On part de $|1\rangle$ :
+
+$$P_{1\to2}(t) = \frac{4|W|^2}{\delta^2 + 4|W|^2}\,\sin^2\left(\frac{\sqrt{\delta^2 + 4|W|^2}}{2\hbar}\,t\right)$$
+
+À la **résonance** ($\delta = 0$), le transfert est complet.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''Écart minimal entre les deux niveaux, en unités de $|W|$ ?'''
+answer = 2
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''$\delta = 2|W|$. Probabilité maximale de transfert de $|1\rangle$ vers $|2\rangle$ ?'''
+answer = 0.5
+tolerance = 0.001
+explain = '''$4|W|^2/(4|W|^2 + 4|W|^2)$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''À la résonance ($E_1 = E_2$), le transfert de $|1\rangle$ vers $|2\rangle$ est complet.'''
+answer = true
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Avec un couplage $W \neq 0$, quand $\delta$ passe par 0, les deux niveaux :'''
+options = ['''se repoussent sans se croiser''', '''se croisent''', '''deviennent égaux''', '''disparaissent''']
+answer = [1]
+
+[[concept.question]]
+id = 'e'
+type = 'numeric'
+text = '''$E_1 = 3$, $E_2 = 1$, $W = 0$. Plus grande valeur propre ?'''
+answer = 3
+
+[[concept.question]]
+id = 'f'
+type = 'mcq'
+text = '''Loin de la résonance ($|\delta| \gg |W|$), la probabilité de transfert est :'''
+options = ['petite', 'complète', '''égale à 1/2''', 'négative']
+answer = [1]
+
+[[concept]]
+id = 'dn-neutrinos'
+label = 'Oscillations de neutrinos'
+sheet = '''
+Deux saveurs $|\nu_e\rangle, |\nu_\mu\rangle$. Deux états de masse $|\nu_1\rangle, |\nu_2\rangle$.
+
+$$|\nu_1\rangle = \cos\tfrac\theta2\,|\nu_e\rangle + \sin\tfrac\theta2\,|\nu_\mu\rangle, \qquad |\nu_2\rangle = -\sin\tfrac\theta2\,|\nu_e\rangle + \cos\tfrac\theta2\,|\nu_\mu\rangle$$
+
+Un $\nu_e$ produit à $t = 0$ :
+
+$$P_{\nu_e}(t) = 1 - \sin^2\theta\,\sin^2\left(\frac{\Delta E\,t}{2\hbar}\right)$$
+
+Ultra-relativiste ($pc \gg mc^2$) : $\Delta E \simeq \dfrac{\Delta(m^2)\,c^4}{2E}$.
+
+> [!retenir]
+> Il faut des masses **différentes** ($\Delta E \neq 0$) et un **mélange** ($\theta \neq 0$) pour osciller.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Probabilité de retrouver un $\nu_e$ après un temps $t$ :'''
+options = ['$1 - \sin^2\theta\,\sin^2(\Delta E\,t/2\hbar)$', '$\sin^2\theta\,\sin^2(\Delta E\,t/2\hbar)$', '$\cos^2(\Delta E\,t/\hbar)$', '$e^{-\Delta E\,t/\hbar}$']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''$\sin^2\theta = 0{,}5$. Valeur minimale de $P_{\nu_e}(t)$ ?'''
+answer = 0.5
+tolerance = 0.001
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Si les deux états de masse ont la même masse, les neutrinos n'oscillent pas.'''
+answer = true
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Pour des neutrinos ultra-relativistes, $\Delta E$ est proportionnel à :'''
+options = ['$\Delta(m^2)$', '$\Delta m$', '$E$', '$1/\Delta(m^2)$']
+answer = [1]
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''Sans mélange ($\theta = 0$), un $\nu_e$ peut devenir un $\nu_\mu$.'''
+answer = false
+
+[[concept]]
+id = 'dn-atome-champ'
+label = 'Atome et champ (examen 2018)'
+sheet = '''
+Un atome à deux niveaux $|a\rangle, |b\rangle$ ($E_b > E_a$) couplé à un oscillateur (un mode du champ).
+
+$$\hat H = \hat H_2\otimes\mathbb 1 + \mathbb 1\otimes\hat H_{OH} + \hbar g\left(\hat\sigma_+\otimes\hat a^- + \hat\sigma_-\otimes\hat a^\dagger\right)$$
+
+- $\hat\sigma_+\otimes\hat a^-$ : l'atome monte, un photon disparaît (**absorption**).
+- $\hat\sigma_-\otimes\hat a^\dagger$ : l'atome descend, un photon apparaît (**émission**).
+
+$\hat H$ ne couple que $|b, n\rangle$ et $|a, n+1\rangle$ :
+
+$$\langle a, n+1|\hat V|b, n\rangle = \hbar g\sqrt{n+1}$$
+
+La matrice est faite de **blocs $2\times2$**. $|a, 0\rangle$ reste seul (bloc $1\times1$).
+On part de $|b, n\rangle$ : oscillation de Rabi vers $|a, n+1\rangle$, et vers aucun autre état.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Avec quel état $|b, n\rangle$ est-il couplé ?'''
+options = ['$|a, n+1\rangle$', '$|a, n-1\rangle$', '$|b, n+1\rangle$', '$|a, n\rangle$']
+answer = [1]
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Taille des blocs de la matrice de $\hat H$ (sauf $|a, 0\rangle$) ?'''
+answer = 2
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''L'état $|a, 0\rangle$ n'est couplé à aucun autre état.'''
+answer = true
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''$\langle a, 4|\hat V|b, 3\rangle = c\,\hbar g$. Que vaut $c$ ?'''
+answer = 2
+explain = '''$\sqrt{3+1} = 2$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Le passage de $|b, n\rangle$ à $|a, n+1\rangle$ s'interprète comme :'''
+options = ['''l'émission d'un photon''', '''l'absorption d'un photon''', '''une mesure''', '''un effet tunnel''']
+answer = [1]
+
+[[concept]]
+id = 'dn-instable'
+label = 'États instables et kaons'
+sheet = '''
+Un niveau d'énergie complexe $E - i\hbar\Gamma/2$ décrit un état **instable** :
+- l'amplitude décroît comme $e^{-\Gamma t/2}$ ;
+- la probabilité décroît comme $e^{-\Gamma t}$ ;
+- la durée de vie vaut $\tau = 1/\Gamma$.
+
+$\hat H$ n'est pas hermitien : la norme n'est **pas** conservée, et les vecteurs propres ne sont pas orthogonaux.
+
+**Kaons.** $K^0$ et $\bar K^0$ ne sont pas états propres. Les états propres sont $K_S$ (vie courte, $10^{-10}$ s) et $K_L$ (vie longue, $10^{-7}$ s).
+Un $K^0$ produit devient en partie $\bar K^0$, tout en se désintégrant.
+
+**Examen 2019 : stable + instable couplés par $W$.** On écrit $\hat H = \hat\Sigma + \hat\Delta$, avec $\varepsilon_0 = \sqrt{|W^2 - \hbar^2\Gamma^2/16|}$.
+- $W > \hbar\Gamma/4$ : énergies séparées de $2\varepsilon_0$, **même** durée de vie.
+- $W < \hbar\Gamma/4$ : même énergie, durées de vie **différentes**.
+- $W = \hbar\Gamma/4$ : matrice **non diagonalisable**.
+
+$$P_{12}(t) = \frac{W^2}{\varepsilon_0^2}\sin^2\left(\frac{\varepsilon_0t}{\hbar}\right)e^{-\Gamma t/2}$$
+
+C'est une oscillation de Rabi **amortie**.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''État instable de durée de vie $1/\Gamma$. Probabilité de survie à $t = 1/\Gamma$ ?'''
+answer = 0.368
+tolerance = 0.005
+explain = '''$e^{-1}$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Pour l'énergie $E - i\hbar\Gamma/2$, l'amplitude décroît comme :'''
+options = ['$e^{-\Gamma t/2}$', '$e^{-\Gamma t}$', '$e^{-2\Gamma t}$', '$e^{-\Gamma t/\hbar}$']
+answer = [1]
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Les vecteurs propres d'un hamiltonien non hermitien sont toujours orthogonaux.'''
+answer = false
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Examen 2019, cas $W > \hbar\Gamma/4$. Les deux états propres ont :'''
+options = ['''des énergies différentes et la même durée de vie''', '''la même énergie et des durées de vie différentes''', '''la même énergie et la même durée de vie''', '''aucune durée de vie''']
+answer = [1]
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''$K^0$ est un état propre du hamiltonien de l'interaction faible.'''
+answer = false
+explain = '''Les états propres sont $K_S$ et $K_L$.'''
+
+[[concept.question]]
+id = 'f'
+type = 'tf'
+text = '''Avec un hamiltonien non hermitien, la norme de l'état reste égale à 1.'''
+answer = false
+
+[[concept.question]]
+id = 'g'
+type = 'mcq'
+text = '''Que se passe-t-il pour $W = \hbar\Gamma/4$ ?'''
+options = ['''La matrice n'est pas diagonalisable.''', '''Les énergies sont infinies.''', '''Le système devient stable.''', '''$P_{12}$ vaut 1.''']
+answer = [1]
