@@ -283,7 +283,7 @@ text = '''Même matrice. Quelle paire forme une base orthonormée du sous-espace
 options = ['$(1,0,0,1)/\sqrt2$ et $(0,1,1,0)/\sqrt2$', '$(1,0,0,-1)/\sqrt2$ et $(0,1,-1,0)/\sqrt2$', '$(1,0,0,1)/\sqrt2$ et $(1,0,0,-1)/\sqrt2$', '$(1,1,1,1)/2$ et $(1,0,0,1)/\sqrt2$']
 answer = [1]
 after = 'h'
-explain = '''$M$ échange les composantes 1 ↔ 4 et 2 ↔ 3. Un vecteur propre pour $+1$ reste le même après l'échange. La dernière paire n'est pas orthogonale.'''
+explain = '''$M$ échange les composantes 1 ↔ 4 et 2 ↔ 3. Un vecteur propre pour $+1$ reste le même après l'échange. La paire avec $(1,1,1,1)/2$ n'est pas orthogonale.'''
 
 [[concept]]
 id = 'ma-matrice'

@@ -41,7 +41,7 @@ options = [
   '$\dfrac{p^2}{m} + V(q)$',
 ]
 answer = [1]
-explain = '$p = m\dot q$, donc $H = p\dot q - L = \frac{p^2}{m} - \frac{p^2}{2m} + V = \frac{p^2}{2m} + V$. La deuxième proposition a la bonne valeur, mais elle est écrite en $\dot q$.'
+explain = '$p = m\dot q$, donc $H = p\dot q - L = \frac{p^2}{m} - \frac{p^2}{2m} + V = \frac{p^2}{2m} + V$. $\frac12 m\dot q^2 + V(q)$ a la bonne valeur, mais elle est écrite en $\dot q$ : $H$ doit dépendre de $p$.'
 
 [[concept.question]]
 id = 'c'

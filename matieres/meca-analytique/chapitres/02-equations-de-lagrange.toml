@@ -46,7 +46,7 @@ options = [
   '$m\,\dot q_i$',
 ]
 answer = [1]
-explain = '$\partial T/\partial \dot q_i = \sum_s m_s \dot x_s\,\partial \dot x_s/\partial \dot q_i$, puis le lemme 1. La troisième proposition est $\partial T/\partial q_i$.'
+explain = '$\partial T/\partial \dot q_i = \sum_s m_s \dot x_s\,\partial \dot x_s/\partial \dot q_i$, puis le lemme 1. La somme avec $\partial \dot x_s/\partial q_i$ est $\partial T/\partial q_i$, pas $\partial T/\partial \dot q_i$.'
 
 [[concept]]
 id = '2-forces'

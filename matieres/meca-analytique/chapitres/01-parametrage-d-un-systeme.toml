@@ -298,7 +298,7 @@ options = [
   '$\dfrac{\partial \dot x_s}{\partial \dot q_j} = 0$',
 ]
 answer = [1]
-explain = 'Lemme 1 : « on élimine les points ». La troisième proposition est le lemme 2.'
+explain = 'Lemme 1 : « on élimine les points ». Le lemme 2 est $\partial \dot x_s/\partial q_j = \frac{\mathrm{d}}{\mathrm{d}t}\,\partial x_s/\partial q_j$.'
 
 [[concept.question]]
 id = 'b'
