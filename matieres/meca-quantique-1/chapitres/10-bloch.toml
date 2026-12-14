@@ -25,24 +25,28 @@ type = 'mcq'
 text = '''Selon Bloch, les états propres d'un potentiel de période $\ell$ s'écrivent :'''
 options = ['$e^{iqx}u_q(x)$ avec $u_q$ de période $\ell$', '$e^{iqx}$ seulement', '$u_q(x)$ de période $\ell$ seulement', '$\sin(qx)$']
 answer = [1]
+explain = '''La translation de $\ell$ multiplie $\varphi_q$ par une phase. La fonction $u_q$ garde la période du réseau.'''
 
 [[concept.question]]
 id = 'b'
 type = 'tf'
 text = '''$q$ et $q + 2\pi/\ell$ décrivent le même état de Bloch.'''
 answer = true
+explain = '''$e^{-i(q + 2\pi/\ell)\ell} = e^{-iq\ell}$ : même valeur propre.'''
 
 [[concept.question]]
 id = 'c'
 type = 'numeric'
 text = '''Largeur de la première zone de Brillouin, en unités de $\pi/\ell$ ?'''
 answer = 2
+explain = '''De $-\pi/\ell$ à $+\pi/\ell$.'''
 
 [[concept.question]]
 id = 'd'
 type = 'tf'
 text = '''Si $V$ est pair, $E(q) = E(-q)$.'''
 answer = true
+explain = '''$x \to -x$ et $q \to -q$ laissent l'équation inchangée.'''
 
 [[concept.question]]
 id = 'e'
@@ -50,6 +54,7 @@ type = 'mcq'
 text = '''Pourquoi les valeurs propres de $\hat T_\ell$ sont-elles de module 1 ?'''
 options = ['$\hat T_\ell$ est unitaire.', '$\hat T_\ell$ est hermitien.', '$V$ est réel.', '$\ell$ est petit.']
 answer = [1]
+explain = '''Une translation conserve la norme : ses valeurs propres sont de module 1.'''
 
 [[concept]]
 id = 'bl-bandes'
@@ -75,6 +80,7 @@ type = 'mcq'
 text = '''Une énergie est interdite (dans un gap) quand :'''
 options = ['''$|\cos(k\ell) + \frac{g}{2k}\sin(k\ell)| > 1$''', '''$\cos(k\ell) = 0$''', '''$k\ell = \pi$ exactement''', '''$g = 0$''']
 answer = [1]
+explain = '''$\cos(q\ell)$ ne peut pas dépasser 1 en valeur absolue : pas de $q$ réel, donc pas d'état.'''
 
 [[concept.question]]
 id = 'b'
@@ -88,6 +94,7 @@ id = 'c'
 type = 'fill'
 text = '''Une zone d'énergies interdites entre deux bandes s'appelle un ____.'''
 answer = ['gap', 'bande interdite']
+explain = '''Ou bande interdite.'''
 
 [[concept.question]]
 id = 'd'
@@ -95,6 +102,7 @@ type = 'mcq'
 text = '''Dans Kronig–Penney, quelle relation lie $E$ et $k$ ?'''
 options = ['$E = \hbar^2k^2/2m$', '$E = \hbar k$', '$E = \hbar^2q^2/2m$ exactement', '$E = g\,k$']
 answer = [1]
+explain = '''Entre les barrières, la particule est libre.'''
 
 [[concept]]
 id = 'bl-densite'
@@ -118,6 +126,7 @@ type = 'mcq'
 text = '''Pour des électrons libres à 3D, la densité d'états varie comme :'''
 options = ['$\sqrt E$', '$E$', '$1/\sqrt E$', '''une constante''']
 answer = [1]
+explain = '''$n(E) \propto k^2\,\frac{dk}{dE}$ avec $k \propto\sqrt E$ et $dk/dE \propto 1/\sqrt E$.'''
 
 [[concept.question]]
 id = 'b'
@@ -125,6 +134,7 @@ type = 'mcq'
 text = '''Un matériau dont le niveau de Fermi tombe dans un large gap est :'''
 options = ['un isolant', 'un conducteur', 'un métal normal', 'un supraconducteur']
 answer = [1]
+explain = '''Pour passer dans une bande vide, il faut franchir le gap. Un large gap bloque la conduction.'''
 
 [[concept.question]]
 id = 'c'
@@ -139,3 +149,4 @@ type = 'mcq'
 text = '''Volume occupé par un mode dans l'espace des $k$ (boîte périodique de côté $L$) :'''
 options = ['$(2\pi/L)^3$', '$L^3$', '$(\pi/L)^3$', '$4\pi k^2$']
 answer = [1]
+explain = '''Les $k$ permis sont espacés de $2\pi/L$ dans chaque direction.'''

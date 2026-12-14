@@ -27,6 +27,7 @@ id = 'a'
 type = 'numeric'
 text = '''Combien de taches dans l'expérience de Stern et Gerlach avec l'argent ?'''
 answer = 2
+explain = '''Deux taches : deux valeurs de $S_z$, donc $2s + 1 = 2$ et $s = \tfrac12$.'''
 
 [[concept.question]]
 id = 'b'
@@ -34,6 +35,7 @@ type = 'mcq'
 text = '''Le facteur de Landé de l'électron vaut environ :'''
 options = ['2', '1', '1/2', '0']
 answer = [1]
+explain = '''$g_e \approx 2$ : le spin donne deux fois plus de moment magnétique que la relation orbitale. Dirac l'explique.'''
 
 [[concept.question]]
 id = 'c'
@@ -48,6 +50,7 @@ type = 'mcq'
 text = '''Pourquoi faut-il un champ inhomogène ?'''
 options = ['''La force vaut $\mu_z\,\partial_zB$ : sans gradient, pas de force.''', '''Pour chauffer les atomes.''', '''Pour ioniser les atomes.''', '''Pour aligner le spin sur $Ox$.''']
 answer = [1]
+explain = '''Dans un champ uniforme, les forces s'équilibrent : il n'y a qu'un couple, pas de déviation.'''
 
 [[concept.question]]
 id = 'e'
@@ -55,6 +58,7 @@ type = 'mcq'
 text = '''En tenant compte du spin, la dégénérescence orbitale $2\ell + 1$ devient :'''
 options = ['$2(2\ell+1)$', '$2\ell + 2$', '$(2\ell+1)^2$', '''Elle ne change pas.''']
 answer = [1]
+explain = '''Chaque état orbital existe avec deux états de spin.'''
 
 [[concept]]
 id = 'sp-pauli'
@@ -77,6 +81,7 @@ type = 'numeric'
 text = '''Valeur propre de $\hat S^2$ pour un spin 1/2, en unités de $\hbar^2$ ?'''
 answer = 0.75
 tolerance = 0.001
+explain = '''$s(s+1) = \tfrac12\cdot\tfrac32 = \tfrac34$.'''
 
 [[concept.question]]
 id = 'b'
@@ -84,12 +89,14 @@ type = 'mcq'
 text = '''Quelle est la matrice $\sigma_y$ ?'''
 options = ['$\begin{pmatrix}0&-i\\i&0\end{pmatrix}$', '$\begin{pmatrix}0&i\\-i&0\end{pmatrix}$', '$\begin{pmatrix}0&1\\1&0\end{pmatrix}$', '$\begin{pmatrix}1&0\\0&-1\end{pmatrix}$']
 answer = [1]
+explain = '''$\sigma_y$ a $-i$ en haut à droite et $+i$ en bas à gauche.'''
 
 [[concept.question]]
 id = 'c'
 type = 'numeric'
 text = '''Que vaut $\mathrm{Tr}\,\sigma_x$ ?'''
 answer = 0
+explain = '''Diagonale nulle : $0 + 0$.'''
 
 [[concept.question]]
 id = 'd'
@@ -97,6 +104,7 @@ type = 'mcq'
 text = '''Vecteur propre de $S_x$ pour $+\hbar/2$ :'''
 options = ['$\frac{1}{\sqrt2}(1, 1)$', '$\frac{1}{\sqrt2}(1, i)$', '$(1, 0)$', '$\frac{1}{\sqrt2}(1, -1)$']
 answer = [1]
+explain = '''$\sigma_x(1, 1)^T = (1, 1)^T$ : valeur propre $+1$.'''
 
 [[concept.question]]
 id = 'e'
@@ -104,6 +112,7 @@ type = 'mcq'
 text = '''Que vaut $\sigma_x^2$ ?'''
 options = ['$\mathbb 1$', '$\sigma_x$', '$0$', '$-\mathbb 1$']
 answer = [1]
+explain = '''Les trois matrices de Pauli vérifient $\sigma_i^2 = \mathbb 1$.'''
 
 [[concept.question]]
 id = 'f'
@@ -111,6 +120,7 @@ type = 'mcq'
 text = '''Que vaut $[\sigma_x,\sigma_y]$ ?'''
 options = ['$2i\sigma_z$', '$i\sigma_z$', '$0$', '$-2i\sigma_z$']
 answer = [1]
+explain = '''$[\sigma_i,\sigma_j] = 2i\,\epsilon_{ijk}\sigma_k$ avec $(x,y,z)$ dans l'ordre direct.'''
 
 [[concept]]
 id = 'sp-mesure'
@@ -133,6 +143,7 @@ type = 'numeric'
 text = '''Spin préparé selon $\theta = \pi/2$. Probabilité de mesurer $S_z = +\hbar/2$ ?'''
 answer = 0.5
 tolerance = 0.001
+explain = '''$\cos^2(\pi/4) = \tfrac12$.'''
 
 [[concept.question]]
 id = 'b'
@@ -141,18 +152,21 @@ text = '''Spin préparé selon $\theta = \pi/3$. Probabilité de mesurer $S_z = 
 answer = 0.75
 tolerance = 0.001
 explain = '''$\cos^2(\pi/6) = 3/4$.'''
+hint = '''$P = \cos^2(\theta/2)$.'''
 
 [[concept.question]]
 id = 'c'
 type = 'tf'
 text = '''Une mesure du spin dans une direction quelconque donne $+\hbar/2$ ou $-\hbar/2$.'''
 answer = true
+explain = '''Les valeurs propres de $\boldsymbol\sigma\cdot\mathbf n$ sont $\pm1$ pour tout $\mathbf n$.'''
 
 [[concept.question]]
 id = 'd'
 type = 'numeric'
 text = '''Dans l'état $|{+}_x\rangle$, que vaut $\langle S_z\rangle$ ?'''
 answer = 0
+explain = '''$+\hbar/2$ et $-\hbar/2$ avec la probabilité $\tfrac12$ chacun.'''
 
 [[concept.question]]
 id = 'e'
@@ -160,6 +174,7 @@ type = 'mcq'
 text = '''L'état $|{+}_\mathbf n\rangle$ pour la direction $(\theta, \varphi)$ :'''
 options = ['$\cos\frac\theta2|{+}\rangle + e^{i\varphi}\sin\frac\theta2|{-}\rangle$', '$\cos\theta|{+}\rangle + e^{i\varphi}\sin\theta|{-}\rangle$', '$\cos\frac\varphi2|{+}\rangle + e^{i\theta}\sin\frac\varphi2|{-}\rangle$', '$\frac{1}{\sqrt2}(|{+}\rangle + |{-}\rangle)$']
 answer = [1]
+explain = '''Angles moitiés : $\theta = 0$ donne $|{+}\rangle$, $\theta = \pi$ donne $|{-}\rangle$.'''
 
 [[concept]]
 id = 'sp-rotation'
@@ -187,12 +202,14 @@ type = 'mcq'
 text = '''Une rotation de $2\pi$ agit sur un spineur comme :'''
 options = ['$-\mathbb 1$', '$\mathbb 1$', '$i\mathbb 1$', '$\sigma_z$']
 answer = [1]
+explain = '''$\cos\pi\,\mathbb 1 - i(\boldsymbol\sigma\cdot\mathbf n)\sin\pi = -\mathbb 1$.'''
 
 [[concept.question]]
 id = 'b'
 type = 'numeric'
 text = '''Angle de rotation pour retrouver exactement le spineur de départ, en unités de $\pi$ ?'''
 answer = 4
+explain = '''$\cos(2\pi)\,\mathbb 1 = \mathbb 1$ pour $\alpha = 4\pi$.'''
 
 [[concept.question]]
 id = 'c'
@@ -200,6 +217,7 @@ type = 'mcq'
 text = '''Que vaut $e^{-i\frac\alpha2\boldsymbol\sigma\cdot\mathbf n}$ ?'''
 options = ['$\cos\frac\alpha2\,\mathbb 1 - i(\boldsymbol\sigma\cdot\mathbf n)\sin\frac\alpha2$', '$\cos\alpha\,\mathbb 1 - i(\boldsymbol\sigma\cdot\mathbf n)\sin\alpha$', '$e^{-i\alpha/2}\,\mathbb 1$', '$\mathbb 1 - i\frac\alpha2\boldsymbol\sigma\cdot\mathbf n$ exactement']
 answer = [1]
+explain = '''On sépare les puissances paires ($\mathbb 1$) et impaires ($\boldsymbol\sigma\cdot\mathbf n$) de la série.'''
 
 [[concept.question]]
 id = 'd'
@@ -214,6 +232,7 @@ type = 'mcq'
 text = '''Quelle propriété permet de sommer la série de l'exponentielle ?'''
 options = ['$(\boldsymbol\sigma\cdot\mathbf n)^2 = \mathbb 1$', '$\mathrm{Tr}\,\sigma = 0$', '$\det\sigma = 1$', '$\sigma$ est réel']
 answer = [1]
+explain = '''Toutes les puissances se réduisent à $\mathbb 1$ ou $\boldsymbol\sigma\cdot\mathbf n$.'''
 
 [[concept]]
 id = 'sp-precession'
@@ -239,12 +258,14 @@ id = 'a'
 type = 'numeric'
 text = '''$\hat H = \omega_0\hat S_z$, départ $|{+}_x\rangle$. Que vaut $\langle S_x\rangle$ à $\omega_0t = \pi$, en unités de $\hbar/2$ ?'''
 answer = -1
+explain = '''$\cos(\pi) = -1$ : le spin pointe selon $-x$.'''
 
 [[concept.question]]
 id = 'b'
 type = 'tf'
 text = '''Avec $\hat H = \omega_0\hat S_z$, $\langle S_z\rangle$ ne dépend pas du temps.'''
 answer = true
+explain = '''$[\hat H,\hat S_z] = 0$.'''
 
 [[concept.question]]
 id = 'c'
@@ -252,6 +273,7 @@ type = 'mcq'
 text = '''Période de la précession ?'''
 options = ['$2\pi/\omega_0$', '$\pi/\omega_0$', '$4\pi/\omega_0$', '$1/\omega_0$']
 answer = [1]
+explain = '''$\cos(\omega_0 t)$ revient à 1 après $2\pi/\omega_0$.'''
 
 [[concept.question]]
 id = 'd'
@@ -265,6 +287,7 @@ id = 'e'
 type = 'fill'
 text = '''La rotation du spin autour du champ s'appelle la précession de ____.'''
 answer = ['Larmor']
+explain = '''Précession de Larmor, à la pulsation $\omega_0$.'''
 
 [[concept]]
 id = 'sp-couplage'
@@ -289,6 +312,7 @@ id = 'a'
 type = 'numeric'
 text = '''$\ell = 1$ et $j = 3/2$. Combien d'états ?'''
 answer = 4
+explain = '''$2j + 1 = 4$.'''
 
 [[concept.question]]
 id = 'b'
@@ -297,6 +321,7 @@ text = '''$\ell = 1$, $j = 3/2$. Valeur propre de $\hat{\mathbf L}\cdot\hat{\mat
 answer = 0.5
 tolerance = 0.001
 explain = '''$\frac12\left(\frac{15}{4} - 2 - \frac34\right) = \frac12$.'''
+hint = '''$\frac12\left[j(j+1) - \ell(\ell+1) - \tfrac34\right]$.'''
 
 [[concept.question]]
 id = 'c'
@@ -310,6 +335,7 @@ id = 'd'
 type = 'tf'
 text = '''Pour $\ell = 0$, il n'y a qu'une valeur possible : $j = 1/2$.'''
 answer = true
+explain = '''$j = \ell \pm \tfrac12$ avec $\ell = 0$ donne seulement $j = \tfrac12$.'''
 
 [[concept.question]]
 id = 'e'
@@ -317,6 +343,7 @@ type = 'mcq'
 text = '''Que vaut $\hat{\mathbf L}\cdot\hat{\mathbf S}$ ?'''
 options = ['$\frac12(\hat J^2 - \hat L^2 - \hat S^2)$', '$\hat J^2 - \hat L^2 - \hat S^2$', '$\hat L_z\hat S_z$', '$\frac12(\hat J^2 + \hat L^2 + \hat S^2)$']
 answer = [1]
+explain = '''On développe $\hat J^2 = (\hat{\mathbf L} + \hat{\mathbf S})^2 = \hat L^2 + \hat S^2 + 2\hat{\mathbf L}\cdot\hat{\mathbf S}$.'''
 
 [[concept]]
 id = 'sp-harmoniques'

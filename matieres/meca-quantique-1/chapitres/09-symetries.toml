@@ -27,6 +27,7 @@ type = 'mcq'
 text = '''Le générateur des translations dans l'espace est :'''
 options = ['$\hat{\mathbf P}$', '$\hat H$', '$\hat{\mathbf L}$', '$\hat{\mathbf X}$']
 answer = [1]
+explain = '''$\hat S_\mathbf a = e^{-i\mathbf a\cdot\hat{\mathbf P}/\hbar}$.'''
 
 [[concept.question]]
 id = 'b'
@@ -34,6 +35,7 @@ type = 'mcq'
 text = '''Le générateur des rotations est :'''
 options = ['$\hat{\mathbf L}$', '$\hat{\mathbf P}$', '$\hat H$', '$\hat{\mathbf R}$']
 answer = [1]
+explain = '''$\hat S_{\boldsymbol\alpha} = e^{-i\boldsymbol\alpha\cdot\hat{\mathbf L}/\hbar}$.'''
 
 [[concept.question]]
 id = 'c'
@@ -41,6 +43,7 @@ type = 'mcq'
 text = '''Le générateur des translations dans le temps est :'''
 options = ['$\hat H$', '$\hat{\mathbf P}$', '$\hat{\mathbf L}$', '$i\hbar$']
 answer = [1]
+explain = '''$\hat U(\tau) = e^{-i\hat H\tau/\hbar}$ fait avancer l'état dans le temps.'''
 
 [[concept.question]]
 id = 'd'
@@ -48,6 +51,7 @@ type = 'mcq'
 text = '''L'opérateur de translation de $\mathbf a$ s'écrit :'''
 options = ['$e^{-i\mathbf a\cdot\hat{\mathbf P}/\hbar}$', '$e^{-\mathbf a\cdot\hat{\mathbf P}/\hbar}$', '$e^{-i\mathbf a\cdot\hat{\mathbf X}/\hbar}$', '$\mathbf a\cdot\hat{\mathbf P}$']
 answer = [1]
+explain = '''Taylor : $\psi(\mathbf r - \mathbf a) = e^{-\mathbf a\cdot\nabla}\psi$, et $\nabla = \frac{i}{\hbar}\hat{\mathbf P}$.'''
 
 [[concept.question]]
 id = 'e'
@@ -55,6 +59,7 @@ type = 'mcq'
 text = '''Une translation de $\mathbf a$ transforme $\psi(\mathbf r)$ en :'''
 options = ['$\psi(\mathbf r - \mathbf a)$', '$\psi(\mathbf r + \mathbf a)$', '$e^{i\mathbf a}\psi(\mathbf r)$', '$\psi(\mathbf a)$']
 answer = [1]
+explain = '''On déplace la fonction de $\mathbf a$ : la nouvelle fonction en $\mathbf r$ vaut l'ancienne en $\mathbf r - \mathbf a$.'''
 
 [[concept]]
 id = 'sy-conservation'
@@ -81,12 +86,14 @@ type = 'mcq'
 text = '''Que vaut $d\langle\hat A\rangle/dt$ pour $\hat A$ indépendant du temps ?'''
 options = ['$\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle$', '$\frac{-i}{\hbar}\langle[\hat H,\hat A]\rangle$', '$\langle[\hat H,\hat A]\rangle$', '$0$ toujours']
 answer = [1]
+explain = '''Théorème d'Ehrenfest, avec le facteur $i/\hbar$ et l'ordre $[\hat H,\hat A]$.'''
 
 [[concept.question]]
 id = 'b'
 type = 'tf'
 text = '''Si $[\hat H,\hat A] = 0$ et $\hat A$ ne dépend pas du temps, $\langle\hat A\rangle$ est constante.'''
 answer = true
+explain = '''Les deux termes d'Ehrenfest sont nuls.'''
 
 [[concept.question]]
 id = 'c'
@@ -94,6 +101,7 @@ type = 'mcq'
 text = '''Un potentiel à symétrie sphérique conserve :'''
 options = ['le moment cinétique', '''l'impulsion''', 'la position', 'rien']
 answer = [1]
+explain = '''$V(r)$ ne change pas par rotation : $[\hat H,\hat{\mathbf L}] = 0$.'''
 
 [[concept.question]]
 id = 'd'
@@ -108,6 +116,7 @@ type = 'mcq'
 text = '''Une particule libre ($V = 0$) conserve :'''
 options = ['''son impulsion''', '''sa position''', '''la largeur de son paquet''', '''rien''']
 answer = [1]
+explain = '''$[\hat P^2/2m,\hat P] = 0$ : invariance par translation.'''
 
 [[concept]]
 id = 'sy-galilee'
@@ -132,6 +141,7 @@ id = 'a'
 type = 'tf'
 text = '''Le boost de Galilée conserve l'énergie.'''
 answer = false
+explain = '''Le boost change la vitesse, donc l'énergie cinétique : $[\hat H,\hat G] \neq 0$.'''
 
 [[concept.question]]
 id = 'b'
@@ -139,6 +149,7 @@ type = 'mcq'
 text = '''Quelle est la forme la plus générale de $\hat H$ compatible avec l'invariance galiléenne ?'''
 options = ['$\frac{1}{2m}(\hat P - A(\hat X))^2 + \phi(\hat X)$', '$\frac{\hat P^2}{2m}$ seulement', '$\frac{\hat P^2}{2m} + \hat P\hat X$', '$\phi(\hat P)$']
 answer = [1]
+explain = '''C'est le résultat (452) du poly : $\hat P = m\hat V + A(\hat X)$ et $\hat H - \hat K = \phi(\hat X)$.'''
 
 [[concept.question]]
 id = 'c'
@@ -146,9 +157,11 @@ type = 'mcq'
 text = '''L'invariance par changement de phase global $\psi \to e^{i\alpha}\psi$ donne :'''
 options = ['la conservation de la charge', '''la conservation de l'impulsion''', '''la quantification de l'énergie''', '''le spin''']
 answer = [1]
+explain = '''Par Noether, cette symétrie donne $\partial_t\rho + \nabla\cdot\mathbf j = 0$ pour la charge.'''
 
 [[concept.question]]
 id = 'd'
 type = 'tf'
 text = '''L'invariance galiléenne contraint la dynamique, mais ne donne pas de loi de conservation.'''
 answer = true
+explain = '''Ce n'est pas une symétrie de $\hat H$. Elle impose seulement sa forme.'''

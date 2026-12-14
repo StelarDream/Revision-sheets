@@ -24,6 +24,7 @@ type = 'mcq'
 text = '''En coordonnées sphériques, $\hat L_z$ s'écrit :'''
 options = ['$-i\hbar\,\partial_\varphi$', '$-i\hbar\,\partial_\theta$', '$-\hbar^2\partial_\varphi^2$', '$i\hbar\,\partial_r$']
 answer = [1]
+explain = '''Une rotation autour de $Oz$ ne change que $\varphi$.'''
 
 [[concept.question]]
 id = 'b'
@@ -31,12 +32,14 @@ type = 'mcq'
 text = '''Le terme centrifuge de l'énergie cinétique est :'''
 options = ['$\hat L^2/2mr^2$', '$\hat L_z^2/2m$', '$\hat L^2/2m$', '$\hbar^2/2mr^2$']
 answer = [1]
+explain = '''C'est la partie angulaire du laplacien : $\hat L^2/2mr^2$.'''
 
 [[concept.question]]
 id = 'c'
 type = 'tf'
 text = '''$\hat{\mathbf L}$ est le générateur des rotations.'''
 answer = true
+explain = '''$\hat S_{\boldsymbol\alpha} = e^{-i\boldsymbol\alpha\cdot\hat{\mathbf L}/\hbar}$.'''
 
 [[concept.question]]
 id = 'd'
@@ -44,6 +47,7 @@ type = 'mcq'
 text = '''En coordonnées cartésiennes, $\hat L_z$ vaut :'''
 options = ['$-i\hbar(x\partial_y - y\partial_x)$', '$-i\hbar(y\partial_x - x\partial_y)$', '$-i\hbar(x\partial_x + y\partial_y)$', '$x\hat P_y + y\hat P_x$']
 answer = [1]
+explain = '''$L_z = xp_y - yp_x$, avec $p = -i\hbar\,\partial$.'''
 
 [[concept]]
 id = 'mc-algebre'
@@ -67,6 +71,7 @@ type = 'mcq'
 text = '''Que vaut $[\hat L_y,\hat L_z]$ ?'''
 options = ['$i\hbar\hat L_x$', '$-i\hbar\hat L_x$', '$0$', '$i\hbar\hat L_y$']
 answer = [1]
+explain = '''Permutation circulaire $x \to y \to z \to x$ de $[\hat L_x,\hat L_y] = i\hbar\hat L_z$.'''
 
 [[concept.question]]
 id = 'b'
@@ -74,18 +79,21 @@ type = 'mcq'
 text = '''Que vaut $[\hat L_z,\hat L_+]$ ?'''
 options = ['$\hbar\hat L_+$', '$-\hbar\hat L_+$', '$0$', '$\hbar\hat L_z$']
 answer = [1]
+explain = '''$\hat L_+$ monte $m$ de 1 : $\hat L_z\hat L_+ = \hat L_+(\hat L_z + \hbar)$.'''
 
 [[concept.question]]
 id = 'c'
 type = 'tf'
 text = '''On peut mesurer $L_x$ et $L_z$ en même temps avec des valeurs certaines.'''
 answer = false
+explain = '''$[\hat L_x,\hat L_z] \neq 0$ : pas de base propre commune.'''
 
 [[concept.question]]
 id = 'd'
 type = 'tf'
 text = '''$[\hat L^2,\hat L_x] = 0$.'''
 answer = true
+explain = '''$\hat L^2$ commute avec chaque composante.'''
 
 [[concept.question]]
 id = 'e'
@@ -93,6 +101,7 @@ type = 'mcq'
 text = '''Que vaut $\hat L_+\hat L_-$ ?'''
 options = ['$\hat L^2 - \hat L_z^2 + \hbar\hat L_z$', '$\hat L^2 - \hat L_z^2 - \hbar\hat L_z$', '$\hat L^2$', '$\hat L_x^2 - \hat L_y^2$']
 answer = [1]
+explain = '''$\hat L_+\hat L_- = \hat L_x^2 + \hat L_y^2 - i[\hat L_x,\hat L_y] = \hat L^2 - \hat L_z^2 + \hbar\hat L_z$.'''
 
 [[concept]]
 id = 'mc-spectre'
@@ -129,6 +138,7 @@ id = 'a'
 type = 'numeric'
 text = '''Combien de valeurs de $m$ pour $\ell = 2$ ?'''
 answer = 5
+explain = '''$m = -2, -1, 0, 1, 2$ : $2\ell + 1 = 5$.'''
 
 [[concept.question]]
 id = 'b'
@@ -137,6 +147,7 @@ text = '''$\hat L_+|1, 0\rangle = c\,\hbar\,|1, 1\rangle$. Que vaut $c$ ?'''
 answer = 1.414
 tolerance = 0.005
 explain = '''$\sqrt{2 - 0} = \sqrt2$.'''
+hint = '''$\hbar\sqrt{\ell(\ell+1) - m(m+1)}$ avec $\ell = 1$, $m = 0$.'''
 
 [[concept.question]]
 id = 'c'
@@ -145,6 +156,7 @@ text = '''$\hat L_-|2, 1\rangle = c\,\hbar\,|2, 0\rangle$. Que vaut $c$ ?'''
 answer = 2.449
 tolerance = 0.005
 explain = '''$\sqrt{6 - 1\times0} = \sqrt6$.'''
+hint = '''$\hbar\sqrt{\ell(\ell+1) - m(m-1)}$ avec $\ell = 2$, $m = 1$.'''
 
 [[concept.question]]
 id = 'd'
@@ -152,18 +164,21 @@ type = 'numeric'
 text = '''Pour $\ell = 1$, que vaut $\sqrt{\langle\hat L^2\rangle}$, en unités de $\hbar$ ?'''
 answer = 1.414
 tolerance = 0.005
+explain = '''$\hbar\sqrt{\ell(\ell+1)} = \hbar\sqrt2$.'''
 
 [[concept.question]]
 id = 'e'
 type = 'tf'
 text = '''Un moment cinétique orbital peut avoir $\ell = 3/2$.'''
 answer = false
+explain = '''Le moment orbital vient de $e^{im\varphi}$, qui doit être périodique : $m$ et $\ell$ entiers.'''
 
 [[concept.question]]
 id = 'f'
 type = 'numeric'
 text = '''Que donne $\hat L_+|1, 1\rangle$ ? (donner le coefficient)'''
 answer = 0
+explain = '''$m = \ell$ est le maximum : $\sqrt{2 - 1\times2} = 0$.'''
 
 [[concept.question]]
 id = 'g'
@@ -171,6 +186,7 @@ type = 'mcq'
 text = '''Pour un moment cinétique quelconque, $\ell$ peut être :'''
 options = ['entier ou demi-entier', 'seulement entier', 'seulement demi-entier', '''n'importe quel réel positif''']
 answer = [1]
+explain = '''L'algèbre seule donne $2\ell \in \mathbb N$. Le spin, par exemple, a $\ell = 1/2$.'''
 
 [[concept]]
 id = 'mc-harmoniques'
@@ -206,6 +222,7 @@ type = 'mcq'
 text = '''$Y_1^0$ est proportionnelle à :'''
 options = ['$\cos\theta$', '$\sin\theta$', '$e^{i\varphi}$', '$1$']
 answer = [1]
+explain = '''$Y_1^0 = -\sqrt{3/4\pi}\cos\theta$ dans le poly.'''
 
 [[concept.question]]
 id = 'c'
@@ -213,6 +230,7 @@ type = 'mcq'
 text = '''La parité de $Y_\ell^m$ vaut :'''
 options = ['$(-1)^\ell$', '$(-1)^m$', '$+1$ toujours', '$(-1)^{\ell+m}$']
 answer = [1]
+explain = '''$\mathbf r \to -\mathbf r$ donne $\theta \to \pi - \theta$, $\varphi \to \varphi + \pi$, et $Y_\ell^m \to (-1)^\ell Y_\ell^m$.'''
 
 [[concept.question]]
 id = 'd'
@@ -227,6 +245,7 @@ type = 'mcq'
 text = '''$Y_\ell^\ell$ est proportionnelle à :'''
 options = ['$\sin^\ell\theta\,e^{i\ell\varphi}$', '$\cos^\ell\theta$', '$e^{-i\ell\varphi}$', '$\sin\theta\,e^{i\varphi}$ pour tout $\ell$']
 answer = [1]
+explain = '''$\hat L_+ Y_\ell^\ell = 0$ donne $P' = \ell\cot\theta\,P$, donc $P = \sin^\ell\theta$.'''
 
 [[concept]]
 id = 'mc-matrices'
@@ -251,6 +270,8 @@ type = 'numeric'
 text = '''État $m_z = -1$. Probabilité de mesurer $L_x = +1$ ?'''
 answer = 0.25
 tolerance = 0.001
+hint = '''Projette $(0, 0, 1)$ sur le vecteur propre $|{+1}_x\rangle$.'''
+explain = '''On projette $(0, 0, 1)$ sur $|{+1}_x\rangle = (\tfrac12, \tfrac{1}{\sqrt2}, \tfrac12)$ : $\left(\tfrac12\right)^2$.'''
 
 [[concept.question]]
 id = 'b'
@@ -258,18 +279,21 @@ type = 'numeric'
 text = '''État $m_z = -1$. Probabilité de mesurer $L_x = 0$ ?'''
 answer = 0.5
 tolerance = 0.001
+explain = '''Composante sur $|0_x\rangle$ : $-1/\sqrt2$, au carré $\tfrac12$.'''
 
 [[concept.question]]
 id = 'c'
 type = 'numeric'
 text = '''Dans l'état $m_z = +1$, que vaut $\langle L_x\rangle$ ?'''
 answer = 0
+explain = '''L'élément diagonal $(L_x)_{11}$ est nul.'''
 
 [[concept.question]]
 id = 'd'
 type = 'tf'
 text = '''$\hat L_x$ et $\hat L_z$ ont les mêmes valeurs propres.'''
 answer = true
+explain = '''Même $\ell = 1$ : les valeurs propres de toute composante sont $1, 0, -1$.'''
 
 [[concept.question]]
 id = 'e'
@@ -277,3 +301,4 @@ type = 'mcq'
 text = '''Vecteur propre de $\hat L_x$ pour la valeur propre 0 :'''
 options = ['$(1/\sqrt2, 0, -1/\sqrt2)$', '$(0, 1, 0)$', '$(1/2, 1/\sqrt2, 1/2)$', '$(1, 0, 1)$']
 answer = [1]
+explain = '''$\hat L_x(1, 0, -1)^T = \frac{1}{\sqrt2}(0, 1 - 1, 0) = 0$.'''

@@ -24,24 +24,28 @@ type = 'mcq'
 text = '''Quel est l'état fondamental (liant) ?'''
 options = ['$\frac{1}{\sqrt2}(|\varphi_1\rangle + |\varphi_2\rangle)$', '$\frac{1}{\sqrt2}(|\varphi_1\rangle - |\varphi_2\rangle)$', '$|\varphi_1\rangle$', '$|\varphi_2\rangle$']
 answer = [1]
+explain = '''Avec $-A < 0$, la combinaison symétrique a l'énergie $E_0 - A$, la plus basse.'''
 
 [[concept.question]]
 id = 'b'
 type = 'numeric'
 text = '''Écart entre anti-liant et liant, en unités de $A$ ?'''
 answer = 2
+explain = '''$(E_0 + A) - (E_0 - A) = 2A$.'''
 
 [[concept.question]]
 id = 'c'
 type = 'numeric'
 text = '''Deux électrons dans le liant. Énergie totale moins $2E_0$, en unités de $A$ ?'''
 answer = -2
+explain = '''$2(E_0 - A) - 2E_0 = -2A$.'''
 
 [[concept.question]]
 id = 'd'
 type = 'tf'
 text = '''Le terme non diagonal $-A$ permet à l'électron de passer d'un atome à l'autre.'''
 answer = true
+explain = '''C'est l'élément de matrice entre les deux sites : il couple $|\varphi_1\rangle$ et $|\varphi_2\rangle$.'''
 
 [[concept]]
 id = 'ch-chaine'
@@ -77,6 +81,7 @@ type = 'mcq'
 text = '''Pour une chaîne ouverte de $N$ sites, les $k$ permis sont :'''
 options = ['$p\pi/(N+1)$', '$2\pi p/N$', '$p\pi/N$', '$p\pi/(N-1)$']
 answer = [1]
+explain = '''$c_{N+1} = \sin(k(N+1)) = 0$ donne $k(N+1) = p\pi$.'''
 
 [[concept.question]]
 id = 'b'
@@ -85,6 +90,7 @@ text = '''Butadiène : $E_1 = \varepsilon - cA$. Que vaut $c$ ?'''
 answer = 1.618
 tolerance = 0.005
 explain = '''$2\cos(\pi/5) \approx 1{,}618$.'''
+hint = '''$E_p = \varepsilon - 2A\cos\frac{p\pi}{5}$ avec $p = 1$.'''
 
 [[concept.question]]
 id = 'c'
@@ -93,6 +99,7 @@ text = '''Butadiène : gain de délocalisation par rapport à deux doubles liais
 answer = 0.472
 tolerance = 0.005
 explain = '''$2\sqrt5 - 4 \approx 0{,}472$.'''
+hint = '''Remplis $p = 1$ et $p = 2$ avec deux électrons chacun.'''
 
 [[concept.question]]
 id = 'd'
@@ -100,6 +107,7 @@ type = 'mcq'
 text = '''Pourquoi la chaîne ouverte donne-t-elle des sinus et pas des $e^{ikn}$ ?'''
 options = ['''Les bords sont fixés : $c_0 = c_{N+1} = 0$.''', '''Les sites sont identiques.''', '''$A$ est positif.''', '''Le nombre d'électrons est pair.''']
 answer = [1]
+explain = '''$c_0 = 0$ tue le cosinus. Seul le sinus reste, comme une onde stationnaire.'''
 
 [[concept.question]]
 id = 'e'
@@ -114,6 +122,7 @@ type = 'mcq'
 text = '''La chaîne ouverte est l'analogue discret de :'''
 options = ['''du puits infini''', '''de la marche''', '''de l'oscillateur''', '''de l'atome d'hydrogène''']
 answer = [1]
+explain = '''Mêmes conditions aux bords : $\varphi = 0$ aux deux murs, sinus, niveaux qui montent.'''
 
 [[concept]]
 id = 'ch-cycle'
@@ -143,18 +152,21 @@ id = 'a'
 type = 'numeric'
 text = '''Benzène : dégénérescence du niveau $E_0 - A$ ?'''
 answer = 2
+explain = '''$\cos(2\pi q/6)$ prend la même valeur pour $q = 1$ et $q = 5$.'''
 
 [[concept.question]]
 id = 'b'
 type = 'numeric'
 text = '''Benzène, 6 électrons : $E_\text{tot} = 6E_0 - cA$. Que vaut $c$ ?'''
 answer = 8
+explain = '''$2(-2A) + 4(-A) = -8A$.'''
 
 [[concept.question]]
 id = 'c'
 type = 'numeric'
 text = '''Benzène : gain de délocalisation par rapport à trois doubles liaisons, en unités de $A$ ?'''
 answer = 2
+explain = '''$-8A$ contre $-6A$ pour trois doubles liaisons : gain $2A$.'''
 
 [[concept.question]]
 id = 'd'
@@ -162,9 +174,11 @@ type = 'mcq'
 text = '''Pour un anneau, les coefficients sont de la forme :'''
 options = ['$e^{ikn}$', '$\sin(kn)$ seulement', '$n^2$', '$e^{-n}$']
 answer = [1]
+explain = '''Condition périodique $c_{n+N} = c_n$ : ondes planes, comme sur un anneau.'''
 
 [[concept.question]]
 id = 'e'
 type = 'numeric'
 text = '''Pour un très grand anneau, largeur de la bande d'énergie, en unités de $A$ ?'''
 answer = 4
+explain = '''$\cos$ varie de $-1$ à $1$ : $E$ va de $E_0 - 2A$ à $E_0 + 2A$.'''

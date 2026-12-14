@@ -28,6 +28,7 @@ type = 'mcq'
 text = '''La longueur caractéristique de l'oscillateur est :'''
 options = ['$\sqrt{\hbar/m\omega}$', '$\hbar/m\omega$', '$\sqrt{m\omega/\hbar}$', '$\hbar\omega$']
 answer = [1]
+explain = '''Seule combinaison de $\hbar$, $m$, $\omega$ qui a la dimension d'une longueur.'''
 
 [[concept.question]]
 id = 'b'
@@ -41,6 +42,7 @@ id = 'c'
 type = 'tf'
 text = '''L'énergie exacte du fondamental vaut $\hbar\omega/2$.'''
 answer = true
+explain = '''$E_n = \hbar\omega(n + \tfrac12)$ pour $n = 0$.'''
 
 [[concept.question]]
 id = 'd'
@@ -48,6 +50,7 @@ type = 'mcq'
 text = '''Selon l'estimation de de Broglie, $E_n$ varie avec $n$ comme :'''
 options = ['$n$', '$n^2$', '$\sqrt n$', '$1/n^2$']
 answer = [1]
+explain = '''La largeur $\propto\sqrt E$ et $n$ demi-longueurs d'onde donnent $E \propto n$.'''
 
 [[concept]]
 id = 'os-echelle'
@@ -87,6 +90,7 @@ type = 'mcq'
 text = '''Que vaut $[\hat a,\hat a^\dagger]$ ?'''
 options = ['$1$', '$-1$', '$0$', '$i$']
 answer = [1]
+explain = '''Avec $[\hat X,\hat P] = i$ : $[\hat a,\hat a^\dagger] = \frac12(-i[\hat X,\hat P] + i[\hat P,\hat X]) = 1$.'''
 
 [[concept.question]]
 id = 'b'
@@ -94,6 +98,7 @@ type = 'numeric'
 text = '''Que vaut $E_3$, en unités de $\hbar\omega$ ?'''
 answer = 3.5
 tolerance = 0.001
+explain = '''$\hbar\omega(3 + \tfrac12)$.'''
 
 [[concept.question]]
 id = 'c'
@@ -102,12 +107,14 @@ text = '''$\hat a^\dagger|2\rangle = c\,|3\rangle$. Que vaut $c$ ?'''
 answer = 1.732
 tolerance = 0.005
 explain = '''$\sqrt{2+1} = \sqrt3$.'''
+hint = '''$\hat a^\dagger|n\rangle = \sqrt{n+1}\,|n+1\rangle$.'''
 
 [[concept.question]]
 id = 'd'
 type = 'tf'
 text = '''$\hat a|0\rangle = 0$.'''
 answer = true
+explain = '''La descente s'arrête sur le fondamental : $\|\hat a|0\rangle\|^2 = 0$.'''
 
 [[concept.question]]
 id = 'e'
@@ -115,12 +122,14 @@ type = 'mcq'
 text = '''Que vaut $\hat H$ avec les opérateurs d'échelle ?'''
 options = ['$\hbar\omega(\hat a^\dagger\hat a + 1/2)$', '$\hbar\omega\,\hat a\hat a^\dagger$', '$\hbar\omega(\hat a^\dagger\hat a - 1/2)$', '$\hbar\omega(\hat a + \hat a^\dagger)$']
 answer = [1]
+explain = '''$\hat a^\dagger\hat a = \frac12(\hat X^2 + \hat P^2) - \frac12$. On ajoute $\tfrac12$.'''
 
 [[concept.question]]
 id = 'f'
 type = 'numeric'
 text = '''$\hat a|4\rangle = c\,|3\rangle$. Que vaut $c$ ?'''
 answer = 2
+explain = '''$\hat a|n\rangle = \sqrt n|n-1\rangle$ : $\sqrt4 = 2$.'''
 
 [[concept.question]]
 id = 'g'
@@ -128,6 +137,7 @@ type = 'mcq'
 text = '''Pourquoi les valeurs de $n$ sont-elles des entiers positifs ?'''
 options = ['''$\hat a^\dagger\hat a$ est positif, donc la descente doit s'arrêter.''', '''$\hat H$ est hermitien.''', '''$b$ est réel.''', '''Par convention.''']
 answer = [1]
+explain = '''$\|\hat a|n\rangle\|^2 = n \geq 0$. Si $n$ n'était pas entier, on descendrait vers des $n < 0$.'''
 
 [[concept]]
 id = 'os-elements'
@@ -152,6 +162,7 @@ type = 'numeric'
 text = '''Que vaut $\langle x^2\rangle_2$, en unités de $b^2$ ?'''
 answer = 2.5
 tolerance = 0.001
+explain = '''$b^2(2 + \tfrac12)$.'''
 
 [[concept.question]]
 id = 'b'
@@ -159,6 +170,7 @@ type = 'numeric'
 text = '''Que vaut $\Delta x\,\Delta p$ dans le fondamental, en unités de $\hbar$ ?'''
 answer = 0.5
 tolerance = 0.001
+explain = '''$\hbar(0 + \tfrac12)$ : le fondamental est un état minimal.'''
 
 [[concept.question]]
 id = 'c'
@@ -166,6 +178,7 @@ type = 'numeric'
 text = '''Que vaut $\langle 1|\hat x|0\rangle$, en unités de $b$ ?'''
 answer = 0.707
 tolerance = 0.005
+explain = '''$\frac{b}{\sqrt2}\langle 1|\hat a^\dagger|0\rangle = \frac{b}{\sqrt2}$.'''
 
 [[concept.question]]
 id = 'd'
@@ -180,6 +193,7 @@ type = 'mcq'
 text = '''Que vaut $\langle x\rangle_n$ ?'''
 options = ['0', '$b\sqrt n$', '$b/2$', '$b(n+1/2)$']
 answer = [1]
+explain = '''$\hat a$ et $\hat a^\dagger$ changent $n$ : $\langle n|\hat a|n\rangle = 0$.'''
 
 [[concept.question]]
 id = 'f'
@@ -187,6 +201,7 @@ type = 'mcq'
 text = '''$\hat x$ en fonction des opérateurs d'échelle :'''
 options = ['$\frac{b}{\sqrt2}(\hat a + \hat a^\dagger)$', '$\frac{b}{\sqrt2}(\hat a - \hat a^\dagger)$', '$b\,\hat a^\dagger\hat a$', '$\frac{i b}{\sqrt2}(\hat a^\dagger - \hat a)$']
 answer = [1]
+explain = '''$\hat X = (\hat a + \hat a^\dagger)/\sqrt2$, et $\hat x = b\hat X$.'''
 
 [[concept]]
 id = 'os-fonctions'
@@ -212,12 +227,14 @@ id = 'a'
 type = 'numeric'
 text = '''Combien de nœuds a $\psi_3$ ?'''
 answer = 3
+explain = '''$\psi_n$ a $n$ nœuds, comme $H_n$ a $n$ racines réelles.'''
 
 [[concept.question]]
 id = 'b'
 type = 'tf'
 text = '''$\psi_3$ est une fonction impaire.'''
 answer = true
+explain = '''Parité $(-1)^3 = -1$.'''
 
 [[concept.question]]
 id = 'c'
@@ -225,6 +242,7 @@ type = 'mcq'
 text = '''Pourquoi faut-il couper la série ?'''
 options = ['''Une série infinie croît comme $e^{X^2}$ : $\psi$ ne serait pas normalisable.''', '''Pour simplifier le calcul.''', '''Parce que $\varepsilon$ est entier.''', '''Parce que le potentiel est pair.''']
 answer = [1]
+explain = '''Une série non coupée se comporte comme $e^{X^2}$, et $\psi \sim e^{X^2/2}$ diverge.'''
 
 [[concept.question]]
 id = 'd'
@@ -232,6 +250,8 @@ type = 'numeric'
 text = '''Série paire coupée après $a_2$ ($k = 1$). Que vaut $\varepsilon = E/\hbar\omega$ ?'''
 answer = 2.5
 tolerance = 0.001
+hint = '''Coupe la série : $a_{2k+2} = 0$ pour $k = 1$.'''
+explain = '''$a_4 = 0$ si $4\times1 + 1 - 2\varepsilon = 0$, donc $\varepsilon = 5/2$.'''
 
 [[concept.question]]
 id = 'e'
@@ -239,6 +259,7 @@ type = 'mcq'
 text = '''Que vaut $\psi_2$, à une constante près ($X = x/b$) ?'''
 options = ['$(1 - 2X^2)e^{-X^2/2}$', '$X\,e^{-X^2/2}$', '$(1 + 2X^2)e^{-X^2/2}$', '$X^2 e^{+X^2/2}$']
 answer = [1]
+explain = '''$a_2 = \frac{1 - 2\varepsilon}{2}a_0 = -2a_0$ avec $\varepsilon = 5/2$.'''
 
 [[concept.question]]
 id = 'f'
@@ -246,6 +267,7 @@ type = 'mcq'
 text = '''Le fondamental de l'oscillateur est :'''
 options = ['''une gaussienne $e^{-x^2/2b^2}$''', '''un sinus''', '''une exponentielle $e^{-|x|/b}$''', '''une constante''']
 answer = [1]
+explain = '''$\hat a|0\rangle = 0$ donne $\psi_0' = -\xi\psi_0$, soit $e^{-\xi^2/2}$.'''
 
 [[concept]]
 id = 'os-champ'
@@ -270,6 +292,7 @@ id = 'a'
 type = 'tf'
 text = '''Une force constante change l'écart entre deux niveaux voisins de l'oscillateur.'''
 answer = false
+explain = '''On complète le carré : c'est le même oscillateur, déplacé. L'écart reste $\hbar\omega$.'''
 
 [[concept.question]]
 id = 'b'
@@ -277,6 +300,7 @@ type = 'mcq'
 text = '''De combien les niveaux sont-ils décalés ?'''
 options = ['$-\eta^2/2m\omega^2$', '$+\eta^2/2m\omega^2$', '$-\eta x_0/2$ fois $n$', '''Ils ne bougent pas.''']
 answer = [1]
+explain = '''Le terme constant $-\eta^2/2m\omega^2$ sort du carré.'''
 
 [[concept.question]]
 id = 'c'
@@ -284,6 +308,7 @@ type = 'mcq'
 text = '''Où est le nouveau centre de l'oscillateur ?'''
 options = ['$x_0 = \eta/m\omega^2$', '$x_0 = \eta/m\omega$', '$x_0 = 0$', '$x_0 = \eta\,b$']
 answer = [1]
+explain = '''Minimum de $\frac12m\omega^2x^2 - \eta x$ : dérivée nulle en $x_0 = \eta/m\omega^2$.'''
 
 [[concept.question]]
 id = 'd'
@@ -291,6 +316,7 @@ type = 'mcq'
 text = '''Quelle technique résout ce problème le plus vite ?'''
 options = ['Compléter le carré', 'Méthode des séries', 'Effet tunnel', 'Transformée de Fourier']
 answer = [1]
+explain = '''On se ramène directement à l'oscillateur connu.'''
 
 [[concept]]
 id = 'os-2d'
@@ -311,18 +337,21 @@ id = 'a'
 type = 'numeric'
 text = '''Oscillateur isotrope 2D. Énergie du fondamental, en unités de $\hbar\omega$ ?'''
 answer = 1
+explain = '''$n_x = n_y = 0$ : $\hbar\omega(0 + 0 + 1)$.'''
 
 [[concept.question]]
 id = 'b'
 type = 'numeric'
 text = '''Oscillateur isotrope 2D. Dégénérescence du niveau $N = 3$ ?'''
 answer = 4
+explain = '''$(n_x, n_y) = (0,3), (1,2), (2,1), (3,0)$ : $N + 1 = 4$.'''
 
 [[concept.question]]
 id = 'c'
 type = 'numeric'
 text = '''Oscillateur isotrope 3D. Dégénérescence du niveau $N = 2$ ?'''
 answer = 6
+explain = '''$\frac{(2+1)(2+2)}{2} = 6$.'''
 
 [[concept.question]]
 id = 'd'
@@ -330,3 +359,4 @@ type = 'mcq'
 text = '''Pourquoi peut-on séparer les variables $x$ et $y$ ?'''
 options = ['''$\hat H$ est une somme d'un terme en $x$ et d'un terme en $y$.''', '''Le potentiel est nul.''', '''Les fonctions sont réelles.''', '''$\hat H$ n'est pas hermitien.''']
 answer = [1]
+explain = '''$V = \frac12m\omega^2(x^2 + y^2)$ est une somme. On essaie un produit de fonctions.'''

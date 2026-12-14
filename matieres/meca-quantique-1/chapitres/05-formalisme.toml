@@ -33,6 +33,7 @@ type = 'mcq'
 text = '''La conservation de la norme impose que $d/dt$ soit :'''
 options = ['anti-hermitien', 'hermitien', 'nul', 'unitaire']
 answer = [1]
+explain = '''$\frac{d}{dt}\langle\phi|\psi\rangle = 0$ pour tous $\phi, \psi$ impose $(d/dt)^\dagger = -d/dt$.'''
 
 [[concept.question]]
 id = 'c'
@@ -40,12 +41,14 @@ type = 'mcq'
 text = '''La symétrie par changement de phase globale est liée à la conservation :'''
 options = ['de la charge électrique', '''de l'énergie''', '''de l'impulsion''', '''du moment cinétique''']
 answer = [1]
+explain = '''Théorème de Noether : à une symétrie continue correspond une quantité conservée. Ici, la phase globale donne la charge.'''
 
 [[concept.question]]
 id = 'd'
 type = 'tf'
 text = '''Dans l'équation de Schrödinger, le $i$ est imposé par des raisons mathématiques et $\hbar$ par la physique.'''
 answer = true
+explain = '''$i$ rend $d/dt$ hermitien. $\hbar$ fixe les unités et l'échelle quantique.'''
 
 [[concept]]
 id = 'fo-xp'
@@ -73,6 +76,7 @@ type = 'mcq'
 text = '''Où échoue la « preuve » que $\langle p|[\hat X,\hat P]|p\rangle = 0$ ?'''
 options = ['''$\langle p|\hat X|p\rangle$ n'est pas défini (infini).''', '''$\hat P$ n'est pas hermitien.''', '''$p$ est complexe.''', '''Le calcul est correct : le commutateur est nul.''']
 answer = [1]
+explain = '''Dans $|p\rangle$, la particule est partout avec la même probabilité. La position moyenne n'existe pas : on écrit $p(\infty - \infty)$.'''
 
 [[concept.question]]
 id = 'b'
@@ -87,12 +91,14 @@ type = 'mcq'
 text = '''Quel argument montre que $[\hat X,\hat P] = i\hbar$ exige une dimension infinie ?'''
 options = ['La trace', 'Le déterminant', 'La norme', 'La parité']
 answer = [1]
+explain = '''La trace d'un commutateur est nulle en dimension finie. Celle de $i\hbar\,\mathbb 1$ vaut $i\hbar d$.'''
 
 [[concept.question]]
 id = 'd'
 type = 'tf'
 text = '''Les opérateurs $\hat X$ et $\hat P$ sont bornés.'''
 answer = false
+explain = '''$x$ peut prendre des valeurs aussi grandes qu'on veut. Il n'existe pas de borne $\|\hat X\psi\| \leq C\|\psi\|$.'''
 
 [[concept]]
 id = 'fo-evolution'
@@ -120,6 +126,7 @@ type = 'mcq'
 text = '''L'état vaut $\sum_n c_n|\varphi_n\rangle$ à l'instant $\tau$. Que vaut-il à l'instant $t$ ?'''
 options = ['$\sum_n c_n e^{-iE_n(t-\tau)/\hbar}|\varphi_n\rangle$', '$\sum_n c_n e^{-iE_nt/\hbar}|\varphi_n\rangle$', '$\sum_n c_n e^{+iE_n(t-\tau)/\hbar}|\varphi_n\rangle$', '$e^{-iE_1(t-\tau)/\hbar}\sum_n c_n|\varphi_n\rangle$']
 answer = [1]
+explain = '''Chaque état propre prend la phase $e^{-iE_n\Delta t/\hbar}$, avec $\Delta t = t - \tau$ le temps écoulé.'''
 
 [[concept.question]]
 id = 'b'
@@ -134,6 +141,7 @@ id = 'c'
 type = 'tf'
 text = '''Les probabilités de mesure d'une observable qui ne commute pas avec $\hat H$ peuvent varier avec le temps.'''
 answer = true
+explain = '''Les termes croisés en $e^{-i(E_n - E_m)t/\hbar}$ ne se compensent plus.'''
 
 [[concept.question]]
 id = 'd'
@@ -141,6 +149,7 @@ type = 'mcq'
 text = '''Les probabilités qui varient oscillent aux pulsations :'''
 options = ['$(E_n - E_m)/\hbar$', '$E_n/\hbar$ seulement', '$(E_n + E_m)/\hbar$', '$E_n E_m/\hbar^2$']
 answer = [1]
+explain = '''Les probabilités contiennent des produits $c_n c_m^*\,e^{-i(E_n - E_m)t/\hbar}$.'''
 
 [[concept.question]]
 id = 'e'
@@ -148,6 +157,7 @@ type = 'mcq'
 text = '''Quelle est la première étape pour trouver $|\psi(t)\rangle$ ?'''
 options = ['''Trouver les états propres de $\hat H$.''', '''Normaliser $|\psi(t)\rangle$.''', '''Calculer $\langle\hat X\rangle$.''', '''Prendre la transformée de Fourier.''']
 answer = [1]
+explain = '''Sans les états propres de $\hat H$, on ne sait pas quelle phase donner à chaque composante.'''
 
 [[concept]]
 id = 'fo-ouvert'
@@ -172,6 +182,7 @@ id = 'a'
 type = 'tf'
 text = '''L'évolution d'un système fermé est unitaire.'''
 answer = true
+explain = '''$\hat H$ hermitien donne $e^{-i\hat Ht/\hbar}$ unitaire : la norme est conservée.'''
 
 [[concept.question]]
 id = 'b'
@@ -179,12 +190,14 @@ type = 'mcq'
 text = '''Quelle hypothèse donne un hamiltonien effectif hermitien pour le système seul ?'''
 options = ['''L'état total est factorisable et l'environnement est lent.''', '''Le système et l'environnement sont intriqués.''', '''L'environnement est très rapide.''', '''Le système est en dimension infinie.''']
 answer = [1]
+explain = '''L'état reste un produit et l'environnement n'agit que par un potentiel moyen $V$. C'est l'hypothèse du poly.'''
 
 [[concept.question]]
 id = 'c'
 type = 'tf'
 text = '''Pour un système ouvert, le hamiltonien effectif peut avoir des termes non hermitiens.'''
 answer = true
+explain = '''L'environnement peut absorber de la probabilité ou de la cohérence. L'évolution n'est plus unitaire (Lindblad).'''
 
 [[concept.question]]
 id = 'd'
@@ -192,3 +205,4 @@ type = 'mcq'
 text = '''L'état $\frac{1}{\sqrt2}(|a\rangle\otimes|B\rangle + |b\rangle\otimes|A\rangle)$ est :'''
 options = ['intriqué', 'factorisable', 'non normé', 'un état propre de $\hat H_S$']
 answer = [1]
+explain = '''On ne peut pas l'écrire comme $|\psi_S\rangle\otimes|E\rangle$.'''

@@ -26,6 +26,7 @@ type = 'mcq'
 text = '''Les résultats possibles d'une mesure de $\hat A$ sont :'''
 options = ['''les valeurs propres de $\hat A$''', '''les éléments diagonaux de $\hat A$''', '''les composantes de $|\psi\rangle$''', '''n'importe quel réel''']
 answer = [1]
+explain = '''Postulat de la mesure : on ne peut obtenir qu'une valeur propre. Les éléments diagonaux ne sont les valeurs propres que si la matrice est diagonale.'''
 
 [[concept.question]]
 id = 'b'
@@ -40,6 +41,7 @@ id = 'c'
 type = 'tf'
 text = '''Une phase globale $e^{i\gamma}$ change les probabilités de mesure.'''
 answer = false
+explain = '''$|\langle a_n|e^{i\gamma}\psi\rangle|^2 = |e^{i\gamma}|^2|\langle a_n|\psi\rangle|^2 = |\langle a_n|\psi\rangle|^2$.'''
 
 [[concept.question]]
 id = 'd'
@@ -54,6 +56,7 @@ type = 'mcq'
 text = '''Juste après une mesure qui donne $a_n$ (non dégénérée), l'état est :'''
 options = ['$|a_n\rangle$', '''l'état d'avant''', '$a_n|\psi\rangle$', '$\hat A|\psi\rangle$']
 answer = [1]
+explain = '''Postulat de réduction : l'état est projeté sur le vecteur propre du résultat obtenu.'''
 
 [[concept.question]]
 id = 'f'
@@ -90,6 +93,7 @@ type = 'numeric'
 text = '''$|1\rangle, |2\rangle$ ont la valeur propre $a$, $|3\rangle$ la valeur $b$. $|\psi\rangle = \tfrac12|1\rangle + \tfrac12|2\rangle + \tfrac{1}{\sqrt2}|3\rangle$. Que vaut $P(a)$ ?'''
 answer = 0.5
 tolerance = 0.001
+explain = '''On additionne les carrés des composantes sur tout le sous-espace : $\tfrac14 + \tfrac14$.'''
 
 [[concept.question]]
 id = 'b'
@@ -98,6 +102,7 @@ text = '''Même situation. Quel est l'état juste après avoir obtenu $a$ ?'''
 options = ['$\frac{1}{\sqrt2}(|1\rangle + |2\rangle)$', '$\frac12(|1\rangle + |2\rangle)$', '$|1\rangle$', '$|3\rangle$']
 answer = [1]
 after = 'a'
+explain = '''On projette : $\tfrac12(|1\rangle + |2\rangle)$, de norme $1/\sqrt2$. On renormalise en divisant par $\sqrt{P(a)} = 1/\sqrt2$.'''
 
 [[concept.question]]
 id = 'c'
@@ -105,6 +110,7 @@ type = 'numeric'
 text = '''$|1\rangle, |2\rangle$ ont la valeur propre $a$, $|3\rangle$ la valeur $b$. $|\psi\rangle = \frac{1}{\sqrt3}(|1\rangle + |2\rangle + |3\rangle)$. Que vaut $P(a)$ ?'''
 answer = 0.667
 tolerance = 0.01
+explain = '''$\tfrac13 + \tfrac13 = \tfrac23$.'''
 
 [[concept.question]]
 id = 'd'
@@ -112,12 +118,14 @@ type = 'mcq'
 text = '''Le projecteur sur le sous-espace propre de $a$ s'écrit :'''
 options = ['$\sum_k |a,k\rangle\langle a,k|$', '$|a\rangle$', '$a\,\mathbb 1$', '$\sum_k \langle a,k|a,k\rangle$']
 answer = [1]
+explain = '''Le projecteur garde les composantes sur tous les $|a,k\rangle$ et supprime les autres.'''
 
 [[concept.question]]
 id = 'e'
 type = 'tf'
 text = '''Après une mesure, l'état projeté doit être renormalisé.'''
 answer = true
+explain = '''La projection réduit la norme à $\sqrt{P(a)}$. On divise par ce facteur pour retrouver un état normé.'''
 
 [[concept]]
 id = 'po-moyenne'
@@ -139,6 +147,7 @@ type = 'numeric'
 text = '''On mesure 1 avec la probabilité 0,25 et 3 avec la probabilité 0,75. Que vaut $\langle A\rangle$ ?'''
 answer = 2.5
 tolerance = 0.001
+explain = '''$\langle A\rangle = 1\times0{,}25 + 3\times0{,}75 = 2{,}5$.'''
 
 [[concept.question]]
 id = 'b'
@@ -147,12 +156,14 @@ text = '''On mesure 1 avec la probabilité 0,25 et 3 avec la probabilité 0,75. 
 answer = 0.866
 tolerance = 0.005
 explain = '''$\langle A^2\rangle = 0{,}25 + 6{,}75 = 7$. $(\Delta A)^2 = 7 - 6{,}25 = 0{,}75$.'''
+hint = '''Calcule d'abord $\langle A^2\rangle$.'''
 
 [[concept.question]]
 id = 'c'
 type = 'tf'
 text = '''Dans un état propre de $\hat A$, l'écart type $\Delta A$ est nul.'''
 answer = true
+explain = '''Le résultat est certain : $\langle A^2\rangle = a^2 = \langle A\rangle^2$.'''
 
 [[concept.question]]
 id = 'd'
@@ -160,6 +171,7 @@ type = 'mcq'
 text = '''La relation de Heisenberg position–impulsion est :'''
 options = ['$\Delta x\,\Delta p \geq \hbar/2$', '$\Delta x\,\Delta p \geq \hbar$', '$\Delta x\,\Delta p = \hbar/2$', '$\Delta x\,\Delta p \leq \hbar/2$']
 answer = [1]
+explain = '''Cas particulier de la relation générale avec $[\hat X,\hat P] = i\hbar$ : $\frac12|i\hbar| = \hbar/2$.'''
 
 [[concept.question]]
 id = 'e'
@@ -167,6 +179,7 @@ type = 'mcq'
 text = '''Dans le cas général, $\Delta A\,\Delta B$ est supérieur ou égal à :'''
 options = ['$\frac12|\langle[\hat A,\hat B]\rangle|$', '$|\langle\hat A\hat B\rangle|$', '$\hbar/2$', '$0$ seulement']
 answer = [1]
+explain = '''Relation de Robertson. Avec $\hat X$ et $\hat P$, elle redonne $\hbar/2$.'''
 
 [[concept.question]]
 id = 'f'
@@ -174,6 +187,7 @@ type = 'mcq'
 text = '''$\langle\hat A\rangle$ se calcule par :'''
 options = ['$\langle\psi|\hat A|\psi\rangle$', '$\langle\psi|\psi\rangle$', '$\mathrm{Tr}\,\hat A$', '$|\langle\psi|\hat A\rangle|^2$']
 answer = [1]
+explain = '''On insère la décomposition $\sum_n |a_n\rangle a_n\langle a_n|$ : on retrouve $\sum_n a_n P(a_n)$.'''
 
 [[concept]]
 id = 'po-successives'
@@ -200,6 +214,7 @@ id = 'a'
 type = 'tf'
 text = '''Si $[\hat A,\hat B] = 0$, l'ordre des mesures de $\hat A$ et $\hat B$ ne change pas les probabilités.'''
 answer = true
+explain = '''Il existe une base propre commune. La mesure de l'un ne fait pas sortir de l'espace propre de l'autre.'''
 
 [[concept.question]]
 id = 'b'
@@ -214,6 +229,7 @@ id = 'c'
 type = 'tf'
 text = '''Changer une phase relative entre deux composantes peut changer des probabilités de mesure.'''
 answer = true
+explain = '''Exemple : $\frac{1}{\sqrt2}(|{+}\rangle \pm |{-}\rangle)$ donnent $S_x = +\hbar/2$ avec la probabilité 1 ou 0.'''
 
 [[concept.question]]
 id = 'd'
@@ -221,9 +237,11 @@ type = 'mcq'
 text = '''On mesure $\hat A$ et on obtient $a$. L'état $|a\rangle$ n'est pas un état propre de $\hat H$. Que se passe-t-il ensuite ?'''
 options = ['''L'état évolue : une nouvelle mesure de $\hat A$ plus tard peut donner autre chose.''', '''L'état reste $|a\rangle$ pour toujours.''', '''L'état devient un état propre de $\hat H$.''', '''La norme diminue.''']
 answer = [1]
+explain = '''Après la mesure, l'état évolue avec $\hat H$. Seul un état propre de $\hat H$ reste inchangé (à une phase près).'''
 
 [[concept.question]]
 id = 'e'
 type = 'tf'
 text = '''Si $[\hat A,\hat B] \neq 0$, mesurer $\hat B$ juste après $\hat A$ conserve toujours le résultat de $\hat A$.'''
 answer = false
+explain = '''Le résultat de $\hat B$ projette sur un vecteur propre de $\hat B$, qui n'est en général pas un vecteur propre de $\hat A$.'''

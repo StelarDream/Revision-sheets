@@ -34,6 +34,7 @@ type = 'mcq'
 text = '''Que vaut $\langle\lambda a|b\rangle$ ?'''
 options = ['$\lambda^*\langle a|b\rangle$', '$\lambda\langle a|b\rangle$', '$|\lambda|^2\langle a|b\rangle$', '$\langle a|b\rangle$']
 answer = [1]
+explain = '''Le produit scalaire est antilinéaire à gauche : le scalaire sort du bra conjugué.'''
 
 [[concept.question]]
 id = 'b'
@@ -54,12 +55,14 @@ id = 'd'
 type = 'tf'
 text = '''Quatre vecteurs d'un espace de dimension 2 peuvent former une famille libre.'''
 answer = false
+explain = '''En dimension $d$, une famille libre a au plus $d$ vecteurs. Quatre vecteurs en dimension 2 sont forcément liés.'''
 
 [[concept.question]]
 id = 'e'
 type = 'fill'
 text = '''$\sum_i |u_i\rangle\langle u_i| = \mathbb 1$ s'appelle la relation de ____.'''
 answer = ['fermeture']
+explain = '''Elle dit que la base est complète : on peut insérer $\sum_i |u_i\rangle\langle u_i|$ partout sans rien changer.'''
 
 [[concept.question]]
 id = 'f'
@@ -74,6 +77,7 @@ type = 'mcq'
 text = '''La composante $c_i$ de $|\psi\rangle$ sur $|u_i\rangle$ (base orthonormée) vaut :'''
 options = ['$\langle u_i|\psi\rangle$', '$\langle\psi|u_i\rangle$', '$|\langle u_i|\psi\rangle|^2$', '$\langle u_i|u_i\rangle$']
 answer = [1]
+explain = '''$|\psi\rangle = \sum_j c_j|u_j\rangle$. On projette sur $\langle u_i|$ et on utilise $\langle u_i|u_j\rangle = \delta_{ij}$.'''
 
 [[concept]]
 id = 'ma-hermitien'
@@ -120,6 +124,7 @@ id = 'a'
 type = 'tf'
 text = '''Les valeurs propres d'un opérateur hermitien sont réelles.'''
 answer = true
+explain = '''Si $\hat A\phi = a\phi$, alors $a^*(\phi,\phi) = (\hat A\phi,\phi) = (\phi,\hat A\phi) = a(\phi,\phi)$. Donc $a = a^*$.'''
 
 [[concept.question]]
 id = 'b'
@@ -127,6 +132,7 @@ type = 'mcq'
 text = '''Que vaut $(\hat A\hat B)^\dagger$ ?'''
 options = ['$\hat B^\dagger\hat A^\dagger$', '$\hat A^\dagger\hat B^\dagger$', '$\hat A\hat B$', '$\hat B\hat A$']
 answer = [1]
+explain = '''L'adjoint inverse l'ordre, comme la transposée d'un produit de matrices.'''
 
 [[concept.question]]
 id = 'c'
@@ -148,6 +154,7 @@ id = 'e'
 type = 'tf'
 text = '''$\hat H = \hat P^2/2m + V(\hat X)$ est hermitien si $V$ est réel.'''
 answer = true
+explain = '''$\hat P$ hermitien donne $\hat P^2$ hermitien. $V$ réel est un multiplicateur hermitien. Une somme d'hermitiens est hermitienne.'''
 
 [[concept.question]]
 id = 'f'
@@ -167,6 +174,7 @@ id = 'g'
 type = 'tf'
 text = '''Deux vecteurs propres d'un opérateur hermitien, de valeurs propres différentes, sont orthogonaux.'''
 answer = true
+explain = '''$(a_1 - a_2)(\phi_1,\phi_2) = 0$ avec $a_1 \neq a_2$ : le produit scalaire est nul.'''
 
 [[concept.question]]
 id = 'h'
@@ -174,6 +182,7 @@ type = 'mcq'
 text = '''Pourquoi peut-on oublier le terme de bord en intégrant par parties ?'''
 options = ['''Les fonctions de $L^2$ s'annulent à l'infini.''', '''Les fonctions sont réelles.''', '''L'opérateur est linéaire.''', '''Le potentiel est nul.''']
 answer = [1]
+explain = '''Une fonction de carré sommable doit tendre vers 0 à l'infini. Le produit $\phi_1^*\phi_2$ y est donc nul.'''
 
 [[concept]]
 id = 'ma-diag'
@@ -234,6 +243,7 @@ id = 'd'
 type = 'numeric'
 text = '''Pour $\Omega = \begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix}$, quelle est la dégénérescence de la valeur propre 2 ?'''
 answer = 2
+explain = '''Le sous-espace $\lambda = 2$ contient $(1,0,1)/\sqrt2$ et $(0,1,0)$ : il est de dimension 2.'''
 
 [[concept.question]]
 id = 'e'
@@ -241,12 +251,14 @@ type = 'mcq'
 text = '''Les valeurs propres d'une matrice $3\times3$ sont $\lambda_1, \lambda_2, \lambda_3$. Que vaut leur somme ?'''
 options = ['$\mathrm{Tr}\,M$', '$\det M$', '$0$', '$\mathrm{Tr}\,M^2$']
 answer = [1]
+explain = '''La trace ne change pas quand on diagonalise. Dans la base propre, elle vaut $\lambda_1 + \lambda_2 + \lambda_3$.'''
 
 [[concept.question]]
 id = 'f'
 type = 'tf'
 text = '''Si $[\hat A,\hat B] = 0$, on peut trouver une base de vecteurs propres communs à $\hat A$ et $\hat B$.'''
 answer = true
+explain = '''Dans chaque sous-espace propre de $\hat A$, on diagonalise $\hat B$. On obtient une base de vecteurs propres des deux.'''
 
 [[concept.question]]
 id = 'g'
@@ -295,24 +307,28 @@ type = 'mcq'
 text = '''La colonne $n$ de la matrice de $\hat A$ contient :'''
 options = ['''les composantes de $\hat A|e_n\rangle$''', '''les composantes de $\langle e_n|\hat A$''', '''les valeurs propres de $\hat A$''', '''$\langle e_n|e_n\rangle$''']
 answer = [1]
+explain = '''$A_{mn} = \langle e_m|\hat A|e_n\rangle$ : à $n$ fixé, la colonne donne les composantes de $\hat A|e_n\rangle$.'''
 
 [[concept.question]]
 id = 'b'
 type = 'numeric'
 text = '''$\hat A|e_1\rangle = 2|e_1\rangle + 3|e_2\rangle$ et $\hat A|e_2\rangle = |e_2\rangle$. Que vaut $A_{21} = \langle e_2|\hat A|e_1\rangle$ ?'''
 answer = 3
+explain = '''$\langle e_2|\hat A|e_1\rangle$ est la composante de $\hat A|e_1\rangle$ sur $|e_2\rangle$ : 3.'''
 
 [[concept.question]]
 id = 'c'
 type = 'tf'
 text = '''Un changement de base unitaire peut modifier la trace d'un opérateur.'''
 answer = false
+explain = '''$\mathrm{Tr}(\hat U\hat A\hat U^\dagger) = \mathrm{Tr}(\hat A\hat U^\dagger\hat U) = \mathrm{Tr}\,\hat A$.'''
 
 [[concept.question]]
 id = 'd'
 type = 'tf'
 text = '''Un opérateur qui a une valeur propre nulle est inversible.'''
 answer = false
+explain = '''Si $\hat A|v\rangle = 0$ avec $|v\rangle \neq 0$, on ne peut pas retrouver $|v\rangle$ : pas d'inverse.'''
 
 [[concept.question]]
 id = 'e'
@@ -320,6 +336,7 @@ type = 'mcq'
 text = '''Un opérateur $\hat U$ est unitaire si :'''
 options = ['$\hat U^\dagger\hat U = \mathbb 1$', '$\hat U^\dagger = \hat U$', '$\hat U^2 = \mathbb 1$', '$\det\hat U = 0$']
 answer = [1]
+explain = '''Unitaire : $\hat U^{-1} = \hat U^\dagger$. Il conserve les produits scalaires.'''
 
 [[concept.question]]
 id = 'f'
@@ -327,6 +344,7 @@ type = 'mcq'
 text = '''Trois vecteurs d'un espace de dimension 3 forment une base si :'''
 options = ['''le déterminant de leurs composantes est non nul''', '''ils sont normés''', '''leur somme est non nulle''', '''la trace est non nulle''']
 answer = [1]
+explain = '''Déterminant non nul : les colonnes sont indépendantes, donc elles forment une base.'''
 
 [[concept]]
 id = 'ma-position'
@@ -359,6 +377,7 @@ type = 'mcq'
 text = '''Que vaut $[\hat X,\hat P]$ ?'''
 options = ['$i\hbar$', '$-i\hbar$', '$0$', '$\hbar$']
 answer = [1]
+explain = '''Appliqué à $f$ : $-i\hbar xf' + i\hbar(f + xf') = i\hbar f$.'''
 
 [[concept.question]]
 id = 'b'
@@ -366,6 +385,7 @@ type = 'mcq'
 text = '''Les fonctions propres de $\hat P = -i\hbar\,d/dx$ sont :'''
 options = ['$e^{ipx/\hbar}$', '$\delta(x - x_0)$', '$\sin(px/\hbar)$', '$e^{-x^2}$']
 answer = [1]
+explain = '''$-i\hbar\varphi' = p\varphi$ donne $\varphi = e^{ipx/\hbar}$, pour tout $p$ réel.'''
 
 [[concept.question]]
 id = 'c'
@@ -396,6 +416,7 @@ type = 'mcq'
 text = '''Les états propres de $\hat X$ sont :'''
 options = ['$\delta(x - x_0)$', '$e^{ikx}$', '$x$', '$e^{-x^2/2}$']
 answer = [1]
+explain = '''$x\,\delta(x - x_0) = x_0\,\delta(x - x_0)$ : la valeur propre est $x_0$.'''
 
 [[concept]]
 id = 'ma-fourier'
@@ -436,6 +457,7 @@ type = 'mcq'
 text = '''Dans l'espace des $k$, l'opérateur position s'écrit :'''
 options = ['$i\,\partial/\partial k$', '$-i\,\partial/\partial k$', '$\hbar k$', '$k$']
 answer = [1]
+explain = '''On écrit $x\,e^{ikx} = -i\,\partial_k e^{ikx}$ et on intègre par parties : le signe change, il reste $+i\,\partial_k$.'''
 
 [[concept.question]]
 id = 'b'
@@ -443,12 +465,14 @@ type = 'mcq'
 text = '''Dans l'espace des $k$, l'opérateur impulsion s'écrit :'''
 options = ['''la multiplication par $\hbar k$''', '$-i\hbar\,\partial/\partial k$', '$i\,\partial/\partial k$', '''la multiplication par $k^2$''']
 answer = [1]
+explain = '''Dériver $e^{ikx}$ en $x$ donne $ik$. Donc $-i\hbar\,\partial_x$ devient $\hbar k$.'''
 
 [[concept.question]]
 id = 'c'
 type = 'tf'
 text = '''La transformée de Fourier conserve le produit scalaire.'''
 answer = true
+explain = '''C'est Parseval. La démonstration utilise $\frac{1}{2\pi}\int e^{ik(x-x')}dk = \delta(x - x')$.'''
 
 [[concept.question]]
 id = 'd'
@@ -456,12 +480,14 @@ type = 'mcq'
 text = '''Quelle représentation de $\delta(x)$ sert à démontrer Parseval ?'''
 options = ['$\frac{1}{2\pi}\int e^{iqx}dq$', '$\int e^{iqx}dq$', '$\frac{1}{\sqrt{2\pi}}\int e^{-q^2x}dq$', '$\lim e^{-x^2}$']
 answer = [1]
+explain = '''Le facteur $\frac{1}{2\pi}$ vient des deux facteurs $\frac{1}{\sqrt{2\pi}}$ de la transformée et de son inverse.'''
 
 [[concept.question]]
 id = 'e'
 type = 'tf'
 text = '''Une fonction très étroite en $x$ a une transformée de Fourier très large en $k$.'''
 answer = true
+explain = '''Une gaussienne de largeur $\sigma$ en $x$ donne une gaussienne de largeur $1/\sigma$ en $k$.'''
 
 [[concept.question]]
 id = 'f'
@@ -501,12 +527,14 @@ options = [
   '$\mathbb 1 - i\hat\Delta t/\hbar$',
 ]
 answer = [1]
+explain = '''On développe la série. Les puissances paires de $\hat\Delta$ donnent $\varepsilon_0^{2n}$, les impaires $\varepsilon_0^{2n}\hat\Delta$. On reconnaît cos et sin.'''
 
 [[concept.question]]
 id = 'b'
 type = 'tf'
 text = '''Pour que $\hat\Delta^2 \propto \mathbb 1$, il faut d'abord retirer la partie proportionnelle à l'identité (trace nulle).'''
 answer = true
+explain = '''Le théorème de Cayley-Hamilton donne $\hat\Delta^2 - (\mathrm{Tr}\,\hat\Delta)\hat\Delta + \det\hat\Delta = 0$. Avec trace nulle, $\hat\Delta^2 = -\det\hat\Delta\,\mathbb 1$.'''
 
 [[concept.question]]
 id = 'c'
@@ -521,6 +549,7 @@ id = 'd'
 type = 'tf'
 text = '''Si $\hat H$ est hermitien, $e^{-i\hat Ht/\hbar}$ est unitaire.'''
 answer = true
+explain = '''$(e^{-i\hat Ht/\hbar})^\dagger = e^{+i\hat Ht/\hbar}$, qui est l'inverse. La norme est conservée.'''
 
 [[concept.question]]
 id = 'e'
@@ -528,6 +557,7 @@ type = 'mcq'
 text = '''Dans la base propre de $\hat A$, $f(\hat A)$ s'écrit :'''
 options = ['$\sum_n f(a_n)|a_n\rangle\langle a_n|$', '$f(\sum_n a_n)$', '$\sum_n a_n|f(a_n)\rangle$', '$f(\mathrm{Tr}\,\hat A)$']
 answer = [1]
+explain = '''Chaque vecteur propre $|a_n\rangle$ est multiplié par $f(a_n)$.'''
 
 [[concept.question]]
 id = 'f'
@@ -535,6 +565,7 @@ type = 'mcq'
 text = '''Si $\varepsilon_0$ est imaginaire pur, la formule utilise :'''
 options = ['cosh et sinh', 'cos et sin', 'seulement des exponentielles décroissantes', 'des polynômes']
 answer = [1]
+explain = '''$\cos(ix) = \cosh x$ et $\sin(ix) = i\sinh x$.'''
 
 [[concept]]
 id = 'ma-tensoriel'
@@ -559,12 +590,14 @@ id = 'a'
 type = 'numeric'
 text = '''Dimension de $\mathcal H_1\otimes\mathcal H_2$ si $\dim\mathcal H_1 = 2$ et $\dim\mathcal H_2 = 3$ ?'''
 answer = 6
+explain = '''Base $|i\rangle\otimes|j\rangle$ : $2\times3 = 6$ vecteurs.'''
 
 [[concept.question]]
 id = 'b'
 type = 'tf'
 text = '''$\hat A\otimes\mathbb 1$ et $\mathbb 1\otimes\hat B$ commutent toujours.'''
 answer = true
+explain = '''Ils agissent sur des facteurs différents. Les deux produits donnent $\hat A\otimes\hat B$.'''
 
 [[concept.question]]
 id = 'c'
@@ -577,6 +610,7 @@ options = [
   '$\frac12(|a\rangle + |b\rangle)(|A\rangle + |B\rangle)$',
 ]
 answer = [1]
+explain = '''On ne peut pas l'écrire comme un produit $(\cdots)\otimes(\cdots)$. Les trois autres se factorisent.'''
 
 [[concept.question]]
 id = 'd'
@@ -584,6 +618,7 @@ type = 'mcq'
 text = '''Que donne $(\sigma_z\otimes\mathbb 1)\,|{\downarrow}\rangle\otimes|\varphi\rangle$ ?'''
 options = ['$-|{\downarrow}\rangle\otimes|\varphi\rangle$', '$|{\downarrow}\rangle\otimes|\varphi\rangle$', '$|{\uparrow}\rangle\otimes|\varphi\rangle$', '$0$']
 answer = [1]
+explain = '''$\sigma_z|{\downarrow}\rangle = -|{\downarrow}\rangle$ et $\mathbb 1$ laisse $|\varphi\rangle$ tel quel.'''
 
 [[concept.question]]
 id = 'e'
@@ -591,3 +626,4 @@ type = 'mcq'
 text = '''Une base de $\mathcal H_1\otimes\mathcal H_2$ est :'''
 options = ['$\{|i\rangle\otimes|j\rangle\}$', '$\{|i\rangle\}\cup\{|j\rangle\}$', '$\{|i\rangle + |j\rangle\}$', '$\{|i\rangle\langle j|\}$']
 answer = [1]
+explain = '''On prend tous les produits d'un vecteur de chaque base : $d_1 d_2$ vecteurs.'''

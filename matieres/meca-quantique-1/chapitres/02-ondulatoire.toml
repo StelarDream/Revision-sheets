@@ -43,6 +43,7 @@ id = 'c'
 type = 'fill'
 text = '''$|\psi|^2$ est une densité de ____ de présence.'''
 answer = ['probabilité', 'probabilite']
+explain = '''Interprétation de Born : $|\psi|^2\,d^3r$ est la probabilité de trouver la particule dans $d^3r$.'''
 
 [[concept.question]]
 id = 'd'
@@ -89,12 +90,14 @@ type = 'mcq'
 text = '''Un état stationnaire d'énergie $E$ dépend du temps par le facteur :'''
 options = ['$e^{-iEt/\hbar}$', '$e^{+iEt/\hbar}$', '$e^{-Et/\hbar}$', '$\cos(Et/\hbar)$']
 answer = [1]
+explain = '''On sépare $\psi = \varphi(\mathbf r)\,T(t)$. L'équation $i\hbar T' = ET$ donne $T = e^{-iEt/\hbar}$.'''
 
 [[concept.question]]
 id = 'b'
 type = 'tf'
 text = '''Pour un état stationnaire, la densité de probabilité $|\psi|^2$ ne dépend pas du temps.'''
 answer = true
+explain = '''$|e^{-iEt/\hbar}|^2 = 1$ car $E$ est réelle. Donc $|\psi|^2 = |\varphi|^2$.'''
 
 [[concept.question]]
 id = 'c'
@@ -124,6 +127,7 @@ type = 'mcq'
 text = '''Quelle est la solution générale si $V$ ne dépend pas du temps ?'''
 options = ['$\sum_n c_n\varphi_n e^{-iE_nt/\hbar}$', '$\sum_n c_n e^{-iE_nt/\hbar}\varphi_n^2$', '$\prod_n \varphi_n e^{-iE_nt/\hbar}$', '$\varphi_1 e^{-iE_1t/\hbar}$ seulement']
 answer = [1]
+explain = '''L'équation est linéaire. Chaque état stationnaire garde sa propre phase $e^{-iE_nt/\hbar}$.'''
 
 [[concept]]
 id = 'ond-courant'
@@ -180,6 +184,7 @@ type = 'mcq'
 text = '''Quelle condition faut-il pour avoir $\partial_t\rho + \nabla\cdot\mathbf j = 0$ ?'''
 options = ['$V$ réel', '$V = 0$', '$\psi$ réelle', '$V$ pair']
 answer = [1]
+explain = '''Si $V$ est réel, les termes $V\psi^*\psi$ se compensent quand on soustrait l'équation conjuguée. Sinon, il reste un terme source ou puits.'''
 
 [[concept.question]]
 id = 'd'
@@ -202,6 +207,7 @@ type = 'mcq'
 text = '''La probabilité dans un volume $\Omega$ diminue quand :'''
 options = ['''le flux de $\mathbf j$ sortant du bord est positif''', '''$\rho$ est réelle''', '''$\mathbf j$ est nul sur le bord''', '''$V$ est réel''']
 answer = [1]
+explain = '''Intégrer la continuité sur $\Omega$ : $\frac{d}{dt}\int_\Omega\rho = -\oint \mathbf j\cdot d\mathbf S$. Un flux sortant positif fait baisser la probabilité.'''
 
 [[concept]]
 id = 'ond-norme'
@@ -232,6 +238,7 @@ type = 'mcq'
 text = '''Pourquoi la norme de $\psi$ reste-t-elle égale à 1 au cours du temps ?'''
 options = ['''Le flux du courant à l'infini est nul.''', '''$\psi$ est toujours réelle.''', '''$V$ est nul à l'infini.''', '''On renormalise à la main.''']
 answer = [1]
+explain = '''On intègre la continuité sur tout l'espace. $\psi$ s'annule à l'infini, donc le flux à travers la « surface à l'infini » est nul.'''
 
 [[concept.question]]
 id = 'c'
@@ -253,6 +260,7 @@ id = 'e'
 type = 'fill'
 text = '''Un état physique bien localisé, superposition d'ondes planes, s'appelle un ____ d'ondes.'''
 answer = ['paquet']
+explain = '''Un paquet d'ondes est une superposition d'ondes planes. Il est localisé et normalisable.'''
 
 [[concept]]
 id = 'ond-paquet'
@@ -307,6 +315,7 @@ type = 'mcq'
 text = '''À quelle vitesse se déplace le centre du paquet ?'''
 options = ['$\hbar k_0/m$', '$\hbar k_0/2m$', '$\hbar k_0^2/2m$', '$\hbar\alpha/m$']
 answer = [1]
+explain = '''C'est la vitesse de groupe $d\omega/dk$ en $k_0$ : $\hbar k_0/m$. La moitié, $\hbar k_0/2m$, est la vitesse de phase.'''
 
 [[concept.question]]
 id = 'c'
@@ -338,6 +347,7 @@ type = 'mcq'
 text = '''Que vaut $\int e^{-(Ax^2+Bx+C)}dx$ sur $\mathbb R$ ($\mathrm{Re}\,A>0$) ?'''
 options = ['$\sqrt{\pi/A}\;e^{B^2/4A - C}$', '$\sqrt{\pi A}\;e^{B^2/4A - C}$', '$\sqrt{\pi/A}\;e^{-B^2/4A + C}$', '$\pi/A\;e^{B^2/2A}$']
 answer = [1]
+explain = '''On complète le carré dans l'exposant. Le signe $+B^2/4A$ vient de là. La condition $\mathrm{Re}\,A > 0$ assure la convergence.'''
 
 [[concept.question]]
 id = 'g'

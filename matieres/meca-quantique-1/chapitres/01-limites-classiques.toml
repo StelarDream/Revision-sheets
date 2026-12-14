@@ -62,6 +62,7 @@ type = 'mcq'
 text = '''Pour Rutherford, la section efficace différentielle varie comme :'''
 options = ['$1/\sin^4(\theta/2)$', '$\sin^2\theta$', '$1/\theta$', 'une constante']
 answer = [1]
+explain = '''Calcul exact de Rutherford. La section efficace diverge aux petits angles, car on y néglige l'écrantage par les électrons.'''
 
 [[concept.question]]
 id = 'e'
@@ -69,6 +70,7 @@ type = 'mcq'
 text = '''Avec $\theta \approx 2Ze^2/(bE_\alpha)$, si le paramètre d'impact $b$ est divisé par 2, l'angle :'''
 options = ['double', 'est divisé par 2', 'ne change pas', 'est multiplié par 4']
 answer = [1]
+explain = '''$\theta$ est inversement proportionnel à $b$. Diviser $b$ par 2 double l'angle.'''
 
 [[concept]]
 id = 'cl-crise'
@@ -124,6 +126,7 @@ type = 'mcq'
 text = '''En combien de temps un électron classique tomberait-il sur le noyau ?'''
 options = ['Entre la ns et la ps', 'Environ une seconde', 'Environ un an', 'Jamais']
 answer = [1]
+explain = '''Le rayonnement d'une charge accélérée est très rapide à l'échelle atomique : l'électron s'écraserait en une ns ou une ps.'''
 
 [[concept.question]]
 id = 'e'

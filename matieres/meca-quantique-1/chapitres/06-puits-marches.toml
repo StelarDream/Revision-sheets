@@ -26,12 +26,14 @@ type = 'mcq'
 text = '''Dans une région où $E < V$, la solution est de la forme :'''
 options = ['$e^{\pm\kappa x}$', '$e^{\pm ikx}$', '$x^n$', '$\delta(x)$']
 answer = [1]
+explain = '''$\varphi'' = \kappa^2\varphi$ avec $\kappa^2 > 0$ : exponentielles réelles.'''
 
 [[concept.question]]
 id = 'b'
 type = 'tf'
 text = '''À une marche de potentiel finie, $\varphi$ et $\varphi'$ sont continues.'''
 answer = true
+explain = '''On intègre l'équation sur un petit intervalle autour du saut : le saut de $\varphi'$ est proportionnel à $\int V\varphi$, qui tend vers 0.'''
 
 [[concept.question]]
 id = 'c'
@@ -46,6 +48,7 @@ type = 'mcq'
 text = '''Si la masse effective change à une interface, quelle quantité est continue (avec $\varphi$) ?'''
 options = ['''$\varphi'/m$''', '''$\varphi'$''', '''$m\varphi'$''', '''$\varphi''$''']
 answer = [1]
+explain = '''On intègre $\frac{1}{m}\varphi'$ dans l'équation : c'est le terme qui ne doit pas sauter (partiel 2019).'''
 
 [[concept.question]]
 id = 'e'
@@ -53,12 +56,14 @@ type = 'mcq'
 text = '''Pourquoi chercher des solutions paires et impaires pour un potentiel pair ?'''
 options = ['$\hat H$ commute avec la parité.', 'Toutes les solutions sont paires.', '''L'énergie est toujours nulle.''', '''$\varphi'$ est discontinue.''']
 answer = [1]
+explain = '''Si $[\hat H,\hat\Pi] = 0$, on peut choisir des états propres communs, donc pairs ou impairs.'''
 
 [[concept.question]]
 id = 'f'
 type = 'tf'
 text = '''Pour un état lié, on garde l'exponentielle qui diverge à l'infini.'''
 answer = false
+explain = '''Une exponentielle croissante n'est pas normalisable.'''
 
 [[concept]]
 id = 'pu-infini'
@@ -89,6 +94,7 @@ id = 'a'
 type = 'numeric'
 text = '''Puits infini. Que vaut $E_2/E_1$ ?'''
 answer = 4
+explain = '''$E_n \propto n^2$ : $E_2/E_1 = 4$.'''
 
 [[concept.question]]
 id = 'b'
@@ -96,12 +102,14 @@ type = 'numeric'
 text = '''Puits infini de largeur $L$. Que vaut $\langle x\rangle/L$ dans n'importe quel état $\varphi_n$ ?'''
 answer = 0.5
 tolerance = 0.001
+explain = '''$|\varphi_n|^2$ est symétrique autour de $L/2$.'''
 
 [[concept.question]]
 id = 'c'
 type = 'numeric'
 text = '''Puits infini, $n = 1$. Que vaut $\Delta p$, en unités de $\pi\hbar/L$ ?'''
 answer = 1
+explain = '''$\langle p^2\rangle = 2mE_1 = (\pi\hbar/L)^2$ et $\langle p\rangle = 0$.'''
 
 [[concept.question]]
 id = 'd'
@@ -110,12 +118,14 @@ text = '''Puits infini, $n = 1$. Que vaut $\Delta x\,\Delta p$, en unités de $\
 answer = 0.568
 tolerance = 0.01
 explain = '''$\pi\sqrt{1/12 - 1/(2\pi^2)} \approx 0{,}568$.'''
+hint = '''Prends $\Delta x$ de la fiche avec $n = 1$, puis multiplie par $\Delta p = \pi\hbar/L$.'''
 
 [[concept.question]]
 id = 'e'
 type = 'tf'
 text = '''Dans un puits infini, la particule peut avoir une énergie nulle.'''
 answer = false
+explain = '''$n = 0$ donnerait $\varphi = 0$ : ce n'est pas un état. Le minimum est $E_1 > 0$.'''
 
 [[concept.question]]
 id = 'f'
@@ -123,6 +133,7 @@ type = 'mcq'
 text = '''Pourquoi $\langle p\rangle = 0$ dans un état $\varphi_n$ du puits infini ?'''
 options = ['$\varphi_n$ est réelle.', '$E_n$ est positive.', '$\varphi_n$ est paire.', '''Le puits est infini.''']
 answer = [1]
+explain = '''Pour une fonction réelle, $\langle p\rangle = -i\hbar\int\varphi\varphi'\,dx = -\frac{i\hbar}{2}[\varphi^2] = 0$.'''
 
 [[concept.question]]
 id = 'g'
@@ -130,6 +141,7 @@ type = 'mcq'
 text = '''Quand la largeur $L$ du puits tend vers l'infini, $E_1$ :'''
 options = ['tend vers 0', '''tend vers l'infini''', 'ne change pas', 'devient négative']
 answer = [1]
+explain = '''$E_1 \propto 1/L^2$ : sans confinement, plus d'énergie minimale.'''
 
 [[concept]]
 id = 'pu-fini'
@@ -175,12 +187,14 @@ type = 'mcq'
 text = '''Condition de quantification des états pairs du puits fini :'''
 options = ['$q\tan(qa) = k$', '$q\cot(qa) = -k$', '$\tan(qa) = q/k$', '$qa = n\pi$']
 answer = [1]
+explain = '''Dérivée logarithmique en $x = a$ : $-q\tan(qa)$ dedans, $-k$ dehors.'''
 
 [[concept.question]]
 id = 'b'
 type = 'tf'
 text = '''Un puits fini symétrique à une dimension a toujours au moins un état lié.'''
 answer = true
+explain = '''La première branche paire de $\tan$ commence en $qa = 0$ : elle coupe toujours le cercle.'''
 
 [[concept.question]]
 id = 'c'
@@ -188,6 +202,7 @@ type = 'numeric'
 text = '''Puits fini avec $q_0a = 5$. Combien d'états liés ?'''
 answer = 4
 explain = '''$\lfloor 10/\pi\rfloor + 1 = 3 + 1$.'''
+hint = '''Compte les multiples de $\pi/2$ plus petits que $q_0a$.'''
 
 [[concept.question]]
 id = 'd'
@@ -202,6 +217,7 @@ type = 'numeric'
 text = '''Deutéron : valeur minimale de $q_0a$ pour un état lié, en unités de $\pi$ ?'''
 answer = 0.5
 tolerance = 0.001
+explain = '''La première branche impaire ($\cot$) commence en $qa = \pi/2$.'''
 
 [[concept.question]]
 id = 'f'
@@ -209,6 +225,7 @@ type = 'mcq'
 text = '''Pourquoi utilise-t-on la dérivée logarithmique $\varphi'/\varphi$ ?'''
 options = ['''Elle élimine les constantes inconnues.''', '''Elle rend $\varphi$ réelle.''', '''Elle donne directement l'énergie.''', '''Elle rend le potentiel pair.''']
 answer = [1]
+explain = '''$\varphi'/\varphi$ ne dépend pas de la constante multiplicative. Une seule équation reste.'''
 
 [[concept.question]]
 id = 'g'
@@ -216,6 +233,7 @@ type = 'mcq'
 text = '''Le deutéron correspond à quels états du puits fini ?'''
 options = ['Les impairs', 'Les pairs', 'Tous', 'Aucun']
 answer = [1]
+explain = '''$u(0) = 0$ ne garde que les solutions en $\sin(qr)$, comme les états impairs du puits symétrique.'''
 
 [[concept]]
 id = 'pu-marche'
@@ -245,6 +263,8 @@ type = 'numeric'
 text = '''Marche avec $E = \tfrac43 V_0$, donc $k_2 = k_1/2$. Que vaut $R$ ?'''
 answer = 0.111
 tolerance = 0.005
+hint = '''$R = \left(\frac{k_1 - k_2}{k_1 + k_2}\right)^2$ avec $k_2 = k_1/2$.'''
+explain = '''$R = \left(\frac{1 - 1/2}{1 + 1/2}\right)^2 = \frac19$.'''
 
 [[concept.question]]
 id = 'b'
@@ -267,12 +287,14 @@ type = 'mcq'
 text = '''Pourquoi $T$ contient-il le facteur $k_2/k_1$ ?'''
 options = ['''$T$ est un rapport de courants, et le courant contient la vitesse.''', '''Pour que $T < 1$.''', '''À cause de la normalisation.''', '''Parce que $V_0 > 0$.''']
 answer = [1]
+explain = '''$j = \frac{\hbar k}{m}|A|^2$ : le courant transmis contient $k_2$, l'incident $k_1$.'''
 
 [[concept.question]]
 id = 'e'
 type = 'tf'
 text = '''Pour $E > V_0$, une particule classique serait toujours transmise.'''
 answer = true
+explain = '''Classiquement, une particule avec $E > V_0$ passe toujours, avec moins de vitesse.'''
 
 [[concept.question]]
 id = 'f'
@@ -307,6 +329,7 @@ id = 'a'
 type = 'tf'
 text = '''Pour $E < V_0$, une particule quantique peut traverser une barrière de largeur finie.'''
 answer = true
+explain = '''C'est l'effet tunnel : $T > 0$ dès que la barrière a une largeur finie.'''
 
 [[concept.question]]
 id = 'b'
@@ -314,6 +337,7 @@ type = 'mcq'
 text = '''Pour une barrière épaisse, $T$ dépend de la largeur $a$ comme :'''
 options = ['$e^{-2\kappa a}$', '$1/a^2$', '$e^{-\kappa a/2}$', '$\cos(\kappa a)$']
 answer = [1]
+explain = '''Pour $\kappa a \gg 1$, $\sinh^2(\kappa a) \approx e^{2\kappa a}/4$.'''
 
 [[concept.question]]
 id = 'c'
@@ -322,6 +346,7 @@ text = '''Barrière épaisse. $\kappa a$ passe de 2 à 3. Par combien $T$ est-il
 answer = 0.135
 tolerance = 0.005
 explain = '''$e^{-2\times3}/e^{-2\times2} = e^{-2}$.'''
+hint = '''$T \propto e^{-2\kappa a}$. Fais le rapport des deux valeurs.'''
 
 [[concept.question]]
 id = 'd'
@@ -329,12 +354,14 @@ type = 'mcq'
 text = '''Quelle fonction apparaît dans la formule exacte de $T$ pour $E < V_0$ ?'''
 options = ['$\sinh^2(\kappa a)$', '$\sin^2(\kappa a)$', '$\cosh(\kappa a)$ seul', '$e^{+\kappa a}$']
 answer = [1]
+explain = '''Pour $E < V_0$, le nombre d'onde dans la barrière est imaginaire : $k \to i\kappa$, et $\sin$ devient $\sinh$.'''
 
 [[concept.question]]
 id = 'e'
 type = 'tf'
 text = '''Si on augmente $V_0 - E$, l'effet tunnel devient plus probable.'''
 answer = false
+explain = '''$\kappa = \sqrt{2m(V_0 - E)}/\hbar$ augmente, et $T \propto e^{-2\kappa a}$ diminue.'''
 
 [[concept]]
 id = 'pu-periodique'
@@ -366,6 +393,7 @@ type = 'mcq'
 text = '''Avec des conditions périodiques sur une longueur $L$, les $k$ permis sont :'''
 options = ['$2\pi n/L$', '$n\pi/L$', '$\pi/L$ seulement', '''tous les réels''']
 answer = [1]
+explain = '''$e^{ik(x+L)} = e^{ikx}$ impose $kL = 2\pi n$.'''
 
 [[concept.question]]
 id = 'b'
@@ -379,6 +407,7 @@ id = 'c'
 type = 'tf'
 text = '''Sur un anneau traversé par un flux $\Phi$, le spectre est périodique en $\Phi$.'''
 answer = true
+explain = '''$E_l$ dépend de $l - \Phi/\Phi_0$. Ajouter $\Phi_0$ revient à décaler $l$ de 1.'''
 
 [[concept.question]]
 id = 'd'
@@ -386,6 +415,7 @@ type = 'mcq'
 text = '''Que vaut le quantum de flux $\Phi_0$ ?'''
 options = ['$h/e$', '$e/h$', '$\hbar/2e$', '$2\pi e$']
 answer = [1]
+explain = '''$\Phi_0 = 2\pi\hbar/e = h/e$.'''
 
 [[concept.question]]
 id = 'e'
@@ -393,6 +423,7 @@ type = 'mcq'
 text = '''Dans la boîte périodique, la densité de probabilité de $\psi_\mathbf k$ vaut :'''
 options = ['$1/L^3$', '$L^3$', '$\hbar k/m$', '''Elle dépend de $\mathbf r$.''']
 answer = [1]
+explain = '''$|L^{-3/2}e^{i\mathbf k\cdot\mathbf r}|^2 = 1/L^3$ partout.'''
 
 [[concept.question]]
 id = 'f'
@@ -400,3 +431,4 @@ type = 'mcq'
 text = '''Un potentiel $V$ couple $\mathbf k$ et $\mathbf k'$ par :'''
 options = ['''la transformée de Fourier de $V$ en $\mathbf k - \mathbf k'$''', '''la valeur de $V$ en $\mathbf r = 0$''', '''la moyenne de $V$''', '''la dérivée de $V$''']
 answer = [1]
+explain = '''$\langle\mathbf k|V|\mathbf k'\rangle = L^{-3}\int e^{-i(\mathbf k - \mathbf k')\cdot\mathbf r}V\,d^3r$.'''

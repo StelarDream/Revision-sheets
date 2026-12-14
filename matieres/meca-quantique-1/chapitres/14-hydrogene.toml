@@ -25,6 +25,7 @@ id = 'a'
 type = 'tf'
 text = '''Pour une force centrale, le moment cinétique est conservé.'''
 answer = true
+explain = '''Une force centrale a un moment nul par rapport au centre.'''
 
 [[concept.question]]
 id = 'b'
@@ -32,6 +33,7 @@ type = 'mcq'
 text = '''Un état lié correspond à :'''
 options = ['$E < 0$', '$E = 0$', '$E > 0$', '$E = V_\text{eff}(0)$']
 answer = [1]
+explain = '''$E < 0$ : l'électron ne peut pas partir à l'infini, où $V_\text{eff} \to 0$.'''
 
 [[concept.question]]
 id = 'c'
@@ -39,6 +41,7 @@ type = 'mcq'
 text = '''La masse réduite vaut :'''
 options = ['$\mu = m\,m_p/(m + m_p)$', '$\mu = m + m_p$', '$\mu = m_p/m$', '$\mu = \sqrt{m\,m_p}$']
 answer = [1]
+explain = '''Elle vaut presque $m$ car $m_p \approx 1836\,m$.'''
 
 [[concept.question]]
 id = 'd'
@@ -46,6 +49,7 @@ type = 'mcq'
 text = '''Le potentiel effectif est :'''
 options = ['$|\mathbf L|^2/2mr^2 - e^2/r$', '$-e^2/r$', '$|\mathbf L|^2/2mr^2$', '$-e^2/r^2$']
 answer = [1]
+explain = '''Terme centrifuge plus potentiel coulombien.'''
 
 [[concept]]
 id = 'hy-radial'
@@ -70,12 +74,14 @@ type = 'mcq'
 text = '''Comment écrit-on $\psi_{n\ell m}$ ?'''
 options = ['$\frac{\chi_{n\ell}(r)}{r}Y_\ell^m(\theta,\varphi)$', '$\chi_{n\ell}(r)\,r\,Y_\ell^m$', '$R(r)\,e^{im\theta}$', '$\chi(r)\sin\theta$']
 answer = [1]
+explain = '''Le facteur $1/r$ transforme l'équation radiale en une équation à une dimension pour $\chi$.'''
 
 [[concept.question]]
 id = 'b'
 type = 'tf'
 text = '''Pour $\ell = 0$, le potentiel effectif n'a pas de terme centrifuge.'''
 answer = true
+explain = '''$\ell(\ell + 1) = 0$ pour $\ell = 0$.'''
 
 [[concept.question]]
 id = 'c'
@@ -83,6 +89,7 @@ type = 'numeric'
 text = '''Rayon de Bohr, en ångströms ?'''
 answer = 0.53
 tolerance = 0.01
+explain = '''$a_0 \approx 0{,}529$ Å.'''
 
 [[concept.question]]
 id = 'd'
@@ -90,6 +97,7 @@ type = 'mcq'
 text = '''Quelle condition impose-t-on à $\chi$ en $r = 0$ ?'''
 options = ['$\chi(0) = 0$', '$\chi(0) = 1$', '''$\chi'(0) = 0$''', 'Aucune']
 answer = [1]
+explain = '''Sinon $\psi = \chi/r$ divergerait comme $1/r$ en $r = 0$.'''
 
 [[concept.question]]
 id = 'e'
@@ -97,6 +105,7 @@ type = 'mcq'
 text = '''Le rayon de Bohr vaut :'''
 options = ['$\hbar^2/me^2$', '$e^2/\hbar^2$', '$\hbar/me$', '$me^2/\hbar^2$']
 answer = [1]
+explain = '''Seule combinaison de $\hbar$, $m$ et $e^2$ qui a la dimension d'une longueur.'''
 
 [[concept]]
 id = 'hy-niveaux'
@@ -123,12 +132,14 @@ type = 'numeric'
 text = '''Énergie du niveau $n = 2$ de l'hydrogène, en eV ?'''
 answer = -3.4
 tolerance = 0.05
+explain = '''$-13{,}6/4 = -3{,}4$ eV.'''
 
 [[concept.question]]
 id = 'b'
 type = 'numeric'
 text = '''Dégénérescence du niveau $n = 3$, sans le spin ?'''
 answer = 9
+explain = '''$\sum_{\ell=0}^{2}(2\ell + 1) = 1 + 3 + 5 = 9 = n^2$.'''
 
 [[concept.question]]
 id = 'c'
@@ -136,6 +147,8 @@ type = 'numeric'
 text = '''Énergie du fondamental de l'ion $\mathrm{He}^+$ ($Z = 2$), en eV ?'''
 answer = -54.4
 tolerance = 0.2
+hint = '''$E_n = -13{,}6\ \text{eV}\times Z^2/n^2$.'''
+explain = '''$-13{,}6\times\frac{2^2}{1^2}$.'''
 
 [[concept.question]]
 id = 'd'
@@ -143,18 +156,21 @@ type = 'numeric'
 text = '''Énergie du photon émis lors de la transition $2 \to 1$ dans l'hydrogène, en eV ?'''
 answer = 10.2
 tolerance = 0.05
+explain = '''$13{,}6\left(1 - \tfrac14\right) = 10{,}2$ eV.'''
 
 [[concept.question]]
 id = 'e'
 type = 'tf'
 text = '''Dans l'atome d'hydrogène (sans spin), l'énergie dépend de $\ell$.'''
 answer = false
+explain = '''Elle ne dépend que de $n$ : c'est une dégénérescence propre au potentiel en $1/r$.'''
 
 [[concept.question]]
 id = 'f'
 type = 'numeric'
 text = '''Valeur maximale de $\ell$ pour $n = 4$ ?'''
 answer = 3
+explain = '''$\ell$ va de $0$ à $n - 1$.'''
 
 [[concept.question]]
 id = 'g'
@@ -162,6 +178,7 @@ type = 'mcq'
 text = '''Le fondamental $R_{10}$ est proportionnel à :'''
 options = ['$e^{-Zr/a_0}$', '$r\,e^{-Zr/a_0}$', '$e^{-r^2/a_0^2}$', '$\sin(r/a_0)$']
 answer = [1]
+explain = '''$R_{10} = 2(Z/a_0)^{3/2}e^{-Zr/a_0}$ : pas de puissance de $r$ devant.'''
 
 [[concept.question]]
 id = 'h'
@@ -206,12 +223,14 @@ type = 'mcq'
 text = '''L'état $\chi_{n,n-1}$ est proportionnel à :'''
 options = ['$r^n e^{-Zr/na_0}$', '$r^{n-1}e^{-Zr/a_0}$', '$e^{-Zr/na_0}$', '$r^n e^{-Zr/a_0}$']
 answer = [1]
+explain = '''On résout $\hat b_n^\dagger\chi = 0$ : $\chi'/\chi = n/r - Z/na_0$.'''
 
 [[concept.question]]
 id = 'b'
 type = 'tf'
 text = '''Cette méthode ressemble à celle des opérateurs d'échelle de l'oscillateur.'''
 answer = true
+explain = '''Factorisation, opérateurs qui montent et descendent, et un état où la montée s'arrête.'''
 
 [[concept.question]]
 id = 'c'
@@ -219,12 +238,14 @@ type = 'mcq'
 text = '''Qu'est-ce qui impose $\ell \leq n - 1$ ?'''
 options = ['''La positivité des normes $\alpha^2$ et $\beta^2$''', '''La parité''', '''Le spin''', '''La condition $\chi(\infty) = 1$''']
 answer = [1]
+explain = '''$\beta_{n\ell}^2 \geq 0$ et $\alpha_{n\ell}^2 \geq 0$ imposent $n^2 \geq (\ell + 1)^2$.'''
 
 [[concept.question]]
 id = 'd'
 type = 'numeric'
 text = '''Pour $n = 3$, exposant de $r$ dans $R_{3,2}(r)$ ?'''
 answer = 2
+explain = '''$R = \chi/r \propto r^{n-1}$ : $3 - 1 = 2$.'''
 
 [[concept.question]]
 id = 'e'
@@ -232,3 +253,4 @@ type = 'mcq'
 text = '''$\hat b_\ell$ fait passer de $\ell$ à :'''
 options = ['$\ell - 1$', '$\ell + 1$', '$\ell$', '$n - 1$']
 answer = [1]
+explain = '''$\hat b_\ell|n,\ell\rangle = \beta_{n\ell}|n,\ell - 1\rangle$.'''
