@@ -146,6 +146,11 @@ explain = '$1 + 1 = 2$.'
 
 `hint` (indice) et `explain` (explication) sont optionnels pour tous les types.
 
+> **Les options sont mélangées.** Dans `text`, `hint` ou `explain`, ne jamais désigner une option par sa place
+> (« la deuxième proposition », « la dernière paire ») : après le mélange, elle peut être ailleurs.
+> Nommer l'option par son contenu : « $\frac12 m\dot q^2 + V(q)$ a la bonne valeur, mais… ».
+> Si l'ordre compte vraiment (valeurs croissantes, « aucune des réponses »), mettre `fixed_order = true`.
+
 ### Questions liées (exercice en plusieurs étapes)
 
 Par défaut, chaque question doit se suffire à elle-même : le mélange peut la placer n'importe où.
