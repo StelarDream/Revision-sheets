@@ -110,6 +110,10 @@ Donc $\mathrm{d}F_1 = p\,\mathrm{d}q - P\,\mathrm{d}Q + (K - H)\,\mathrm{d}t$. L
 
 $$p = \frac{\partial F_1}{\partial q}, \qquad P = -\frac{\partial F_1}{\partial Q}, \qquad K = H + \frac{\partial F_1}{\partial t}$$
 
+**Réciprocité.** Les dérivées croisées de $F_1$ sont égales, donc :
+
+$$\frac{\partial p}{\partial Q} = -\frac{\partial P}{\partial q}$$
+
 **Exemple.** $F_1 = \dfrac{q^2}{2}\cot Q$ engendre les variables angle-action.
 '''
 
@@ -151,6 +155,32 @@ options = [
 ]
 answer = [1]
 explain = '$K = H + \partial F_1/\partial t$. Si $F_1$ ne dépend pas du temps, $K = H$.'
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = 'Quelle relation de réciprocité découle de $F_1(q, Q, t)$ ?'
+options = [
+  '$\dfrac{\partial p}{\partial Q} = -\dfrac{\partial P}{\partial q}$',
+  '$\dfrac{\partial p}{\partial Q} = \dfrac{\partial P}{\partial q}$',
+  '$\dfrac{\partial p}{\partial q} = -\dfrac{\partial P}{\partial Q}$',
+  '$\dfrac{\partial p}{\partial P} = \dfrac{\partial Q}{\partial q}$',
+]
+answer = [1]
+explain = '$p = \partial F_1/\partial q$ et $P = -\partial F_1/\partial Q$. Les dérivées croisées de $F_1$ sont égales : $\partial p/\partial Q = \partial^2 F_1/\partial Q\,\partial q = -\partial P/\partial q$.'
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Pourquoi peut-on ajouter $\mathrm{d}F_1/\mathrm{d}t$ à l'intégrande de l'action ?'''
+options = [
+  '''Son intégrale ne dépend que des extrémités, qui sont fixées : elle ne change pas $\delta S$''',
+  'Parce que $F_1$ est toujours nulle',
+  'Parce que $\mathrm{d}F_1/\mathrm{d}t$ est toujours constante',
+  '''Parce que l'action est toujours nulle''',
+]
+answer = [1]
+explain = '''$\int_{t_1}^{t_2} \frac{\mathrm{d}F_1}{\mathrm{d}t}\,\mathrm{d}t = F_1(t_2) - F_1(t_1)$. Les extrémités sont fixées, donc ce terme ne varie pas : les deux actions donnent les mêmes trajectoires.'''
 
 [[concept]]
 id = '5-f2'
@@ -209,3 +239,16 @@ options = [
 ]
 answer = [1]
 explain = '$p = \partial F_2/\partial q = P$ et $Q = \partial F_2/\partial P = q + a$.'
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = 'Avec $F_2(q, P, t) = F_1 + P\,Q$, que vaut $\mathrm{d}F_2$ ?'
+options = [
+  '$p\,\mathrm{d}q + Q\,\mathrm{d}P + (K - H)\,\mathrm{d}t$',
+  '$p\,\mathrm{d}q - Q\,\mathrm{d}P + (K - H)\,\mathrm{d}t$',
+  '$p\,\mathrm{d}q - P\,\mathrm{d}Q + (K - H)\,\mathrm{d}t$',
+  '$q\,\mathrm{d}p + Q\,\mathrm{d}P + (H - K)\,\mathrm{d}t$',
+]
+answer = [1]
+explain = '$\mathrm{d}(PQ) = P\,\mathrm{d}Q + Q\,\mathrm{d}P$. Le $+P\,\mathrm{d}Q$ annule le $-P\,\mathrm{d}Q$ de $\mathrm{d}F_1$. Donc $p = \partial F_2/\partial q$, $Q = \partial F_2/\partial P$ et $K = H + \partial F_2/\partial t$.'

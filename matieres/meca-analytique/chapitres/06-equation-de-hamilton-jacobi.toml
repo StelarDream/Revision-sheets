@@ -50,6 +50,19 @@ options = [
 answer = [1]
 explain = '$Q = \beta = \partial S/\partial\alpha$ relie $q$, $t$ et les constantes. On inverse pour avoir $q(t)$.'
 
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = 'On résout Hamilton–Jacobi avec $F_2(q, P, t)$ et $K = 0$. On note $\alpha$ la constante de séparation, et $\beta = \partial F_2/\partial \alpha$. Que valent $Q$ et $P$ ?'
+options = [
+  '$P = \alpha$ et $Q = \beta$',
+  '$Q = \alpha$ et $P = \beta$',
+  '$p = \alpha$ et $q = \beta$',
+  '$Q = P = \alpha$',
+]
+answer = [1]
+explain = '''$\alpha$ est un argument de $F_2(q, P, t)$ : c'est donc $P = \alpha$. Puis $Q = \partial F_2/\partial P = \partial F_2/\partial \alpha = \beta$. Piège du CC2 2026 : écrire $Q = \alpha$ contredit la suite du calcul.'''
+
 [[concept]]
 id = '6-equation'
 label = 'Équation de Hamilton–Jacobi'
@@ -168,6 +181,12 @@ $$q(t) = \sqrt{\frac{2\alpha}{m\omega^2}}\,\sin\big(\omega(t + \beta)\big), \qqu
 
 > [!retenir]
 > $\alpha$ est l'énergie, $\beta$ est un décalage en temps.
+
+**Conditions initiales.** On pose $t = 0$ dans $q(t)$ et $p(t)$ :
+
+$$\alpha = \frac{p_0^2}{2m} + \frac12 m\omega^2 q_0^2, \qquad \sin(\omega\beta) = \frac{m\omega q_0}{\sqrt{2m\alpha}}, \qquad \cos(\omega\beta) = \frac{p_0}{\sqrt{2m\alpha}}$$
+
+Les deux relations ensemble fixent $\omega\beta$, avec les signes de $q_0$ et $p_0$.
 '''
 
 [[concept.question]]
@@ -203,3 +222,108 @@ text = '''$m = 1$ kg, $\omega = 2$ rad/s et $\alpha = 8$ J. Quelle est l'amplitu
 answer = 2
 hint = '''Utilise l'amplitude de la question précédente.'''
 explain = '$\sqrt{2\alpha/(m\omega^2)} = \sqrt{16/4} = 2$ m.'
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = 'Que vaut $p(t)$ ?'
+options = [
+  '$\sqrt{2m\alpha}\,\cos\big(\omega(t + \beta)\big)$',
+  '$\sqrt{\dfrac{2\alpha}{m\omega^2}}\,\cos\big(\omega(t + \beta)\big)$',
+  '$-\sqrt{2m\alpha}\,\sin\big(\omega(t + \beta)\big)$',
+  '$m\omega\,\sin\big(\omega(t + \beta)\big)$',
+]
+answer = [1]
+explain = '$p = m\dot q = m\,\omega\sqrt{\frac{2\alpha}{m\omega^2}}\cos\big(\omega(t + \beta)\big) = \sqrt{2m\alpha}\,\cos\big(\omega(t + \beta)\big)$.'
+
+[[concept.question]]
+id = 'e'
+type = 'numeric'
+text = '$m = 1$ kg, $\omega = 2$ rad/s, $q_0 = 1$ m et $p_0 = 4$ kg·m/s. Que vaut $\alpha$, en joules ?'
+answer = 10
+hint = '''$\alpha$ est l'énergie au départ.'''
+explain = '$\alpha = \frac{p_0^2}{2m} + \frac12 m\omega^2 q_0^2 = 8 + 2 = 10$ J.'
+
+[[concept.question]]
+id = 'f'
+type = 'mcq'
+text = 'Comment fixe-t-on $\beta$ à partir de $q_0$ et $p_0$ ?'
+options = [
+  '$\sin(\omega\beta) = \dfrac{m\omega q_0}{\sqrt{2m\alpha}}$ et $\cos(\omega\beta) = \dfrac{p_0}{\sqrt{2m\alpha}}$',
+  '$\sin(\omega\beta) = \dfrac{p_0}{\sqrt{2m\alpha}}$ et $\cos(\omega\beta) = \dfrac{m\omega q_0}{\sqrt{2m\alpha}}$',
+  '$\beta = q_0/p_0$',
+  '$\beta = 0$ dans tous les cas',
+]
+answer = [1]
+explain = '''On pose $t = 0$ dans $q(t)$ et $p(t)$. Il faut les deux relations : le sinus seul ne donne pas le bon quadrant.'''
+
+[[concept]]
+id = '6-chute-libre'
+label = 'Chute libre par Hamilton–Jacobi'
+sheet = '''
+Bonus du CC2 2026. $H = \dfrac{p^2}{2m} + mgq$, et on cherche $F_2 = W(q) - \alpha t$.
+
+$$\frac{1}{2m}W'^2 + mgq = \alpha \quad\Rightarrow\quad W' = \pm\sqrt{2m(\alpha - mgq)}$$
+
+On dérive par rapport à $\alpha$ sous l'intégrale :
+
+$$\beta = \frac{\partial W}{\partial \alpha} - t = \mp\frac{1}{mg}\sqrt{2m(\alpha - mgq)} - t$$
+
+On élève au carré et on isole $q$ :
+
+$$q(t) = \frac{\alpha}{mg} - \frac{g}{2}(t + \beta)^2, \qquad p(t) = m\dot q = -mg\,(t + \beta)$$
+
+**Conditions initiales.** $\alpha = \dfrac{p_0^2}{2m} + mgq_0$ et $\beta = -\dfrac{p_0}{mg}$. On retrouve $q(t) = q_0 + \dfrac{p_0}{m}t - \dfrac{g}{2}t^2$.
+
+> [!retenir]
+> $\alpha$ est l'énergie. Le point le plus haut est $q = \alpha/(mg)$, atteint à $t = -\beta$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Chute libre, $V = mgq$. Que vaut $W'(q)$ ?'''
+options = [
+  '$\sqrt{2m(\alpha - mgq)}$',
+  '$\sqrt{2m(\alpha + mgq)}$',
+  '$\sqrt{2(\alpha - gq)}$',
+  '$2m(\alpha - mgq)$',
+]
+answer = [1]
+explain = '''$\frac{1}{2m}W'^2 + mgq = \alpha$. On multiplie par $2m$ et on prend la racine.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Que vaut $q(t)$ ?'
+options = [
+  '$\dfrac{\alpha}{mg} - \dfrac{g}{2}(t + \beta)^2$',
+  '$\dfrac{\alpha}{mg} + \dfrac{g}{2}(t + \beta)^2$',
+  '$\dfrac{\alpha}{m} - g\,(t + \beta)$',
+  '$\sqrt{\dfrac{2\alpha}{m}}\,\sin(t + \beta)$',
+]
+answer = [1]
+explain = '''$\beta + t = \mp\frac{1}{mg}\sqrt{2m(\alpha - mgq)}$. On élève au carré : $2m(\alpha - mgq) = m^2g^2(t + \beta)^2$, puis on isole $q$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '$m = 1$ kg, $g = 10$ m/s², $q_0 = 0$ et $p_0 = 20$ kg·m/s. Quelle hauteur maximale atteint la masse, en mètres ?'
+answer = 20
+hint = '''Calcule $\alpha$, puis utilise $q_{\max} = \alpha/(mg)$.'''
+explain = '$\alpha = \frac{p_0^2}{2m} = 200$ J, donc $q_{\max} = \alpha/(mg) = 200/10 = 20$ m.'
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = 'Et que vaut $\beta$, en secondes ?'
+answer = -2
+after = 'c'
+explain = '$\beta = -\frac{p_0}{mg} = -\frac{20}{10} = -2$ s. Le sommet est atteint à $t = -\beta = 2$ s, quand $p = 0$.'
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''Ici, $\alpha$ est l'énergie totale, et $-\beta$ est l'instant où la vitesse s'annule.'''
+answer = true
+explain = '''$p(t) = -mg\,(t + \beta)$ s'annule à $t = -\beta$.'''
