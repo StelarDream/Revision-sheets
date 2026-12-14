@@ -9,10 +9,12 @@ import { renderReady } from './ready.js';
 import { renderResults } from './results.js';
 import { TYPE_LABEL, askAbandon, runPts, syncClock } from './run.js';
 import { reduce, zoomBody } from '../ui/zoom.js';
+import { inputHTML, mathInput } from './mathinput.js';
 
 // Barème : vrai/faux 1 ou 0 · QCM (nb de faux choix − faux choix cliqués) / nb de faux choix
 // · numérique et compléter : multiplié par (1 − decay) à chaque essai faux · indice : voir Réglages
 export const CFG = { decay: 0.5 };
+var mi = null;   // case de réponse mathématique de la question affichée
 
 export function qInfo(node) {
   var type = node.dataset.type;
@@ -59,9 +61,7 @@ export function renderQ() {
     h += '<div class="qz-opts qz-tf" role="group"><button type="button" class="qz-opt" data-k="true" aria-pressed="false">Vrai</button>' +
       '<button type="button" class="qz-opt" data-k="false" aria-pressed="false">Faux</button></div>';
   } else {
-    h += '<div class="qz-input-row"><input class="qz-input" id="qz-input" type="text" autocomplete="off" spellcheck="false" aria-label="Ta réponse"' +
-      ' placeholder="' + (info.type === 'numeric' ? 'Un nombre ou une expression : -2, 1/3, sqrt(2)…' : 'Ta réponse') + '"></div>';
-    if (info.type === 'numeric') h += '<div class="qz-note">Accepté : <code>1/3</code>, <code>2*pi</code>, <code>sqrt(2)</code>, <code>3e-4</code>, virgule ou point.</div>';
+    h += inputHTML(info.type);
   }
   var hint = part(node, 'q-hint');
   if (hint && st.hint) h += '<div class="qz-hint"><b class="lab">Indice (' + hintLabel() + ') · </b>' + hint + '</div>';
@@ -87,6 +87,7 @@ export function renderQ() {
     st.found.forEach(function (k) { lockOpt(k, 'ok'); });
     st.koOpts.forEach(function (k) { lockOpt(k, 'ko'); });
   } else {
+    mi = mathInput(info.type);
     var inp = $('qz-input');
     inp.addEventListener('input', function () { inp.classList.remove('ko'); updateSubmit(info, st); });
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); if (!$('qz-submit').disabled) submit(); } });
@@ -150,21 +151,6 @@ export function norm(s) {
 }
 
 // Évaluation sûre d'une expression numérique
-export function evalNum(raw) {
-  var s = raw.replace(/,/g, '.').replace(/π/g, 'pi').replace(/−/g, '-').replace(/×/g, '*').replace(/\^/g, '**');
-  var NAMES = { pi: 'Math.PI', e: 'Math.E', sqrt: 'Math.sqrt', sin: 'Math.sin', cos: 'Math.cos', tan: 'Math.tan', exp: 'Math.exp', ln: 'Math.log', log: 'Math.log10' };
-  var re = /\s*(\d+\.?\d*(?:[eE][+-]?\d+)?|\.\d+|[a-zA-Z]+|\*\*|[-+*\/()])\s*/y, out = '', m;
-  re.lastIndex = 0;
-  while (re.lastIndex < s.length) {
-    m = re.exec(s);
-    if (!m) return NaN;
-    var t = m[1];
-    if (/^[a-zA-Z]+$/.test(t)) { if (!NAMES[t.toLowerCase()]) return NaN; t = NAMES[t.toLowerCase()]; }
-    out += t;
-  }
-  try { var v = Function('"use strict"; return (' + out + ');')(); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
-}
-
 export function feedback(cls, verdict, html) {
   $('qz-fb').innerHTML = '<div class="qz-fb ' + cls + '" role="status"><b class="verdict">' + verdict + '</b>' + (html || '') + '</div>';
 }
@@ -201,13 +187,14 @@ export function submit() {
   // numeric / fill
   var inp = $('qz-input'), raw = inp.value.trim(), ok, key;
   if (info.type === 'numeric') {
-    var v = evalNum(raw);
+    var v = mi ? mi.number() : NaN;
     if (isNaN(v)) { feedback('part', 'Je ne comprends pas cette expression.', '<p>Essaie par exemple <code>-2</code>, <code>1/3</code> ou <code>sqrt(2)</code>.</p>'); return; }
     ok = Math.abs(v - info.answer) <= info.tol; key = v;
     var dup = st.wrong.some(function (w) { return Math.abs(w - v) <= info.tol; });
   } else {
+    var texts = mi ? mi.texts() : [raw];
     key = norm(raw);
-    ok = info.answers.some(function (a) { return norm(a) === key; });
+    ok = texts.some(function (t) { return info.answers.some(function (a) { return norm(a) === norm(t); }); });
     var dup = st.wrong.indexOf(key) >= 0;
   }
   if (ok) {

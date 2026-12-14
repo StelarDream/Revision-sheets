@@ -146,3 +146,154 @@ body.loading main {
 .qt-sugg, .qz-mark { transition: opacity 400ms ease; }
 .qt-sugg.gone, .qz-mark.gone { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .qt-sugg, .qz-mark { transition: none; } }
+
+/* Case de réponse mathématique (numeric, fill) : aperçu, mode, symboles */
+.mi-pv {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  padding: 8px 14px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: var(--band);
+  font-size: 18px;
+  overflow-x: auto;
+}
+
+.mi-pv[hidden] {
+  display: none;
+}
+
+.mi-pv.stale {
+  opacity: 0.45;
+}
+
+.mi-empty {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.mi-msg {
+  margin: -2px 0 8px;
+  font-size: 13px;
+  color: var(--warn-ink);
+}
+
+.mi-msg:empty {
+  display: none;
+}
+
+.mi-mode {
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.mi-mode b {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.qz-input.tex {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 15px;
+}
+
+.mi-flip {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+
+.mi-flip:hover {
+  border-color: var(--accent);
+}
+
+.qz-input:disabled + .mi-flip {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.mi-under {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mi-under .qz-note {
+  margin-top: 6px;
+}
+
+.mi-kb {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  margin-top: 6px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--accent-ink);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.mi-kb svg {
+  transition: transform 150ms;
+}
+
+.mi-kb[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.mi-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.mi-bar[hidden] {
+  display: none;
+}
+
+.mi-bar button {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.mi-bar button:hover {
+  border-color: var(--accent);
+}
+
+/* La forme en bleu, les symboles en gris */
+.mi-bar .op {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.mi-bar .sy {
+  background: light-dark(#ECEDEF, #2A2B30);
+  color: var(--ink);
+}
+
+.mi-bar [data-last] {
+  margin-right: 10px;
+}

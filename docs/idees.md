@@ -41,8 +41,11 @@ forbid = []          # optionnel, pour les cas particuliers
 - Un bouton à gauche de la case passe d'un mode à l'autre.
 - Un **aperçu KaTeX** au-dessus montre comment l'entrée a été comprise,
   avant de valider. Exemple : `p²/2m` doit s'afficher $\frac{p^2}{2m}$.
-- L'aperçu sert aussi aux types `numeric` et `fill` qui existent déjà.
-  On peut l'y ajouter avant le type `expr`.
+- **Fait** pour `numeric` et `fill` (`core/mathparse.js`, `quiz/mathinput.js`).
+  Reste le type `expr` lui-même : déclarer les symboles et vérifier en des points au hasard.
+- Décidé avec la page d'essai : bouton de mode à droite (icône α ou { }),
+  touches de forme en bleu et symboles en gris, menu « Symboles » replié,
+  pas de valeur ≈ dans l'aperçu (sinon la case devient une calculatrice).
 
 ### Lecture de l'expression
 

@@ -48,6 +48,7 @@ app/
       views.js          scores par concept, chapitre et test, calculés depuis les tentatives
       settings.js       réglages et paliers (★ ✓ ✗)
       format.js         petits outils : %, temps, mélange, échappement HTML
+      mathparse.js      lire une réponse mathématique (Unicode ou LaTeX) : aperçu, calcul
     ui/                 ce qu'on voit hors des tests
       timeline.js       la frise : cartes, pastilles, barres, compteurs (refresh)
       zoom.js           le panneau : ouvrir, fermer, onglets, flèches
@@ -60,6 +61,7 @@ app/
       prep.js           réglages de « Prêt ? » et matrice de mélange
       ready.js          l'écran « Prêt ? »
       question.js       une question : affichage, vérification, barème
+      mathinput.js      case de réponse numeric / fill : aperçu, mode Unicode ou LaTeX, symboles
       live.js           pendant le test : chrono, bandeau, cadre de l'examen
       guard.js          verrou de l'examen (confirmer avant de quitter)
       recap.js          récapitulatif concepts › questions › détails, suggestions de statut
