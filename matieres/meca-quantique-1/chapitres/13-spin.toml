@@ -367,9 +367,9 @@ $$|\ell\,j\,m\rangle = -\sqrt{\frac{j-m+1}{2(j+1)}}\,|m - \tfrac12, \uparrow\ran
 
 **En position**, on obtient un spineur à deux composantes :
 
-$$\mathcal Y_{\ell,\,\ell+\frac12,\,m}(\theta,\varphi) = \frac{1}{\sqrt{2\ell+1}}\begin{pmatrix}\sqrt{\ell+m+\frac12}\;Y_\ell^{m-\frac12}\\[2pt] \sqrt{\ell-m+\frac12}\;Y_\ell^{m+\frac12}\end{pmatrix}$$
+$$\Upsilon_{\ell,\,\ell+\frac12,\,m}(\theta,\varphi) = \frac{1}{\sqrt{2\ell+1}}\begin{pmatrix}\sqrt{\ell+m+\frac12}\;Y_\ell^{m-\frac12}\\[2pt] \sqrt{\ell-m+\frac12}\;Y_\ell^{m+\frac12}\end{pmatrix}$$
 
-$$\mathcal Y_{\ell,\,\ell-\frac12,\,m}(\theta,\varphi) = \frac{1}{\sqrt{2\ell+1}}\begin{pmatrix}-\sqrt{\ell-m+\frac12}\;Y_\ell^{m-\frac12}\\[2pt] \sqrt{\ell+m+\frac12}\;Y_\ell^{m+\frac12}\end{pmatrix}$$
+$$\Upsilon_{\ell,\,\ell-\frac12,\,m}(\theta,\varphi) = \frac{1}{\sqrt{2\ell+1}}\begin{pmatrix}-\sqrt{\ell-m+\frac12}\;Y_\ell^{m-\frac12}\\[2pt] \sqrt{\ell+m+\frac12}\;Y_\ell^{m+\frac12}\end{pmatrix}$$
 
 > [!retenir]
 > Le carré d'un coefficient est une **probabilité**. Par exemple, $\frac{j+m}{2j}$ est la probabilité de trouver le spin $\uparrow$ dans l'état $j = \ell + \tfrac12$.
@@ -378,7 +378,7 @@ $$\mathcal Y_{\ell,\,\ell-\frac12,\,m}(\theta,\varphi) = \frac{1}{\sqrt{2\ell+1}
 > La composante $\uparrow$ porte $Y_\ell^{m-1/2}$, pas $Y_\ell^m$. Le signe $-$ du cas $j = \ell - \tfrac12$ dépend de la convention.
 
 Ces spineurs servent pour l'électron d'un atome avec couplage spin-orbite :
-$\psi(\mathbf r) = \frac1r f_{j\ell}(r)\,\mathcal Y_{\ell j m}(\theta,\varphi)$.
+$\psi(\mathbf r) = \frac1r f_{j\ell}(r)\,\Upsilon_{\ell j m}(\theta,\varphi)$.
 '''
 
 [[concept.question]]
@@ -415,7 +415,7 @@ explain = '''$\frac{j-m}{2j} = 0$ : seul le terme $\uparrow$ reste, avec $m_\ell
 [[concept.question]]
 id = 'e'
 type = 'mcq'
-text = '''Une harmonique sphérique généralisée $\mathcal Y_{\ell j m}(\theta,\varphi)$ est :'''
+text = '''Une harmonique sphérique généralisée $\Upsilon_{\ell j m}(\theta,\varphi)$ est :'''
 options = ['Un spineur à deux composantes, chacune proportionnelle à une $Y_\ell^{m\mp1/2}$', 'Une seule $Y_\ell^m$ multipliée par $|\uparrow\rangle$', 'Une $Y_j^m$ avec $j$ demi-entier', 'Un produit $Y_\ell^m\,Y_{1/2}^{m_s}$']
 answer = [1]
 explain = '''Il n'existe pas de $Y_j^m$ avec $j$ demi-entier. On combine des $Y_\ell$ ordinaires avec les deux états de spin.'''
