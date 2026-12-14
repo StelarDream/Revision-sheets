@@ -31,8 +31,16 @@ export function pauseRun() {
 
 export function resumeRun(key) {
   S.run = S.paused[key]; delete S.paused[key];
-  if (S.run.started && S.run.i < S.run.qs.length) S.run.t0 = Date.now();
+  syncClock(S.run);
   renderQ();
+}
+
+// Le chrono tourne seulement pendant qu'une question attend sa réponse.
+// Après « Valider » (ou « Voir la réponse »), il s'arrête jusqu'à « Suivant ».
+export function syncClock(r) {
+  var on = !!(r && r.started && r.i < r.qs.length && !r.st[r.i].done);
+  if (on && !r.t0) r.t0 = Date.now();
+  if (!on && r && r.t0) { r.elapsed = elapsed(r); r.t0 = null; }
 }
 
 export const TYPE_LABEL = { mcq: 'QCM', tf: 'Vrai / Faux', numeric: 'Numérique', fill: 'Compléter' };

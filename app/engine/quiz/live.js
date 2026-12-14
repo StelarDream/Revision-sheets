@@ -9,14 +9,14 @@ import { backdrop, zoom } from '../ui/zoom.js';
 // ── Chrono ──
 export function tick() {
   if (!S.run || !S.run.started || S.run.i >= S.run.qs.length) return;
-  var e = elapsed(S.run), b = budget(S.run);
+  var e = elapsed(S.run), b = budget(S.run), ic = S.run.t0 ? '⏱ ' : '⏸ ';
   if (S.run.noLook) {
     var left = b - e, ex = $('exam-timer');
-    if (ex) { ex.textContent = '⏱ reste ' + clock(left); ex.classList.toggle('over', left <= 60); }
+    if (ex) { ex.textContent = ic + 'reste ' + clock(left); ex.classList.toggle('over', left <= 60); }
     if (left <= 0) { S.run.timeUp = true; hideModal(); abandonRun(); }
   } else {
     var el = $('exam-timer');
-    if (el) { el.textContent = '⏱ ' + clock(e) + ' / ' + clock(b); el.classList.toggle('over', e > b); }
+    if (el) { el.textContent = ic + clock(e) + ' / ' + clock(b); el.classList.toggle('over', e > b); }
   }
 }
 

@@ -7,7 +7,7 @@ import { locked } from './guard.js';
 import { CHEER, examLive, tick } from './live.js';
 import { renderReady } from './ready.js';
 import { renderResults } from './results.js';
-import { TYPE_LABEL, askAbandon, runPts } from './run.js';
+import { TYPE_LABEL, askAbandon, runPts, syncClock } from './run.js';
 import { reduce, zoomBody } from '../ui/zoom.js';
 
 // Barème : vrai/faux 1 ou 0 · QCM (nb de faux choix − faux choix cliqués) / nb de faux choix
@@ -32,6 +32,7 @@ export function part(node, cls) { var e = node.querySelector('.' + cls); return 
 export function renderQ() {
   if (!S.run) return;
   if (S.run.started === false) { renderReady(); return; }
+  syncClock(S.run);
   if (S.run.i >= S.run.qs.length) { examLive(false); renderResults(); return; }
   var node = S.run.qs[S.run.i], info = qInfo(node), st = S.run.st[S.run.i];
   var C = S.run.cfg || {};
@@ -230,6 +231,7 @@ export function giveUp() {
 
 export function showDone(info, st) {
   var node = S.run.qs[S.run.i];
+  syncClock(S.run); tick();
   if (st.skipped) {
     arr(zoomBody.querySelectorAll('.qz-opt')).forEach(function (b) { b.disabled = true; b.setAttribute('aria-pressed', 'false'); });
     var ip = $('qz-input'); if (ip) ip.disabled = true;
