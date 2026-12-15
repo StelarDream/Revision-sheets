@@ -1,0 +1,403 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '2'
+kicker = 'Chapitre 2 · TD 4'
+title = 'Le champ électromagnétique'
+
+# ---------------------------------------------------------------
+[[concept]]
+id = 'ch-jauge'
+label = 'Potentiels $V$, $\vec A$ et changement de jauge'
+sheet = '''
+On part des deux équations de Maxwell **sans source** :
+
+$$\vec\nabla\cdot\vec B = 0 \qquad \vec\nabla\wedge\vec E = -\frac{\partial\vec B}{\partial t}$$
+
+La première donne un potentiel vecteur. La seconde donne ensuite un potentiel scalaire :
+
+$$\vec B = \vec\nabla\wedge\vec A \qquad \vec E = -\vec\nabla V - \frac{\partial\vec A}{\partial t}$$
+
+**Méthode pour $\vec E$ :**
+1. On remplace $\vec B$ par $\vec\nabla\wedge\vec A$ dans Maxwell-Faraday.
+2. On obtient $\vec\nabla\wedge\big(\vec E + \partial_t\vec A\big) = \vec 0$.
+3. Un champ à rotationnel nul est un gradient : $\vec E + \partial_t\vec A = -\vec\nabla V$.
+
+**Les potentiels ne sont pas uniques.** Pour toute fonction $\phi(\vec r,t)$ :
+
+$$\vec A' = \vec A + \vec\nabla\phi \qquad V' = V - \frac{\partial\phi}{\partial t}$$
+
+Le couple $(\vec A', V')$ donne les mêmes $\vec E$ et $\vec B$. C'est une **transformation de jauge**.
+
+> [!retenir]
+> $\vec\nabla\wedge(\vec\nabla\phi) = \vec 0$ garde $\vec B$. Le $-\partial_t\phi$ dans $V'$ compense le $\partial_t\vec\nabla\phi$ dans $\vec E$.
+
+> [!piege]
+> En régime variable, $\vec E \neq -\vec\nabla V$. Il ne faut pas oublier le terme $-\partial_t\vec A$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'En régime variable, quelle expression donne $\vec E$ ?'
+options = [
+  '$\vec E = -\vec\nabla V - \dfrac{\partial\vec A}{\partial t}$',
+  '$\vec E = -\vec\nabla V$',
+  '$\vec E = -\vec\nabla V + \dfrac{\partial\vec A}{\partial t}$',
+  '$\vec E = \vec\nabla\wedge\vec A$',
+]
+answer = [1]
+explain = '''Maxwell-Faraday donne $\vec\nabla\wedge(\vec E + \partial_t\vec A) = \vec 0$, donc $\vec E + \partial_t\vec A = -\vec\nabla V$. La forme sans $\partial_t\vec A$ ne vaut qu'en statique.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'On pose $\vec A^{\prime} = \vec A + \vec\nabla\phi$. Quel $V^{\prime}$ garde le même champ $\vec E$ ?'
+options = [
+  '$V - \dfrac{\partial\phi}{\partial t}$',
+  '$V + \dfrac{\partial\phi}{\partial t}$',
+  '$V - \vec\nabla\phi$',
+  '$V$',
+]
+answer = [1]
+hint = '''Écrire $\vec E$ avec $(\vec A^{\prime}, V^{\prime})$ et comparer.'''
+explain = '''$-\partial_t\vec A^{\prime} = -\partial_t\vec A - \vec\nabla(\partial_t\phi)$. Pour compenser, il faut $-\vec\nabla V^{\prime} = -\vec\nabla V + \vec\nabla(\partial_t\phi)$, soit $V^{\prime} = V - \partial_t\phi$. Le signe $+$ double l'erreur au lieu de l'annuler.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '$\vec B = \vec\nabla\wedge\vec A$ découle de $\vec\nabla\cdot\vec B = 0$.'
+answer = true
+explain = 'La divergence d’un rotationnel est nulle. Un champ à divergence nulle s’écrit donc comme un rotationnel.'
+
+[[concept.question]]
+id = 'd'
+type = 'fill'
+text = 'Le passage d’un couple $(\vec A, V)$ à un autre couple donnant les mêmes champs s’appelle une transformation de …'
+answer = ['jauge']
+explain = 'On parle de transformation (ou changement) de jauge. La fonction $\phi$ est arbitraire.'
+
+# ---------------------------------------------------------------
+[[concept]]
+id = 'ch-lorenz'
+label = 'Jauge de Lorenz et équations d’ondes'
+sheet = '''
+On écrit les deux équations de Maxwell **avec source** en fonction des potentiels :
+
+$$\Delta V + \frac{\partial}{\partial t}\big(\vec\nabla\cdot\vec A\big) = -\frac{\rho}{\varepsilon_0} \tag{1}$$
+
+$$\Delta\vec A - \vec\nabla\Big(\vec\nabla\cdot\vec A + \frac{1}{c^2}\frac{\partial V}{\partial t}\Big) - \frac{1}{c^2}\frac{\partial^2\vec A}{\partial t^2} = -\mu_0\vec\jmath \tag{2}$$
+
+Pour (2), on utilise $\vec\nabla\wedge(\vec\nabla\wedge\vec A) = \vec\nabla(\vec\nabla\cdot\vec A) - \Delta\vec A$.
+
+Les équations sont couplées. On utilise la liberté de jauge pour les découpler.
+
+**Deux jauges utiles :**
+- jauge de Coulomb : $\vec\nabla\cdot\vec A = 0$ ;
+- jauge de Lorenz : $\vec\nabla\cdot\vec A + \dfrac{1}{c^2}\dfrac{\partial V}{\partial t} = 0$.
+
+En jauge de Lorenz, on obtient deux équations d'ondes de même forme :
+
+$$\Delta V - \frac{1}{c^2}\frac{\partial^2 V}{\partial t^2} = -\frac{\rho}{\varepsilon_0} \qquad \Delta\vec A - \frac{1}{c^2}\frac{\partial^2\vec A}{\partial t^2} = -\mu_0\vec\jmath$$
+
+Avec $\Box = \dfrac{1}{c^2}\dfrac{\partial^2}{\partial t^2} - \Delta$, cela s'écrit $\Box V = \rho/\varepsilon_0$ et $\Box\vec A = \mu_0\vec\jmath$.
+
+> [!retenir]
+> Lorenz : la parenthèse de (2) s'annule. Dans (1), $\partial_t(\vec\nabla\cdot\vec A) = -\frac{1}{c^2}\partial_t^2 V$. Les deux équations deviennent des équations de d'Alembert.
+
+> [!piege]
+> On écrit « Lorenz » (le Danois), pas « Lorentz ». Et $\mu_0\varepsilon_0 = 1/c^2$ sert partout.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Quelle est la condition de jauge de Lorenz ?'
+options = [
+  '$\vec\nabla\cdot\vec A + \dfrac{1}{c^2}\dfrac{\partial V}{\partial t} = 0$',
+  '$\vec\nabla\cdot\vec A = 0$',
+  '$\vec\nabla\cdot\vec A - \dfrac{1}{c^2}\dfrac{\partial V}{\partial t} = 0$',
+  '$\vec\nabla\wedge\vec A + \dfrac{1}{c^2}\dfrac{\partial V}{\partial t} = 0$',
+]
+answer = [1]
+explain = '''C'est elle qui annule la parenthèse de l'équation (2). La condition $\vec\nabla\cdot\vec A = 0$ est la jauge de Coulomb.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'En jauge de Lorenz, quelle équation vérifie $V$ ?'
+options = [
+  '$\Delta V - \dfrac{1}{c^2}\dfrac{\partial^2 V}{\partial t^2} = -\dfrac{\rho}{\varepsilon_0}$',
+  '$\Delta V = -\dfrac{\rho}{\varepsilon_0}$',
+  '$\Delta V + \dfrac{1}{c^2}\dfrac{\partial^2 V}{\partial t^2} = -\dfrac{\rho}{\varepsilon_0}$',
+  '$\Delta V - \dfrac{1}{c^2}\dfrac{\partial^2 V}{\partial t^2} = -\mu_0\rho$',
+]
+answer = [1]
+explain = '''Dans (1), on remplace $\vec\nabla\cdot\vec A$ par $-\frac{1}{c^2}\partial_t V$. L'équation de Poisson seule est le cas statique.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = 'En jauge de Coulomb, $V$ vérifie l’équation de Poisson à chaque instant.'
+answer = true
+explain = '''Avec $\vec\nabla\cdot\vec A = 0$, l'équation (1) devient $\Delta V = -\rho/\varepsilon_0$. C'est pour cela que $\vec A$ reste couplé à $V$ dans cette jauge.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = 'Quelle identité sert pour exprimer $\vec\nabla\wedge\vec B$ avec $\vec A$ ?'
+options = [
+  '$\vec\nabla\wedge(\vec\nabla\wedge\vec A) = \vec\nabla(\vec\nabla\cdot\vec A) - \Delta\vec A$',
+  '$\vec\nabla\wedge(\vec\nabla\wedge\vec A) = \Delta\vec A - \vec\nabla(\vec\nabla\cdot\vec A)$',
+  '$\vec\nabla\wedge(\vec\nabla\wedge\vec A) = \Delta\vec A$',
+  '$\vec\nabla\wedge(\vec\nabla\wedge\vec A) = \vec 0$',
+]
+answer = [1]
+explain = '''« Grad div moins laplacien ». Le signe inverse est l'erreur classique. Le rotationnel d'un gradient est nul, mais pas le rotationnel d'un rotationnel.'''
+
+# ---------------------------------------------------------------
+[[concept]]
+id = 'ch-relat'
+label = 'Écriture relativiste : $A^\mu$, $j^\mu$, $F^{\mu\nu}$'
+sheet = '''
+**Quadrivecteurs :**
+
+$$A^\mu = \Big(\frac{V}{c},\ \vec A\Big) \qquad j^\mu = \big(\rho c,\ \vec\jmath\big)$$
+
+**Dérivées :**
+
+$$\partial_\mu = \frac{\partial}{\partial x^\mu} = \Big(\frac1c\frac{\partial}{\partial t},\ \vec\nabla\Big) \qquad \partial^\mu = \Big(\frac1c\frac{\partial}{\partial t},\ -\vec\nabla\Big)$$
+
+- Divergence d'un quadrivecteur $X^\mu = (X^0, \vec X)$ : $\partial_\mu X^\mu = \dfrac1c\dfrac{\partial X^0}{\partial t} + \vec\nabla\cdot\vec X$.
+- D'alembertien : $\partial_\mu\partial^\mu = \dfrac{1}{c^2}\dfrac{\partial^2}{\partial t^2} - \Delta = \Box$.
+
+**Jauge de Lorenz :** $\partial_\mu A^\mu = 0$.
+
+**Équations des potentiels :**
+
+$$\partial_\mu\partial^\mu A^\nu = \mu_0\,j^\nu$$
+
+Pour $\nu = 0$ : on retrouve l'équation de $V$, avec $\mu_0 = 1/(\varepsilon_0 c^2)$.
+
+**Tenseur de Faraday :** $F^{\mu\nu} = \partial^\mu A^\nu - \partial^\nu A^\mu$. Il est antisymétrique. Ses composantes sont $E_i/c$ et $B_i$.
+
+> [!retenir]
+> En jauge de Lorenz, les équations sont **manifestement covariantes** : même forme dans tout référentiel inertiel.
+
+> [!piege]
+> La composante temporelle de $A^\mu$ est $V/c$, pas $V$. Celle de $j^\mu$ est $\rho c$, pas $\rho$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Quel est le quadrivecteur potentiel ?'
+options = [
+  '$A^\mu = (V/c,\ \vec A)$',
+  '$A^\mu = (V,\ \vec A)$',
+  '$A^\mu = (cV,\ \vec A)$',
+  '$A^\mu = (V/c,\ -\vec A)$',
+]
+answer = [1]
+explain = '$V/c$ a la même unité que $\vec A$ (T·m). Les composantes doivent être homogènes.'
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'À quel opérateur correspond $\partial_\mu\partial^\mu$ ?'
+options = [
+  '$\dfrac{1}{c^2}\dfrac{\partial^2}{\partial t^2} - \Delta$',
+  '$\Delta - \dfrac{1}{c^2}\dfrac{\partial^2}{\partial t^2}$',
+  '$\dfrac{1}{c^2}\dfrac{\partial^2}{\partial t^2} + \Delta$',
+  '$\Delta$',
+]
+answer = [1]
+explain = '''$\partial_\mu = (\frac1c\partial_t, \vec\nabla)$ et $\partial^\mu = (\frac1c\partial_t, -\vec\nabla)$. Le produit donne $\frac{1}{c^2}\partial_t^2 - \Delta = \Box$, le d'alembertien.'''
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'Quel est le quadrivecteur courant ?'
+options = [
+  '$j^\mu = (\rho c,\ \vec\jmath)$',
+  '$j^\mu = (\rho,\ \vec\jmath)$',
+  '$j^\mu = (\rho/c,\ \vec\jmath)$',
+  '$j^\mu = (\rho c,\ -\vec\jmath)$',
+]
+answer = [1]
+explain = '''$\rho c$ a l'unité d'une densité de courant (A/m²). Avec $\nu = 0$, $\partial_\mu\partial^\mu (V/c) = \mu_0\rho c$ redonne $\Box V = \rho/\varepsilon_0$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = 'La jauge de Lorenz s’écrit $\partial_\mu A^\mu = 0$.'
+answer = true
+explain = '''$\partial_\mu A^\mu = \frac1c\partial_t(V/c) + \vec\nabla\cdot\vec A = \vec\nabla\cdot\vec A + \frac{1}{c^2}\partial_t V$.'''
+
+# ---------------------------------------------------------------
+[[concept]]
+id = 'ch-green'
+label = 'Fonction de Green de l’équation de Helmholtz'
+sheet = '''
+**Forme générale** ($\Upsilon$ vaut $V$ ou une composante de $\vec A$) :
+
+$$\Delta\Upsilon - \frac{1}{c^2}\frac{\partial^2\Upsilon}{\partial t^2} = -\xi(\vec r, t)$$
+
+**Méthode :**
+1. Transformée de Fourier en temps : $\Upsilon(\vec r,t) = \displaystyle\int\frac{d\omega}{2\pi}\,\hat\Upsilon(\vec r,\omega)\,e^{-i\omega t}$.
+2. On obtient l'**équation de Helmholtz**, avec $k = \omega/c$ :
+$$(\Delta + k^2)\,\hat\Upsilon(\vec r,\omega) = -\hat\xi(\vec r,\omega)$$
+3. La fonction de Green est la solution pour une source ponctuelle :
+$$(\Delta + k^2)\,G(\vec r,\vec r^{\prime}) = -\delta(\vec r - \vec r^{\prime})$$
+4. La solution s'écrit alors $\hat\Upsilon(\vec r,\omega) = \displaystyle\int G(\vec r,\vec r^{\prime})\,\hat\xi(\vec r^{\prime},\omega)\,d^3r'$.
+
+**Source à l'origine.** Pour $r \neq 0$ :
+
+$$G(r) = A\,\frac{e^{ikr}}{r} + B\,\frac{e^{-ikr}}{r}$$
+
+On garde l'**onde sortante** ($B = 0$). L'onde entrante donnerait des potentiels « avancés ».
+
+**Constante $A$.** On intègre sur une boule de rayon $R$ (Green-Ostrogradski) et on fait $R \to 0$ : $-4\pi A = -1$, donc $A = \dfrac{1}{4\pi}$.
+
+$$G(\vec r,\vec r^{\prime}) = \frac{1}{4\pi}\,\frac{e^{ik|\vec r-\vec r^{\prime}|}}{|\vec r-\vec r^{\prime}|}$$
+
+> [!retenir]
+> Pour $k \to 0$, on retrouve $\frac{1}{4\pi r}$ : c'est la fonction de Green de Poisson, d'où le potentiel de Coulomb.
+
+> [!piege]
+> Le signe du second membre : $(\Delta + k^2)\hat\Upsilon = -\hat\xi$. Il vient de $\partial_t \to -i\omega$, qui donne $-\frac{1}{c^2}(-i\omega)^2 = +k^2$.
+
+[Voir l'annexe : le calcul de $A$ →](#annexe)
+'''
+annexe = '''
+On intègre $(\Delta + k^2)G = -\delta(\vec r)$ sur une boule $V$ de rayon $R$ :
+
+$$\iiint_V \Delta G\,d^3r + k^2\iiint_V G\,d^3r = -1$$
+
+Green-Ostrogradski transforme le premier terme en flux :
+
+$$\iiint_V \Delta G\,d^3r = \oiint_S \vec\nabla G\cdot d\vec S = 4\pi R^2\,\frac{dG}{dr}\Big|_R$$
+
+Avec $G = A\,e^{ikr}/r$ :
+
+$$\frac{dG}{dr} = A\,e^{ikr}\Big(\frac{ik}{r} - \frac{1}{r^2}\Big)$$
+
+Donc le flux vaut $4\pi A\,e^{ikR}\,(ikR - 1)$.
+
+Le second terme vaut $4\pi k^2 A\displaystyle\int_0^R r\,e^{ikr}\,dr$. Il tend vers $0$ quand $R \to 0$.
+
+Quand $R \to 0$, il reste $-4\pi A = -1$, soit $A = \dfrac{1}{4\pi}$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Après transformée de Fourier en temps, quelle équation obtient-on ?'
+options = [
+  '$(\Delta + k^2)\,\hat\Upsilon = -\hat\xi$',
+  '$(\Delta - k^2)\,\hat\Upsilon = -\hat\xi$',
+  '$(\Delta + k^2)\,\hat\Upsilon = +\hat\xi$',
+  '$\Delta\hat\Upsilon = -\hat\xi$',
+]
+answer = [1]
+hint = 'Avec la convention $e^{-i\omega t}$, $\partial_t \to -i\omega$.'
+explain = '''$-\frac{1}{c^2}\partial_t^2 \to -\frac{1}{c^2}(-i\omega)^2 = +\frac{\omega^2}{c^2} = +k^2$. Le second membre garde son signe. $\Delta - k^2$ viendrait d'une erreur de signe sur $i^2$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Quelle est la fonction de Green retenue (onde sortante) ?'
+options = [
+  '$G = \dfrac{1}{4\pi}\dfrac{e^{ik|\vec r-\vec r^{\prime}|}}{|\vec r-\vec r^{\prime}|}$',
+  '$G = \dfrac{1}{4\pi}\dfrac{e^{-ik|\vec r-\vec r^{\prime}|}}{|\vec r-\vec r^{\prime}|}$',
+  '$G = \dfrac{1}{4\pi\varepsilon_0}\dfrac{e^{ik|\vec r-\vec r^{\prime}|}}{|\vec r-\vec r^{\prime}|}$',
+  '$G = 4\pi\dfrac{e^{ik|\vec r-\vec r^{\prime}|}}{|\vec r-\vec r^{\prime}|}$',
+]
+answer = [1]
+explain = '''Avec $e^{-i\omega t}$, le terme $e^{ikr - i\omega t}$ part vers les $r$ croissants : onde sortante. $e^{-ikr}$ est l'onde entrante. Le $\varepsilon_0$ n'apparaît qu'en remplaçant $\xi$ par $\rho/\varepsilon_0$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = 'On écarte l’onde entrante car elle conduirait à des potentiels avancés, contraires à la causalité.'
+answer = true
+explain = 'L’onde entrante ferait dépendre le champ de la source à un instant futur.'
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = 'Le flux de $\vec\nabla G$ sur une petite sphère tend vers $-4\pi A$. Que vaut $A$ ?'
+options = [
+  '$\dfrac{1}{4\pi}$',
+  '$-\dfrac{1}{4\pi}$',
+  '$4\pi$',
+  '$\dfrac{1}{4\pi\varepsilon_0}$',
+]
+answer = [1]
+explain = '''L'intégrale de $-\delta(\vec r)$ vaut $-1$. Donc $-4\pi A = -1$ et $A = 1/(4\pi)$. Oublier le signe de $-\delta$ donne $-1/(4\pi)$.'''
+
+# ---------------------------------------------------------------
+[[concept]]
+id = 'ch-retard'
+label = 'Potentiels retardés'
+sheet = '''
+On revient au temps par transformée de Fourier inverse. L'exponentielle $e^{ik|\vec r-\vec r^{\prime}|}$ décale le temps :
+
+$$\Upsilon(\vec r,t) = \frac{1}{4\pi}\int\frac{\xi(\vec r^{\prime},t')}{|\vec r-\vec r^{\prime}|}\,d^3r' \qquad t' = t - \frac{|\vec r-\vec r^{\prime}|}{c}$$
+
+On remplace $\xi$ par $\rho/\varepsilon_0$ pour $V$ et par $\mu_0\vec\jmath$ pour $\vec A$ :
+
+$$V(\vec r,t) = \frac{1}{4\pi\varepsilon_0}\int\frac{\rho\big(\vec r^{\prime},\,t - |\vec r-\vec r^{\prime}|/c\big)}{|\vec r-\vec r^{\prime}|}\,d^3r'$$
+
+$$\vec A(\vec r,t) = \frac{\mu_0}{4\pi}\int\frac{\vec\jmath\big(\vec r^{\prime},\,t - |\vec r-\vec r^{\prime}|/c\big)}{|\vec r-\vec r^{\prime}|}\,d^3r'$$
+
+**Sens physique :**
+- $t' < t$ est le **temps retardé** ;
+- $t - t' = |\vec r-\vec r^{\prime}|/c$ est le temps de trajet de l'onde, de la source au point d'observation ;
+- aucune information ne va plus vite que $c$.
+
+> [!retenir]
+> Même forme qu'en statique ($\frac{1}{4\pi\varepsilon_0}\int\frac{\rho}{r}$), mais la source est prise au temps retardé.
+
+> [!piege]
+> C'est $t - |\vec r - \vec r^{\prime}|/c$, avec un moins. Le plus donnerait les potentiels avancés.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'À quel instant évalue-t-on la source dans $V(\vec r,t)$ ?'
+options = [
+  '$t - \dfrac{|\vec r-\vec r^{\prime}|}{c}$',
+  '$t + \dfrac{|\vec r-\vec r^{\prime}|}{c}$',
+  '$t$',
+  '$t - \dfrac{|\vec r|}{c}$',
+]
+answer = [1]
+explain = '''L'onde part de $\vec r^{\prime}$ et met $|\vec r-\vec r^{\prime}|/c$ pour arriver en $\vec r$. Le temps $t - |\vec r|/c$ n'est une bonne approximation que loin d'une source petite et centrée en $O$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = 'Une source est à $3{,}0$ m du point d’observation. Retard $t - t^{\prime}$, en nanosecondes ? ($c = 3{,}0\times10^8$ m/s)'
+answer = 10
+tolerance = 0.1
+explain = '$t - t^{\prime} = 3{,}0 / (3{,}0\times10^8) = 1{,}0\times10^{-8}$ s $= 10$ ns.'
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'Quel est le potentiel vecteur retardé ?'
+options = [
+  '$\dfrac{\mu_0}{4\pi}\displaystyle\int\dfrac{\vec\jmath(\vec r^{\prime}, t^{\prime})}{|\vec r-\vec r^{\prime}|}\,d^3r^{\prime}$',
+  '$\dfrac{1}{4\pi\varepsilon_0}\displaystyle\int\dfrac{\vec\jmath(\vec r^{\prime}, t^{\prime})}{|\vec r-\vec r^{\prime}|}\,d^3r^{\prime}$',
+  '$\dfrac{\mu_0}{4\pi}\displaystyle\int\dfrac{\vec\jmath(\vec r^{\prime}, t)}{|\vec r-\vec r^{\prime}|}\,d^3r^{\prime}$',
+  '$\dfrac{\mu_0}{4\pi}\displaystyle\int\dfrac{\vec\jmath(\vec r^{\prime}, t^{\prime})}{|\vec r-\vec r^{\prime}|^2}\,d^3r^{\prime}$',
+]
+answer = [1]
+explain = '''La source de l'équation de $\vec A$ est $\mu_0\vec\jmath$, d'où le $\mu_0/(4\pi)$. Le courant est pris au temps retardé $t^{\prime}$. La dépendance est en $1/|\vec r-\vec r^{\prime}|$, comme $G$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = 'Les potentiels retardés sont une conséquence directe des équations de Maxwell.'
+answer = true
+explain = 'Ils résolvent les équations d’ondes de $V$ et $\vec A$, obtenues à partir de Maxwell en jauge de Lorenz. La vitesse finie $c$ est déjà dans Maxwell.'

@@ -1,0 +1,296 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '3'
+kicker = 'Chapitre 3 · TD 5'
+title = 'Ondes planes monochromatiques dans le vide'
+
+# ---------------------------------------------------------------
+[[concept]]
+id = 'op-onde'
+label = 'Équation d’onde et onde plane'
+sheet = '''
+Sans charges ni courants, Maxwell s'écrit :
+
+$$\vec\nabla\cdot\vec E = 0 \quad \vec\nabla\cdot\vec B = 0 \quad \vec\nabla\wedge\vec E = -\frac{\partial\vec B}{\partial t} \quad \vec\nabla\wedge\vec B = \mu_0\varepsilon_0\frac{\partial\vec E}{\partial t}$$
+
+**Méthode :**
+1. On prend le rotationnel de Maxwell-Faraday.
+2. On utilise $\vec\nabla\wedge(\vec\nabla\wedge\vec E) = \vec\nabla(\vec\nabla\cdot\vec E) - \Delta\vec E$, avec $\vec\nabla\cdot\vec E = 0$.
+3. On permute les dérivées en espace et en temps, puis on utilise Maxwell-Ampère.
+
+$$\Delta\vec E - \frac{1}{c^2}\frac{\partial^2\vec E}{\partial t^2} = \vec 0 \qquad \Delta\vec B - \frac{1}{c^2}\frac{\partial^2\vec B}{\partial t^2} = \vec 0$$
+
+**Onde plane progressive harmonique :**
+
+$$\vec E(\vec r,t) = \vec E_0\cos(\vec k\cdot\vec r - \omega t) \qquad \vec B(\vec r,t) = \vec B_0\cos(\vec k\cdot\vec r - \omega t)$$
+
+- $\vec k = k\,\vec n$ : vecteur d'onde, dans le sens de propagation ;
+- relation de dispersion dans le vide : $\omega = ck$ ;
+- $\lambda = \dfrac{2\pi}{k}$ et $T = \dfrac{\lambda}{c} = \dfrac{2\pi}{\omega}$.
+
+> [!retenir]
+> L'onde plane est une fiction : elle remplit tout l'espace. Une onde réelle est une **superposition** d'ondes planes (paquet d'ondes) :
+> $$\vec E(\vec r,t) = \int\frac{d^3k}{(2\pi)^3}\,\vec E(\vec k)\,e^{i(\vec k\cdot\vec r - \omega t)}$$
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Quelle équation vérifie $\vec E$ dans le vide ?'
+options = [
+  '$\Delta\vec E - \dfrac{1}{c^2}\dfrac{\partial^2\vec E}{\partial t^2} = \vec 0$',
+  '$\Delta\vec E + \dfrac{1}{c^2}\dfrac{\partial^2\vec E}{\partial t^2} = \vec 0$',
+  '$\Delta\vec E - \dfrac{1}{c}\dfrac{\partial\vec E}{\partial t} = \vec 0$',
+  '$\Delta\vec E = \vec 0$',
+]
+answer = [1]
+explain = '''$-\Delta\vec E = -\mu_0\varepsilon_0\,\partial_t^2\vec E$, avec $\mu_0\varepsilon_0 = 1/c^2$. Le signe $+$ donnerait des solutions qui explosent, pas des ondes.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = 'Une onde dans le vide a $\lambda = 600$ nm. Pulsation $\omega$, en $10^{15}$ rad/s ? ($c = 3{,}0\times10^8$ m/s)'
+answer = 3.14
+tolerance = 0.03
+hint = '$\omega = ck = 2\pi c/\lambda$.'
+explain = '$\omega = 2\pi\times3{,}0\times10^8/(6{,}0\times10^{-7}) = \pi\times10^{15} \approx 3{,}14\times10^{15}$ rad/s.'
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = 'Une onde plane progressive monochromatique transporte une énergie finie.'
+answer = false
+explain = 'Elle s’étend à l’infini avec une amplitude constante. Son énergie totale est infinie : c’est une fiction mathématique.'
+
+[[concept.question]]
+id = 'd'
+type = 'fill'
+text = 'Une superposition d’ondes planes de vecteurs d’onde voisins forme un paquet d’…'
+answer = ['ondes', 'onde']
+explain = 'C’est la décomposition spectrale : $\vec E(\vec r,t) = \int\frac{d^3k}{(2\pi)^3}\vec E(\vec k)e^{i(\vec k\cdot\vec r-\omega t)}$.'
+
+# ---------------------------------------------------------------
+[[concept]]
+id = 'op-complexe'
+label = 'Notation complexe et transversalité'
+sheet = '''
+**Champs complexes :**
+
+$$\underline{\vec E}(\vec r,t) = \vec E_0\,e^{i(\vec k\cdot\vec r - \omega t)} \qquad \underline{\vec B}(\vec r,t) = \vec B_0\,e^{i(\vec k\cdot\vec r - \omega t)}$$
+
+Les champs physiques sont les **parties réelles**.
+
+Les opérateurs deviennent des facteurs :
+
+$$\vec\nabla \to i\vec k \qquad \frac{\partial}{\partial t} \to -i\omega$$
+
+**Maxwell devient :**
+- $\vec k\cdot\vec E_0 = 0$ et $\vec k\cdot\vec B_0 = 0$ ;
+- $\vec k\wedge\vec E_0 = \omega\,\vec B_0$ ;
+- $\vec k\wedge\vec B_0 = -\dfrac{\omega}{c^2}\,\vec E_0$.
+
+**Conséquences :**
+- $\vec k$, $\vec E$ et $\vec B$ sont orthogonaux deux à deux : l'onde est **transverse** ;
+- $(\vec k, \vec E, \vec B)$ forme un trièdre direct ;
+- $\vec B = \dfrac{\vec k\wedge\vec E}{\omega} = \dfrac{\vec n\wedge\vec E}{c}$ ;
+- les normes vérifient $E_0 = c\,B_0$.
+
+> [!piege]
+> Les produits (énergie, Poynting) se calculent avec les **champs réels**. Le produit de deux parties réelles n'est pas la partie réelle du produit.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'En notation complexe, par quoi remplace-t-on $\vec\nabla$ et $\partial/\partial t$ ?'
+options = [
+  '$\vec\nabla \to i\vec k$ et $\partial_t \to -i\omega$',
+  '$\vec\nabla \to -i\vec k$ et $\partial_t \to i\omega$',
+  '$\vec\nabla \to i\vec k$ et $\partial_t \to i\omega$',
+  '$\vec\nabla \to \vec k$ et $\partial_t \to -\omega$',
+]
+answer = [1]
+explain = '''On dérive $e^{i(\vec k\cdot\vec r-\omega t)}$ : la dérivée en espace sort $i\vec k$, celle en temps sort $-i\omega$. Les signes inverses correspondent à la convention $e^{i(\omega t - \vec k\cdot\vec r)}$, qui n'est pas celle du cours.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Onde plane dans le vide se propageant suivant $\vec n$. Que vaut $\vec B$ ?'
+options = [
+  '$\dfrac{\vec n\wedge\vec E}{c}$',
+  '$\dfrac{\vec E\wedge\vec n}{c}$',
+  '$c\,\vec n\wedge\vec E$',
+  '$\dfrac{\vec n\cdot\vec E}{c}$',
+]
+answer = [1]
+explain = '''$\vec k\wedge\vec E = \omega\vec B$ et $\vec k = (\omega/c)\vec n$. L'ordre $\vec E\wedge\vec n$ donne $-\vec B$ : le trièdre ne serait plus direct.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = 'Une onde dans le vide a $E_0 = 300$ V/m. Amplitude $B_0$, en microteslas ? ($c = 3{,}0\times10^8$ m/s)'
+answer = 1
+tolerance = 0.01
+explain = '$B_0 = E_0/c = 300/(3{,}0\times10^8) = 1{,}0\times10^{-6}$ T.'
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = 'Dans le vide, une onde plane peut avoir une composante de $\vec E$ le long de $\vec k$.'
+answer = false
+explain = '$\vec\nabla\cdot\vec E = 0$ donne $i\vec k\cdot\vec E_0 = 0$. Le champ est transverse.'
+
+# ---------------------------------------------------------------
+[[concept]]
+id = 'op-poynting'
+label = 'Énergie, vecteur de Poynting, puissance'
+sheet = '''
+**Densités d'énergie** (champs réels) :
+
+$$u_e = \frac12\varepsilon_0E^2 \qquad u_m = \frac{B^2}{2\mu_0}$$
+
+Pour une onde plane dans le vide, $E = cB$ donc $u_e = u_m$.
+
+**Vecteur de Poynting :**
+
+$$\vec S = \frac{\vec E\wedge\vec B}{\mu_0}$$
+
+Pour une onde plane, $\vec S = \dfrac{E^2}{\mu_0 c}\,\vec n$ : il est colinéaire à $\vec k$.
+
+**Identité de Poynting sans charges :**
+
+$$\vec\nabla\cdot\vec S + \frac{\partial}{\partial t}(u_e + u_m) = 0 \qquad \oiint_S\vec S\cdot d\vec S + \frac{dU_{em}}{dt} = 0$$
+
+**Avec des charges** (TD 5) : le champ cède la puissance $\vec\jmath\cdot\vec E$ aux porteurs.
+
+$$\vec\nabla\cdot\vec S + \frac{\partial}{\partial t}(u_e + u_m) = -\vec\jmath\cdot\vec E$$
+
+**Puissance** à travers une surface : $P = \displaystyle\iint\vec S\cdot d\vec S$.
+Pour une surface $\mathcal A$ normale à la propagation : $P = \dfrac{E^2}{\mu_0 c}\,\mathcal A$.
+
+**Moyenne temporelle :** $\langle\cos^2(kx - \omega t)\rangle = \dfrac12$.
+
+> [!retenir]
+> Seule la force électrique travaille : $P_1 = q\,\vec E\cdot\vec v$. La force magnétique $q\,\vec v\wedge\vec B$ est perpendiculaire à $\vec v$.
+
+> [!piege]
+> Ne pas confondre la surface $S$ et le vecteur de Poynting $\vec S$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Quelle est l’identité de Poynting locale en présence de charges ?'
+options = [
+  '$\vec\nabla\cdot\vec S + \dfrac{\partial u_{em}}{\partial t} = -\vec\jmath\cdot\vec E$',
+  '$\vec\nabla\cdot\vec S + \dfrac{\partial u_{em}}{\partial t} = +\vec\jmath\cdot\vec E$',
+  '$\vec\nabla\cdot\vec S + \dfrac{\partial u_{em}}{\partial t} = 0$',
+  '$\vec\nabla\cdot\vec S - \dfrac{\partial u_{em}}{\partial t} = -\vec\jmath\cdot\vec E$',
+]
+answer = [1]
+explain = '''L'énergie du champ diminue quand il fournit $\vec\jmath\cdot\vec E$ aux charges. Le second membre nul est le cas sans charges.'''
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = 'Pour une onde plane dans le vide, la densité d’énergie électrique est égale à la densité d’énergie magnétique.'
+answer = true
+explain = '$u_e = \frac12\varepsilon_0 E^2 = \frac12\varepsilon_0 c^2B^2 = \frac{B^2}{2\mu_0} = u_m$, car $\varepsilon_0\mu_0 c^2 = 1$.'
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = 'Onde plane, $E_0 = 100$ V/m, polarisation rectiligne. Intensité moyenne $\langle S\rangle$, en W/m² ? ($\mu_0 c = 377\ \Omega$)'
+answer = 13.3
+tolerance = 0.2
+hint = '$\langle S\rangle = \dfrac{E_0^2}{2\mu_0 c}$.'
+explain = '''$\langle\cos^2\rangle = 1/2$, donc $\langle S\rangle = 100^2/(2\times377) \approx 13{,}3$ W/m². Oublier le $1/2$ donne $26{,}5$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = 'TD 5 : un champ $\vec E$, $\vec B$ agit sur une charge $q$ de vitesse $\vec v$. Quelle puissance reçoit la charge ?'
+options = [
+  '$q\,\vec E\cdot\vec v$',
+  '$q\,\vec E\cdot\vec v + q\,vB$',
+  '$q\,(\vec v\wedge\vec B)\cdot\vec v$',
+  '$q\,\vec E\wedge\vec v$',
+]
+answer = [1]
+explain = '''$(\vec v\wedge\vec B)\cdot\vec v = 0$ : la force magnétique ne travaille pas. Il reste $q\,\vec E\cdot\vec v$, qui devient $\vec\jmath\cdot\vec E$ par unité de volume.'''
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = 'TD 5 : à amplitudes égales sur $y$ et $z$, la puissance moyenne transportée dépend du déphasage $\Delta\phi$.'
+answer = false
+explain = 'Chaque $\cos^2$ a une moyenne $1/2$, quel que soit le déphasage. On obtient $\langle P\rangle = \mathcal A E_0^2/(\mu_0 c)$ pour toute polarisation.'
+
+# ---------------------------------------------------------------
+[[concept]]
+id = 'op-polar'
+label = 'Polarisation rectiligne et circulaire'
+sheet = '''
+La polarisation décrit la **direction de $\vec E$** dans le temps. Pour une onde suivant $Ox$ :
+
+$$\vec E(x,t) = E_{0y}\cos(kx - \omega t + \phi_y)\,\vec u_y + E_{0z}\cos(kx - \omega t + \phi_z)\,\vec u_z$$
+
+On étudie le déphasage $\Delta\phi = \phi_z - \phi_y$.
+
+**Rectiligne** ($\Delta\phi = 0$ ou $\pi$) :
+- $E_z/E_y = E_{0z}/E_{0y} = \tan\alpha$ est constant ;
+- $\vec E$ garde une direction fixe.
+
+**Circulaire** ($E_{0y} = E_{0z} = E_0$ et $\Delta\phi = \pm\pi/2$) :
+- $E_y = E_0\cos(kx - \omega t)$ et $E_z = \pm E_0\sin(kx - \omega t)$ ;
+- $E_y^2 + E_z^2 = E_0^2$ : le bout de $\vec E$ décrit un cercle ;
+- dans le cours : $\Delta\phi = +\pi/2$ donne **circulaire gauche** (sens trigonométrique) et $\Delta\phi = -\pi/2$ donne **circulaire droite** (sens horaire).
+
+Les autres cas donnent une polarisation **elliptique**.
+
+**Lames à retard** (axe rapide, axe lent) :
+- lame demi-onde ($\lambda/2$) : déphasage $\pi$, la direction rectiligne est symétrisée par rapport aux axes ;
+- lame quart d'onde ($\lambda/4$) : déphasage $\pi/2$, rectiligne à 45° des axes devient circulaire.
+
+> [!piege]
+> Le sens « gauche » ou « droite » dépend de la convention (point de vue de l'observateur). Garder celle du cours.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '$E_{0y} = E_{0z}$ et $\Delta\phi = \pi/2$. Quelle polarisation ?'
+options = [
+  'Circulaire',
+  'Rectiligne',
+  'Elliptique d’axes inclinés',
+  'Non polarisée',
+]
+answer = [1]
+explain = '''Amplitudes égales et quadrature : $E_y^2 + E_z^2 = E_0^2$, un cercle. Avec des amplitudes différentes, on aurait une ellipse d'axes $Oy$ et $Oz$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Quel dispositif transforme une polarisation rectiligne à 45° des axes en polarisation circulaire ?'
+options = [
+  'Une lame quart d’onde',
+  'Une lame demi-onde',
+  'Un polariseur',
+  'Une lame d’onde ($\lambda$)',
+]
+answer = [1]
+explain = '''La lame quart d'onde ajoute un déphasage $\pi/2$ entre les deux composantes. La lame demi-onde ajoute $\pi$ : la polarisation reste rectiligne, avec une autre direction.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = 'En polarisation rectiligne, le rapport $E_z/E_y$ est constant en tout point et à tout instant.'
+answer = true
+explain = 'Avec $\Delta\phi = 0$, les deux cosinus sont identiques. Le rapport vaut $E_{0z}/E_{0y} = \tan\alpha$.'
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = 'Polarisation rectiligne avec $E_{0y} = E_{0z}$. Angle $\alpha$ de $\vec E$ avec $Oy$, en degrés ?'
+answer = 45
+explain = '$\tan\alpha = E_{0z}/E_{0y} = 1$, donc $\alpha = 45°$.'

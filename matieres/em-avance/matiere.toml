@@ -1,0 +1,11 @@
+#:schema ../../schema/matiere.schema.json
+id = 'em-avance'
+title = 'Électromagnétisme avancé'
+subtitle = 'L3 PFA · cours de G. Kremer, TD de Z. Daouma'
+
+chapters = [
+  'chapitres/01-rappels.toml',
+  'chapitres/02-champ-em.toml',
+  'chapitres/03-ondes-planes.toml',
+  'chapitres/04-rayonnement.toml',
+]

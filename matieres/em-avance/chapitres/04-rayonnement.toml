@@ -1,0 +1,661 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '4'
+kicker = 'Chapitre 4 · TD 6, 7, 8'
+title = 'Rayonnement de particules chargées'
+
+# ---------------------------------------------------------------
+[[concept]]
+id = 'ry-lw'
+label = 'Potentiels et champs de Liénard-Wiechert'
+sheet = '''
+Une charge ponctuelle $q$ suit une trajectoire $\vec s(t)$. Ses densités sont :
+
+$$\rho(\vec r^{\prime},t^{\prime}) = q\,\delta^{(3)}\big(\vec r^{\prime} - \vec s(t^{\prime})\big) \qquad \vec\jmath = q\,\vec v(t^{\prime})\,\delta^{(3)}\big(\vec r^{\prime} - \vec s(t^{\prime})\big)$$
+
+On note $\vec R(t^{\prime}) = \vec r - \vec s(t^{\prime})$, $\vec u_R = \vec R/R$ et $\vec\beta = \vec v/c$.
+
+**Méthode :**
+1. On met $\rho$ dans le potentiel retardé, avec un $\delta(t^{\prime} - t + R/c)$ pour le temps.
+2. L'intégrale en espace se fait grâce au $\delta^{(3)}$.
+3. On pose $g(t^{\prime}) = t^{\prime} - t + R(t^{\prime})/c$. Alors $\displaystyle\int\frac{\delta(g)}{R}\,dt^{\prime} = \frac{1}{R(t_0)\,g^{\prime}(t_0)}$.
+4. Comme $\dfrac{dR}{dt^{\prime}} = -\vec u_R\cdot\vec v$, on a $g^{\prime} = 1 - \vec u_R\cdot\vec\beta$.
+
+**Potentiels de Liénard-Wiechert :**
+
+$$V(\vec r,t) = \frac{q}{4\pi\varepsilon_0}\left[\frac{1}{R\,(1 - \vec u_R\cdot\vec\beta)}\right]_{ret} \qquad \vec A(\vec r,t) = \frac{q\mu_0}{4\pi}\left[\frac{\vec v}{R\,(1 - \vec u_R\cdot\vec\beta)}\right]_{ret}$$
+
+**Champs** (calcul long, résultat à connaître) :
+
+$$\vec E = \frac{q}{4\pi\varepsilon_0}\left(\left[\frac{\vec u_R - \vec\beta}{\gamma^2R^2(1 - \vec u_R\cdot\vec\beta)^3}\right]_{ret} + \frac{1}{c^2}\left[\frac{\vec u_R\wedge\big((\vec u_R - \vec\beta)\wedge\vec a\big)}{R\,(1 - \vec u_R\cdot\vec\beta)^3}\right]_{ret}\right)$$
+
+$$\vec B = \frac{[\vec u_R]_{ret}\wedge\vec E}{c}$$
+
+- Le terme en $1/R^2$ est un champ **coulombien** (de vitesse).
+- Le terme en $1/R$ dépend de l'**accélération** : c'est le champ **rayonné**. Il domine à grande distance.
+
+> [!retenir]
+> C'est l'accélération des charges qui crée une onde électromagnétique rayonnée.
+
+> [!piege]
+> Tout est pris au **temps retardé** $t^{\prime}$. Le facteur $1/(1 - \vec u_R\cdot\vec\beta)$ grossit les potentiels quand la charge va vers l'observateur : « charge apparente » $q/(1-\vec u_R\cdot\vec\beta)$.
+
+[Voir l'annexe : la charge apparente selon Feynman →](#annexe)
+'''
+annexe = '''
+**Le facteur $1/(1 - v/c)$ par l'approche de Feynman** (annexe du cours).
+
+On remplace la charge par un petit cube de côté $a$ qui avance à $v$ vers le point d'observation. On le découpe en $N$ tranches d'épaisseur $w$.
+
+Chaque tranche est vue à son propre temps retardé. Pendant que l'information des tranches arrive, le cube avance. Tout se passe comme si le cube avait une longueur $b$ au lieu de $a$ :
+
+$$b = a + v\,\Delta t = a + \frac{v\,b}{c} \quad\Rightarrow\quad b = \frac{a}{1 - v/c}$$
+
+La charge « vue » est donc $q\,b/a$, et :
+
+$$V = \frac{q}{4\pi\varepsilon_0}\left[\frac{1}{r\,(1 - v/c)}\right]_{ret}$$
+
+Le résultat ne dépend pas de la taille du cube. Il vaut donc pour une charge ponctuelle. Dans le cas général, $v$ est remplacé par sa projection $\vec v\cdot\vec u_R$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Quel est le potentiel scalaire de Liénard-Wiechert ?'
+options = [
+  '$\dfrac{q}{4\pi\varepsilon_0}\left[\dfrac{1}{R\,(1 - \vec u_R\cdot\vec\beta)}\right]_{ret}$',
+  '$\dfrac{q}{4\pi\varepsilon_0}\left[\dfrac{1}{R\,(1 + \vec u_R\cdot\vec\beta)}\right]_{ret}$',
+  '$\dfrac{q}{4\pi\varepsilon_0}\left[\dfrac{1 - \vec u_R\cdot\vec\beta}{R}\right]_{ret}$',
+  '$\dfrac{q}{4\pi\varepsilon_0}\dfrac{1}{R(t)}$',
+]
+answer = [1]
+explain = '''Le facteur vient de $g^{\prime}(t^{\prime}) = 1 + \frac1c\frac{dR}{dt^{\prime}} = 1 - \vec u_R\cdot\vec\beta$. Le potentiel coulombien instantané en $1/R(t)$ oublie le retard.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Quel terme du champ $\vec E$ d’une charge en mouvement est rayonné ?'
+options = [
+  'Le terme en $1/R$, proportionnel à l’accélération',
+  'Le terme en $1/R^2$, qui dépend de la vitesse',
+  'Les deux termes, de façon égale',
+  'Aucun : seul $\vec B$ rayonne',
+]
+answer = [1]
+explain = '''Le flux de $\vec S \propto E^2$ à travers une sphère de rayon $R$ varie en $E^2R^2$. Seul un champ en $1/R$ donne un flux qui ne tend pas vers zéro.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = 'Une charge va droit vers l’observateur avec $\beta = 0{,}5$. Par quel facteur son potentiel est-il multiplié par rapport à Coulomb (même $R$ retardé) ?'
+answer = 2
+explain = '$\vec u_R\cdot\vec\beta = 0{,}5$, donc le facteur vaut $1/(1 - 0{,}5) = 2$.'
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = 'Que vaut $g^{\prime}(t^{\prime})$ pour $g(t^{\prime}) = t^{\prime} - t + R(t^{\prime})/c$ ?'
+options = [
+  '$1 - \vec u_R\cdot\vec\beta$',
+  '$1 + \vec u_R\cdot\vec\beta$',
+  '$1 - \beta^2$',
+  '$\vec u_R\cdot\vec\beta$',
+]
+answer = [1]
+hint = '$\vec R = \vec r - \vec s(t^{\prime})$, avec $\vec r$ fixe.'
+explain = '''$\frac{dR}{dt^{\prime}} = \vec u_R\cdot\frac{d\vec R}{dt^{\prime}} = -\vec u_R\cdot\vec v$. Donc $g^{\prime} = 1 - \vec u_R\cdot\vec v/c$. Le signe $+$ oublie que $\vec R$ part de la charge vers l'observateur.'''
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = 'Le champ magnétique d’une charge en mouvement vérifie $\vec B = [\vec u_R]_{ret}\wedge\vec E/c$.'
+answer = true
+explain = '$\vec B$ est perpendiculaire à $\vec E$ et à la direction source-observateur prise au temps retardé.'
+
+# ---------------------------------------------------------------
+[[concept]]
+id = 'ry-uniforme'
+label = 'Charge en mouvement uniforme'
+sheet = '''
+Ici $\vec v$ est constant et $\vec a = \vec 0$. Seul le terme coulombien reste.
+
+On veut $\vec E$ en fonction du temps **présent** $t$. On note $\theta$ l'angle entre $\vec v$ et $\vec R(t)$.
+
+**Relations utiles :**
+- $R(t^{\prime}) = c\,(t - t^{\prime})$ : distance parcourue par l'onde ;
+- $\vec R(t) = \vec R(t^{\prime}) - \vec\beta\,R(t^{\prime})$ ;
+- $R(t^{\prime}) - \vec R(t^{\prime})\cdot\vec\beta = R(t)\sqrt{1 - \beta^2\sin^2\theta}$.
+
+**Résultat :**
+
+$$\vec E(\vec r,t) = \frac{q}{4\pi\varepsilon_0}\,\frac{(1 - \beta^2)\,\vec u_R(t)}{R^2(t)\,(1 - \beta^2\sin^2\theta)^{3/2}}$$
+
+- $\vec E$ est **radial** et pointe depuis la position **instantanée**, pas retardée.
+- Les effets de retard se compensent exactement.
+- Si $\beta \to 0$, on retrouve le champ de Coulomb.
+- Le champ est renforcé de $\gamma$ à $\theta = \pi/2$ et affaibli de $1/\gamma^2$ dans l'axe.
+
+**Pas de rayonnement.** $\vec S$ est orthoradial ($\vec E$ radial, $\vec B$ orthoradial). Son flux à travers une sphère est nul :
+
+$$P = \oiint\vec S\cdot d\vec S = 0$$
+
+> [!retenir]
+> Explication par Lorentz : dans le référentiel propre, champ de Coulomb. On passe au laboratoire avec $E_\parallel^{\prime} = E_\parallel$ et $E_\perp^{\prime} = \gamma E_\perp$. La direction radiale est conservée.
+
+> [!piege]
+> Pour une charge **accélérée**, cette compensation n'existe plus. Le champ ne pointe plus vers la position instantanée.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = 'Pour une charge en mouvement uniforme, $\vec E$ pointe depuis la position instantanée de la charge.'
+answer = true
+explain = 'Les effets de retard se compensent exactement. Le facteur $\vec u_R(t)$ est pris au temps présent.'
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = 'Charge uniforme, $\beta = 0{,}6$. Rapport $E/E_{\text{Coulomb}}$ à même distance, perpendiculairement à $\vec v$ ($\theta = \pi/2$) ?'
+answer = 1.25
+tolerance = 0.01
+hint = 'À $\theta = \pi/2$, le facteur vaut $(1-\beta^2)/(1-\beta^2)^{3/2}$.'
+explain = '$(1-\beta^2)^{-1/2} = 1/0{,}8 = 1{,}25 = \gamma$.'
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = 'Même charge ($\beta = 0{,}6$). Rapport $E/E_{\text{Coulomb}}$ dans la direction du mouvement ($\theta = 0$) ?'
+answer = 0.64
+tolerance = 0.01
+after = 'b'
+explain = 'À $\theta = 0$, le facteur vaut $1 - \beta^2 = 0{,}64 = 1/\gamma^2$.'
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = 'Quelle puissance rayonne une charge en mouvement rectiligne uniforme ?'
+options = [
+  'Zéro',
+  '$\dfrac{q^2v^2}{6\pi\varepsilon_0c^3}$',
+  'Une puissance qui croît comme $\gamma^4$',
+  'Une puissance infinie si $\beta \to 1$',
+]
+answer = [1]
+explain = '''$\vec S$ est perpendiculaire à $\vec u_R$ sur la sphère : le flux est nul. Il faut une accélération pour rayonner. La formule en $v^2$ remplace à tort $a$ par $v$ dans Larmor.'''
+
+# ---------------------------------------------------------------
+[[concept]]
+id = 'ry-dipole'
+label = 'Dipôle oscillant : champs et puissance'
+sheet = '''
+Charge $+q$ oscillant sur $Oz$ autour de $-q$ fixe : $z(t^{\prime}) = z_0\,e^{-i\omega t^{\prime}}$. Moment dipolaire $d_0 = q z_0$.
+
+**Approximations :**
+- $r \gg z_0$ : on observe loin ; $t^{\prime} \approx t - r/c$ ;
+- $\lambda \gg z_0$ : $v \ll c$, limite non relativiste ;
+- $r \gg \lambda$ : zone de rayonnement.
+
+**Potentiels à grande distance** (DL à l'ordre 1 en $\beta$ pour $V$) :
+
+$$V = \frac{d_0}{4\pi\varepsilon_0}\,\frac{\omega}{c}\,\frac{\sin(kr - \omega t)}{r}\cos\theta \qquad \underline{\vec A} = -i\,\frac{\mu_0 d_0\omega}{4\pi}\,\frac{e^{i(kr - \omega t)}}{r}\,\vec u_z$$
+
+Le terme d'ordre 0 de $V$ est compensé par la charge $-q$ fixe.
+
+**Champs rayonnés :**
+
+$$\underline{\vec E} = -\frac{d_0\,\omega^2}{4\pi\varepsilon_0c^2}\,\frac{e^{i(kr - \omega t)}}{r}\,\sin\theta\,\vec u_\theta \qquad \underline{\vec B} = -\frac{d_0\,\omega^2}{4\pi\varepsilon_0c^3}\,\frac{e^{i(kr - \omega t)}}{r}\,\sin\theta\,\vec u_\phi$$
+
+**Poynting moyen et puissance :**
+
+$$\langle\vec S\rangle = \frac{d_0^2\,\omega^4}{32\pi^2\varepsilon_0c^3}\,\frac{\sin^2\theta}{r^2}\,\vec u_r \qquad \langle P\rangle = \frac{d_0^2\,\omega^4}{12\pi\varepsilon_0c^3}$$
+
+On utilise $\displaystyle\int_0^{2\pi}\!\!\int_0^\pi\sin^3\theta\,d\theta\,d\phi = \frac{8\pi}{3}$.
+
+> [!retenir]
+> Diagramme en « donut » : rien sur l'axe du dipôle ($\theta = 0$), maximum à $\theta = \pi/2$. La puissance varie en $\omega^4$.
+
+> [!piege]
+> $\langle S\rangle$ décroît en $1/r^2$, mais $\langle P\rangle$ ne dépend pas de $r$ : l'énergie part bien à l'infini.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Quelle est la puissance moyenne rayonnée par un dipôle oscillant ?'
+options = [
+  '$\dfrac{d_0^2\,\omega^4}{12\pi\varepsilon_0c^3}$',
+  '$\dfrac{d_0^2\,\omega^4}{6\pi\varepsilon_0c^3}$',
+  '$\dfrac{d_0^2\,\omega^2}{12\pi\varepsilon_0c^3}$',
+  '$\dfrac{d_0^2\,\omega^4}{32\pi^2\varepsilon_0c^3}$',
+]
+answer = [1]
+explain = '''$\langle S\rangle$ intégré sur la sphère : $\frac{d_0^2\omega^4}{32\pi^2\varepsilon_0c^3}\times\frac{8\pi}{3}$. La forme avec $6\pi$ oublie la moyenne $\langle\cos^2\rangle = 1/2$. Celle avec $32\pi^2$ est le préfacteur de $\langle S\rangle$, pas la puissance.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Dans quelle direction un dipôle oscillant selon $Oz$ ne rayonne-t-il pas ?'
+options = [
+  'Le long de $Oz$ ($\theta = 0$)',
+  'Dans le plan $xOy$ ($\theta = \pi/2$)',
+  'À $\theta = \pi/4$',
+  'Il rayonne dans toutes les directions',
+]
+answer = [1]
+explain = '''$\langle S\rangle \propto \sin^2\theta$ : nul sur l'axe, maximal dans le plan équatorial.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = 'On double la fréquence d’un dipôle oscillant, à $d_0$ constant. Par combien la puissance rayonnée est-elle multipliée ?'
+answer = 16
+explain = '$\langle P\rangle \propto \omega^4$, et $2^4 = 16$.'
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = 'Quelle approximation garantit la limite non relativiste du dipôle ?'
+options = [
+  '$\lambda \gg z_0$',
+  '$r \gg z_0$',
+  '$r \gg \lambda$',
+  '$z_0 \gg \lambda$',
+]
+answer = [1]
+explain = '''$v_{max} = \omega z_0$, donc $v/c = 2\pi z_0/\lambda \ll 1$. $r \gg z_0$ sert pour $t^{\prime} \approx t - r/c$ ; $r \gg \lambda$ pour la zone de rayonnement.'''
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = 'Le champ $\vec E$ rayonné par le dipôle est dans le plan formé par le dipôle et le point d’observation.'
+answer = true
+explain = '$\vec E$ est porté par $\vec u_\theta$, qui est dans ce plan. $\vec B$, porté par $\vec u_\phi$, lui est perpendiculaire.'
+
+# ---------------------------------------------------------------
+[[concept]]
+id = 'ry-larmor'
+label = 'Formule de Larmor, classique et relativiste'
+sheet = '''
+**Limite non relativiste** ($\beta \ll 1$). Le champ rayonné devient :
+
+$$\vec E \simeq \frac{q}{4\pi\varepsilon_0c^2}\,\frac{\big[\vec u_R\wedge(\vec u_R\wedge\vec a)\big]_{ret}}{R}$$
+
+Avec $\vec a$ selon $\vec u_z$ : $\vec E = \dfrac{q\,a(t - r/c)}{4\pi\varepsilon_0c^2}\,\dfrac{\sin\theta}{r}\,\vec u_\theta$.
+
+$$\vec S = \frac{q^2a^2}{16\pi^2\varepsilon_0c^3}\,\frac{\sin^2\theta}{r^2}\,\vec u_r$$
+
+**Formule de Larmor classique :**
+
+$$P(t) = \frac{2q^2}{4\pi\varepsilon_0}\,\frac{a^2(t - r/c)}{3c^3} = \frac{q^2a^2}{6\pi\varepsilon_0c^3}$$
+
+Pour le dipôle : $\langle a^2\rangle = z_0^2\omega^4/2$, et on retrouve $\langle P\rangle = \dfrac{d_0^2\omega^4}{12\pi\varepsilon_0c^3}$.
+
+**Formule relativiste** (TD 6). Dans le référentiel instantané de la particule, Larmor classique vaut. On l'écrit avec un invariant :
+
+$$a^\mu = \gamma\frac{dv^\mu}{dt} \qquad a_\mu a^\mu = -\gamma^6\big(a^2 - (\vec\beta\wedge\vec a)^2\big)$$
+
+$$P = -\frac{q^2}{6\pi\varepsilon_0c^3}\,a_\mu a^\mu = \frac{q^2\gamma^6}{6\pi\varepsilon_0c^3}\big(a^2 - (\vec\beta\wedge\vec a)^2\big)$$
+
+**Deux cas :**
+- $\vec a \parallel \vec\beta$ (linéaire) : $P = \dfrac{q^2a^2\gamma^6}{6\pi\varepsilon_0c^3}$ ;
+- $\vec a \perp \vec\beta$ (circulaire) : $P = \dfrac{q^2a^2\gamma^4}{6\pi\varepsilon_0c^3}$.
+
+> [!piege]
+> $a_\mu a^\mu$ est **négatif** (quadrivecteur du genre espace). Il faut un signe moins pour que $P > 0$.
+
+> [!retenir]
+> Si $\beta \to 1$, $\gamma \to \infty$ : la puissance rayonnée diverge. On ne peut pas accélérer une charge jusqu'à $c$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Quelle est la formule de Larmor non relativiste ?'
+options = [
+  '$P = \dfrac{q^2a^2}{6\pi\varepsilon_0c^3}$',
+  '$P = \dfrac{q^2a^2}{12\pi\varepsilon_0c^3}$',
+  '$P = \dfrac{q^2a^2}{6\pi\varepsilon_0c^2}$',
+  '$P = \dfrac{q^2a}{6\pi\varepsilon_0c^3}$',
+]
+answer = [1]
+explain = '''$\frac{2q^2}{4\pi\varepsilon_0}\frac{a^2}{3c^3} = \frac{q^2a^2}{6\pi\varepsilon_0c^3}$. La version en $12\pi$ est une moyenne temporelle pour une accélération sinusoïdale, pas la puissance instantanée.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = 'Un électron a une accélération $a = 1{,}0\times10^{20}$ m/s². Puissance rayonnée, en $10^{-14}$ W ? ($e = 1{,}60\times10^{-19}$ C)'
+answer = 5.71
+tolerance = 0.06
+hint = '$P = e^2a^2/(6\pi\varepsilon_0c^3)$, avec $\varepsilon_0 = 8{,}85\times10^{-12}$ F/m.'
+explain = '$P = (1{,}60\times10^{-19})^2(10^{20})^2/(6\pi\times8{,}85\times10^{-12}\times(3{,}0\times10^8)^3) \approx 5{,}7\times10^{-14}$ W.'
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'Formule de Larmor relativiste, accélération linéaire ($\vec a \parallel \vec\beta$). Quelle puissance de $\gamma$ ?'
+options = [
+  '$\gamma^6$',
+  '$\gamma^4$',
+  '$\gamma^2$',
+  '$\gamma^0$ : pas de dépendance',
+]
+answer = [1]
+explain = '''$\vec\beta\wedge\vec a = \vec 0$, il reste $\gamma^6a^2$. Pour $\vec a \perp \vec\beta$, $(\vec\beta\wedge\vec a)^2 = \beta^2a^2$ et $\gamma^6(1-\beta^2) = \gamma^4$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = 'L’invariant $a_\mu a^\mu$ est positif.'
+answer = false
+explain = '$a_\mu a^\mu = -\gamma^6(a^2 - (\vec\beta\wedge\vec a)^2) \leq 0$. Dans la limite $\beta \to 0$, il vaut $-a^2$. D’où le signe moins dans la formule de $P$.'
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = 'Quel est le diagramme de rayonnement d’une charge non relativiste accélérée selon $Oz$ ?'
+options = [
+  'Un « donut » en $\sin^2\theta$, vide sur l’axe $Oz$',
+  'Une sphère : rayonnement isotrope',
+  'Un lobe en $\cos^2\theta$, maximal sur l’axe $Oz$',
+  'Un cône étroit vers l’avant',
+]
+answer = [1]
+explain = '''$S \propto \sin^2\theta$, comme le dipôle. Le cône étroit vers l'avant n'apparaît qu'en régime ultra-relativiste.'''
+
+# ---------------------------------------------------------------
+[[concept]]
+id = 'ry-diffusion'
+label = 'Diffusion de la lumière : bleu du ciel'
+sheet = '''
+Modèle de Thomson (TD 7). Un électron lié est un oscillateur harmonique amorti, forcé par $\underline{\vec E} = \vec E_0\,e^{i(kz - \omega t)}$, avec $\vec E_0 \parallel Ox$ :
+
+$$m\ddot{\underline x} + m\Gamma\dot{\underline x} + m\omega_0^2\underline x = qE_0\,e^{-i\omega t}$$
+
+**Régime permanent :**
+
+$$\underline x(t) = \frac{qE_0}{m}\,\frac{e^{-i\omega t}}{\omega_0^2 - \omega^2 - i\Gamma\omega} \qquad \underline d_0 = q\,\underline x_0$$
+
+**Polarisabilité** (en m³) : $\underline d_0 = \varepsilon_0\,\alpha(\omega)\,E_0$ avec
+
+$$\alpha(\omega) = \frac{q^2}{m\varepsilon_0}\,\frac{1}{\omega_0^2 - \omega^2 - i\Gamma\omega}$$
+
+**Puissances :**
+- rayonnée : $\langle P\rangle = \dfrac{\varepsilon_0\,\omega^4\,|\alpha|^2E_0^2}{12\pi c^3}$ ;
+- incidente (par unité de surface) : $I = \dfrac12\varepsilon_0cE_0^2$.
+
+**Section efficace** $\sigma = \langle P\rangle / I$, avec $r_0 = \dfrac{q^2}{4\pi\varepsilon_0mc^2}$ :
+
+$$\sigma(\omega) = \frac{8\pi}{3}\,r_0^2\,\frac{\omega^4}{(\omega_0^2 - \omega^2)^2 + \Gamma^2\omega^2}$$
+
+**Deux limites :**
+- Thomson ($\omega \gg \omega_0$, rayons X) : $\sigma_T = \dfrac{8\pi}{3}r_0^2 \approx 6{,}65\times10^{-29}$ m², indépendant de $\omega$ ;
+- Rayleigh ($\omega \ll \omega_0$, visible sur les molécules d'air) : $\sigma_R = \sigma_T\left(\dfrac{\omega}{\omega_0}\right)^4 \propto \dfrac{1}{\lambda^4}$.
+
+> [!retenir]
+> Rayleigh : le bleu est plus diffusé que le rouge. Le ciel est bleu. Au coucher, le trajet est long : le bleu est retiré du faisceau direct et le Soleil paraît rouge.
+
+> [!piege]
+> Dans Rayleigh, c'est $\omega^4$ (donc $1/\lambda^4$), pas $\omega^2$. Le facteur $1/\lambda^4$ vient du $\omega^4$ de la puissance dipolaire.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Quelle est la section efficace dans la limite de Rayleigh ($\omega \ll \omega_0$) ?'
+options = [
+  '$\dfrac{8\pi}{3}r_0^2\left(\dfrac{\omega}{\omega_0}\right)^4$',
+  '$\dfrac{8\pi}{3}r_0^2$',
+  '$\dfrac{8\pi}{3}r_0^2\left(\dfrac{\omega_0}{\omega}\right)^4$',
+  '$\dfrac{8\pi}{3}r_0^2\left(\dfrac{\omega}{\omega_0}\right)^2$',
+]
+answer = [1]
+explain = '''Le dénominateur devient $\omega_0^4$ et il reste $\omega^4$ au numérateur. La valeur sans facteur est la limite de Thomson, pour $\omega \gg \omega_0$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = 'Rayleigh, $\lambda_{bleu} = 450$ nm, $\lambda_{rouge} = 650$ nm. Rapport $\sigma_{bleu}/\sigma_{rouge}$ ?'
+answer = 4.35
+tolerance = 0.05
+explain = '$\sigma \propto 1/\lambda^4$, donc $(650/450)^4 \approx 4{,}35$.'
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = 'Section efficace de Thomson, en $10^{-29}$ m² ? ($r_0 = 2{,}82\times10^{-15}$ m)'
+answer = 6.66
+tolerance = 0.05
+explain = '$\sigma_T = \frac{8\pi}{3}r_0^2 = 8{,}38\times(2{,}82\times10^{-15})^2 \approx 6{,}66\times10^{-29}$ m².'
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = 'Quelle est l’intensité moyenne d’une onde plane d’amplitude $E_0$ ?'
+options = [
+  '$\dfrac12\varepsilon_0cE_0^2$',
+  '$\varepsilon_0cE_0^2$',
+  '$\dfrac12\varepsilon_0E_0^2$',
+  '$\dfrac{E_0^2}{\mu_0}$',
+]
+answer = [1]
+explain = '''$\langle S\rangle = E_0^2/(2\mu_0c) = \frac12\varepsilon_0cE_0^2$. $\frac12\varepsilon_0E_0^2$ est une densité d'énergie (J/m³), pas une intensité (W/m²).'''
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = 'Dans la limite de Thomson, l’électron se comporte presque comme un électron libre.'
+answer = true
+explain = 'Pour $\omega \gg \omega_0$, la force de rappel $m\omega_0^2x$ est négligeable devant $m\ddot x$. La section efficace ne dépend plus de la fréquence.'
+
+[[concept.question]]
+id = 'f'
+type = 'mcq'
+text = 'Quelle est l’unité de la polarisabilité $\alpha(\omega)$ définie par $d_0 = \varepsilon_0\alpha E_0$ ?'
+options = [
+  'm³',
+  'm²',
+  'C·m',
+  'Sans dimension',
+]
+answer = [1]
+explain = '''$d_0$ en C·m, $\varepsilon_0E_0$ en C/m². Le rapport est en m³ : un volume, de l'ordre de la taille de l'atome au cube.'''
+
+# ---------------------------------------------------------------
+[[concept]]
+id = 'ry-relat'
+label = 'Particule relativiste : accélération linéaire ou circulaire'
+sheet = '''
+En régime relativiste, le champ rayonné est :
+
+$$\vec E \simeq \frac{q}{4\pi\varepsilon_0c^2}\left[\frac{\vec u_R\wedge\big((\vec u_R - \vec\beta)\wedge\vec a\big)}{R\,(1 - \vec u_R\cdot\vec\beta)^3}\right]_{ret}$$
+
+**Puissance émise ou reçue.** L'énergie reçue en $dt$ a été émise en $dt^{\prime}$, avec
+
+$$\frac{dt}{dt^{\prime}} = 1 - \vec\beta\cdot\vec u_R$$
+
+La puissance émise à $t^{\prime}$ contient donc un facteur $(1 - \beta\cos\theta)$ de plus.
+
+**Accélération linéaire** ($\vec a \parallel \vec\beta$, $\theta$ angle avec $\vec v$) :
+
+$$\frac{dP(t^{\prime})}{d\Omega} \propto \frac{\sin^2\theta}{(1 - \beta\cos\theta)^5} \qquad P = \frac{q^2a^2\gamma^6}{6\pi\varepsilon_0c^3}$$
+
+- rien dans la direction de $\vec v$ ;
+- lobes inclinés vers l'avant ; ultra-relativiste : maximum à $\theta_{max} \simeq \dfrac{1}{2\gamma}$.
+
+**Accélération circulaire** ($\vec a \perp \vec\beta$). Dans le plan $\phi = 0$ :
+
+$$\frac{dP(t^{\prime})}{d\Omega} \propto \frac{(\cos\theta - \beta)^2}{(1 - \beta\cos\theta)^5} \qquad P = \frac{q^2a^2\gamma^4}{6\pi\varepsilon_0c^3}$$
+
+- rayonnement nul pour $\cos\theta_c = \beta$, soit $\theta_c \simeq \dfrac{1}{\gamma}$ ;
+- tout est concentré dans un cône étroit vers l'avant.
+
+**À force égale** (TD 8). On a $F_\parallel = \gamma^3ma$ et $F_\perp = \gamma ma$ :
+
+$$P_\parallel = \frac{q^2F^2}{6\pi\varepsilon_0c^3m^2} \qquad P_\perp = \frac{q^2\gamma^2F^2}{6\pi\varepsilon_0c^3m^2} \qquad \frac{P_\perp}{P_\parallel} = \gamma^2$$
+
+> [!piege]
+> À **accélération** égale, le linéaire rayonne plus ($\gamma^6$ contre $\gamma^4$). À **force** égale, c'est le circulaire ($\gamma^2$ fois plus). Bien lire ce qui est fixé.
+
+> [!retenir]
+> $P_\perp \propto \gamma^2F^2/m^2$ : à force et énergie égales, un électron rayonne $(m_p/m_e)^4 \approx 10^{13}$ fois plus qu'un proton.
+
+[Voir l'annexe : $\theta_{max} = 1/(2\gamma)$ →](#annexe)
+'''
+annexe = '''
+**Angle du maximum, accélération linéaire.** On pose $u = \cos\theta$ et on cherche le maximum de
+
+$$f(u) = \frac{1 - u^2}{(1 - \beta u)^5}$$
+
+$f^{\prime}(u) = 0$ donne $-2u(1 - \beta u) + 5\beta(1 - u^2) = 0$, soit
+
+$$\beta = \frac{2u}{5 - 3u^2}$$
+
+En ultra-relativiste, $\theta$ est petit : $u \simeq 1 - \theta^2/2$. On a aussi $\beta \simeq 1 - \dfrac{1}{2\gamma^2}$.
+
+Au premier ordre : $1 - \dfrac{1}{2\gamma^2} \simeq 1 - 2\theta^2$, d'où
+
+$$\theta_{max} \simeq \frac{1}{2\gamma}$$
+
+**Angle d'annulation, cas circulaire.** $(\cos\theta_c - \beta)^2 = 0$ donne $\cos\theta_c = \beta$.
+Avec $\cos\theta_c \simeq 1 - \theta_c^2/2$ et $1 - \beta \simeq \dfrac{1}{2\gamma^2}$, on trouve $\theta_c \simeq \dfrac1\gamma$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'À force égale, quel est le rapport $P_\perp/P_\parallel$ pour une particule ultra-relativiste ?'
+options = [
+  '$\gamma^2$',
+  '$1/\gamma^2$',
+  '$\gamma^4$',
+  '$1$',
+]
+answer = [1]
+hint = '$F_\perp = \gamma ma$ et $F_\parallel = \gamma^3ma$.'
+explain = '''$P_\perp \propto \gamma^4a^2 = \gamma^2F^2/m^2$ et $P_\parallel \propto \gamma^6a^2 = F^2/m^2$. Le rapport $1/\gamma^2$ vient de la comparaison à accélération égale, à l'envers.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = 'TD 8 : électrons à $\beta = 0{,}99999999999996$. Rapport $P_\perp/P_\parallel$ à force égale, en $10^{13}$ ?'
+answer = 1.25
+tolerance = 0.02
+hint = 'Le rapport vaut $\gamma^2 = 1/(1-\beta^2)$, et $1 - \beta^2 \simeq 2(1-\beta)$.'
+explain = '$1 - \beta = 4\times10^{-14}$, donc $1 - \beta^2 \simeq 8\times10^{-14}$ et $\gamma^2 \simeq 1{,}25\times10^{13}$.'
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'Accélération linéaire, ultra-relativiste. À quel angle de $\vec v$ le rayonnement est-il maximal ?'
+options = [
+  '$\theta_{max} \simeq \dfrac{1}{2\gamma}$',
+  '$\theta_{max} \simeq \dfrac{1}{\gamma}$',
+  '$\theta = 0$, exactement le long de $\vec v$',
+  '$\theta = \pi/2$',
+]
+answer = [1]
+explain = '''Le maximum de $\sin^2\theta/(1-\beta\cos\theta)^5$ est en $1/(2\gamma)$. Le long de $\vec v$, le $\sin^2\theta$ annule tout. L'angle $1/\gamma$ est celui où le rayonnement circulaire s'annule.'''
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = 'TD 6 : orbite circulaire, même énergie et même rayon. Rapport $P_{e}/P_{p}$, en $10^{13}$ ? ($m_p/m_e = 1836$)'
+answer = 1.14
+tolerance = 0.02
+hint = 'Même rayon et $v \simeq c$ : même $a$. Il reste $P \propto \gamma^4$, avec $\gamma = E/(mc^2)$.'
+explain = '$\gamma_e/\gamma_p = m_p/m_e$, donc $P_e/P_p = 1836^4 \approx 1{,}14\times10^{13}$.'
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = 'La puissance reçue par l’observateur est égale à la puissance émise par la particule.'
+answer = false
+explain = 'Elles diffèrent du facteur $dt/dt^{\prime} = 1 - \vec\beta\cdot\vec u_R$. Une source qui s’approche « comprime » les impulsions reçues.'
+
+[[concept.question]]
+id = 'f'
+type = 'mcq'
+text = 'Pourquoi utilise-t-on des accélérateurs circulaires pour produire du rayonnement ?'
+options = [
+  'À force égale, l’accélération perpendiculaire rayonne $\gamma^2$ fois plus',
+  'À force égale, l’accélération linéaire rayonne $\gamma^2$ fois plus',
+  'Une orbite circulaire ne rayonne pas, ce qui stabilise le faisceau',
+  'Le rayonnement est isotrope en orbite circulaire',
+]
+answer = [1]
+explain = '''$P_\perp/P_\parallel = \gamma^2 \gg 1$. Le rayonnement est en plus très directionnel, pas isotrope.'''
+
+# ---------------------------------------------------------------
+[[concept]]
+id = 'ry-synchro'
+label = 'Rayonnement synchrotron'
+sheet = '''
+C'est le rayonnement d'une particule **ultra-relativiste** sur une orbite **circulaire**.
+
+**Puissance** (rayon $r$, vitesse angulaire $\omega$, $a = r\omega^2$) :
+
+$$P = \frac{q^2a^2\gamma^4}{6\pi\varepsilon_0c^3} = \frac{2q^2}{4\pi\varepsilon_0}\,\frac{r^2\omega^4}{3c^3}\,\gamma^4$$
+
+**Directivité :**
+- émission dans un cône vers l'avant, de demi-angle $\theta_c \simeq 1/\gamma$ (ouverture $2/\gamma$) ;
+- $\gamma \gg 1$ : le faisceau est extrêmement fin.
+
+**Propriétés utiles :**
+- lumière **blanche** : spectre très large, des micro-ondes aux rayons X durs ;
+- faisceau focalisé, flux intense, polarisation contrôlable ;
+- on préfère les **électrons** (ou positrons) : à énergie égale, $\gamma$ est 1836 fois plus grand que pour un proton.
+
+**Exemple : SOLEIL** (Saclay, 2006). Électrons à 2,75 GeV, anneau de 354 m.
+Éléments : accélérateur, aimants de courbure, onduleurs et wigglers (éléments d'insertion).
+On s'en sert pour la photoémission, la diffraction, la fluorescence, l'absorption.
+
+> [!retenir]
+> Synchrotron = circulaire + ultra-relativiste. Cône d'émission $\sim 1/\gamma$, puissance en $\gamma^4$.
+
+> [!piege]
+> L'énergie $\gamma mc^2$ fixe $\gamma$. Pour un électron, $mc^2 = 0{,}511$ MeV.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = 'SOLEIL : électrons de $2{,}75$ GeV ($m_ec^2 = 0{,}511$ MeV). Que vaut $\gamma$ ?'
+answer = 5382
+tolerance = 15
+explain = '$\gamma = E/(m_ec^2) = 2750/0{,}511 \approx 5382$.'
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = 'Et le demi-angle du cône d’émission $1/\gamma$, en milliradians ?'
+answer = 0.186
+tolerance = 0.003
+after = 'a'
+explain = '$1/5382 \approx 1{,}86\times10^{-4}$ rad $= 0{,}186$ mrad.'
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = 'Pourquoi les synchrotrons de lumière accélèrent-ils des électrons plutôt que des protons ?'
+options = [
+  'À énergie égale, $\gamma$ est bien plus grand, donc la puissance rayonnée aussi',
+  'Les électrons sont plus faciles à produire, mais rayonnent autant',
+  'Les protons ne rayonnent pas, car ils sont trop lourds',
+  'Les électrons vont plus vite que la lumière',
+]
+answer = [1]
+explain = '''$\gamma = E/(mc^2)$ : un facteur 1836 en faveur de l'électron, et $P \propto \gamma^4$. Les protons rayonnent aussi, mais environ $10^{13}$ fois moins.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = 'Le rayonnement synchrotron est monochromatique.'
+answer = false
+explain = 'C’est une lumière blanche : un spectre très large, jusqu’aux rayons X. On sélectionne ensuite la longueur d’onde sur chaque ligne de lumière.'
+
+[[concept.question]]
+id = 'e'
+type = 'fill'
+text = 'Les aimants qui forcent les électrons à osciller pour intensifier le rayonnement sont les wigglers et les …'
+answer = ['onduleurs', 'onduleur']
+explain = 'Ce sont les éléments d’insertion. Ils augmentent le flux de photons.'

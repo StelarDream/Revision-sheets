@@ -1,4 +1,4 @@
 #:schema ../schema/index.schema.json
 # Liste des matières affichées sur la page d'accueil, dans cet ordre.
 # Chaque nom est un dossier de matieres/ qui contient un matiere.toml.
-matieres = ['meca-analytique', 'meca-quantique-1']
+matieres = ['meca-analytique', 'meca-quantique-1', 'em-avance']

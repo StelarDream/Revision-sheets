@@ -1,0 +1,396 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '1'
+kicker = 'Chapitre 1 · TD 1, 2, 3'
+title = 'Rappels et au-delà'
+
+# ---------------------------------------------------------------
+[[concept]]
+id = 'ra-statique'
+label = 'Électrostatique, magnétostatique, Poisson'
+sheet = '''
+**Électrostatique :**
+
+$$\vec E(M) = \frac{1}{4\pi\varepsilon_0}\sum_i q_i\,\frac{\vec u_{A_iM}}{r_i^2} \qquad V(M) = \frac{1}{4\pi\varepsilon_0}\sum_i\frac{q_i}{r_i}$$
+
+- $\vec\nabla\wedge\vec E = \vec 0$ en statique, donc $\vec E = -\vec\nabla V$ ;
+- Gauss : $\vec\nabla\cdot\vec E = \rho/\varepsilon_0$ ;
+- d'où l'**équation de Poisson** : $\Delta V = -\rho/\varepsilon_0$. Sans charge : **Laplace**, $\Delta V = 0$.
+
+**Magnétostatique :**
+- Biot et Savart : $\vec B(M) = \dfrac{\mu_0}{4\pi}\displaystyle\int_\gamma I\,d\vec l\wedge\frac{\overrightarrow{PM}}{PM^3}$ ;
+- $\vec\nabla\cdot\vec B = 0$, donc $\vec B = \vec\nabla\wedge\vec A$ ;
+- Ampère : $\displaystyle\oint_\gamma\vec B\cdot d\vec l = \mu_0 I_{int}$.
+
+**Distribution de Dirac** (TD 1) :
+
+$$\Delta\Big(\frac1r\Big) = -4\pi\,\delta^{(3)}(\vec r)$$
+
+$\Delta(1/r) = 0$ pour $r > 0$, mais pas en $r = 0$. C'est ce qui « voit » une charge ponctuelle.
+
+> [!retenir]
+> Le potentiel de Coulomb $V = \frac{q}{4\pi\varepsilon_0r}$ vérifie $\Delta V = -\frac{q}{\varepsilon_0}\delta^{(3)}(\vec r)$ : Poisson avec $\rho = q\,\delta^{(3)}$.
+
+> [!piege]
+> $\vec E = -\vec\nabla V$ ne vaut qu'en **statique**. En régime variable, il faut ajouter $-\partial_t\vec A$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Quelle est l’équation de Poisson ?'
+options = [
+  '$\Delta V = -\dfrac{\rho}{\varepsilon_0}$',
+  '$\Delta V = +\dfrac{\rho}{\varepsilon_0}$',
+  '$\Delta V = -\mu_0\rho$',
+  '$\vec\nabla V = -\dfrac{\rho}{\varepsilon_0}$',
+]
+answer = [1]
+explain = '''$\vec\nabla\cdot\vec E = \rho/\varepsilon_0$ avec $\vec E = -\vec\nabla V$ donne $-\Delta V = \rho/\varepsilon_0$. Le signe $+$ oublie le moins de $-\vec\nabla V$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Que vaut $\Delta(1/r)$ au sens des distributions ?'
+options = [
+  '$-4\pi\,\delta^{(3)}(\vec r)$',
+  '$0$ partout',
+  '$4\pi\,\delta^{(3)}(\vec r)$',
+  '$-\delta^{(3)}(\vec r)$',
+]
+answer = [1]
+explain = '''Le flux de $\vec\nabla(1/r) = -\vec u_r/r^2$ sur une sphère vaut $-4\pi$. « $0$ partout » n'est vrai que pour $r > 0$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = 'Le flux de $\vec B$ à travers toute surface fermée est nul.'
+answer = true
+explain = '$\oiint\vec B\cdot d\vec S = \iiint\vec\nabla\cdot\vec B\,dV = 0$. Il n’existe pas de charge magnétique.'
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = 'TD 1, modèle planétaire : énergie d’ionisation $W = e^2/(8\pi\varepsilon_0a_0)$ avec $a_0 = 0{,}529$ Å. Valeur en eV ?'
+answer = 13.6
+tolerance = 0.1
+hint = 'Diviser par $e$ pour passer en eV : $W = e/(8\pi\varepsilon_0a_0)$ en eV.'
+explain = '''L'énergie totale est $-e^2/(8\pi\varepsilon_0R)$. $W = 1{,}60\times10^{-19}/(8\pi\times8{,}85\times10^{-12}\times5{,}29\times10^{-11}) \approx 13{,}6$ eV.'''
+
+# ---------------------------------------------------------------
+[[concept]]
+id = 'ra-yukawa'
+label = 'Potentiel de Yukawa (TD 1)'
+sheet = '''
+$$\Phi(r) = \frac{q}{4\pi\varepsilon_0}\,\frac{e^{-r/a}}{r}$$
+
+C'est un potentiel **écranté** : une charge $q$ au centre, entourée d'un nuage de charge opposée (charges mobiles d'un plasma ou d'un électrolyte). $a$ est la longueur d'écran.
+
+**Densité pour $r > 0$** (Poisson, $\rho = -\varepsilon_0\Delta\Phi$) :
+
+$$\rho(r) = -\frac{q}{4\pi a^2}\,\frac{e^{-r/a}}{r}$$
+
+**Densité totale :** on ajoute la charge ponctuelle au centre.
+
+$$\rho_{tot}(\vec r) = q\,\delta^{(3)}(\vec r) - \frac{q}{4\pi a^2}\,\frac{e^{-r/a}}{r}$$
+
+**Charge dans une sphère de rayon $R$ :**
+
+$$Q(R) = q\left(1 + \frac Ra\right)e^{-R/a}$$
+
+- $R \to 0$ : $Q \to q$, la charge centrale ;
+- $R \to \infty$ : $Q \to 0$, le nuage compense exactement $q$.
+
+> [!retenir]
+> En coordonnées sphériques, $\Delta f(r) = \dfrac{1}{r^2}\dfrac{d}{dr}\Big(r^2\dfrac{df}{dr}\Big)$.
+
+> [!piege]
+> Le calcul de $\Delta\Phi$ pour $r > 0$ oublie la charge en $r = 0$. On la retrouve avec $\Delta(1/r) = -4\pi\delta^{(3)}$, ou avec Gauss pour $R \to 0$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Quelle densité de charge donne le potentiel de Yukawa pour $r > 0$ ?'
+options = [
+  '$-\dfrac{q}{4\pi a^2}\,\dfrac{e^{-r/a}}{r}$',
+  '$+\dfrac{q}{4\pi a^2}\,\dfrac{e^{-r/a}}{r}$',
+  '$-\dfrac{q}{4\pi a^2}\,\dfrac{e^{-r/a}}{r^2}$',
+  '$0$',
+]
+answer = [1]
+hint = '$\rho = -\varepsilon_0\Delta\Phi$.'
+explain = '''$\Delta\Phi = \frac{q}{4\pi\varepsilon_0a^2}\frac{e^{-r/a}}{r}$, donc $\rho = -\varepsilon_0\Delta\Phi$. Le nuage est de signe opposé à $q$ : c'est l'écrantage. $\rho = 0$ serait le cas de Coulomb.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = 'Yukawa : charge $Q(R)/q$ contenue dans une sphère de rayon $R = a$ ?'
+answer = 0.736
+tolerance = 0.005
+hint = '$Q(R) = q(1 + R/a)e^{-R/a}$.'
+explain = '$Q(a)/q = 2e^{-1} \approx 0{,}736$.'
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = 'La charge totale (centre + nuage) d’une distribution de Yukawa est nulle.'
+answer = true
+explain = '$Q(R) = q(1 + R/a)e^{-R/a} \to 0$ quand $R \to \infty$. Le nuage écrante exactement la charge centrale.'
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = 'D’où vient le terme $q\,\delta^{(3)}(\vec r)$ dans la densité totale ?'
+options = [
+  'De $\Delta(1/r) = -4\pi\delta^{(3)}(\vec r)$ en $r = 0$',
+  'De la décroissance exponentielle à grande distance',
+  'Du nuage de charges mobiles',
+  'D’une erreur : il n’y a pas de charge au centre',
+]
+answer = [1]
+explain = '''Près de $0$, $\Phi \simeq \frac{q}{4\pi\varepsilon_0 r}$. Son laplacien contient $-\frac{q}{\varepsilon_0}\delta^{(3)}$, d'où une charge ponctuelle $q$.'''
+
+# ---------------------------------------------------------------
+[[concept]]
+id = 'ra-multipole'
+label = 'Développement multipolaire : dipôle, quadripôle'
+sheet = '''
+**Dipôle** ($+q$ et $-q$ distants de $l$, $l \ll r$) :
+
+$$V(r,\theta) = \frac{p\cos\theta}{4\pi\varepsilon_0r^2} \qquad p = ql$$
+
+$$E_r = \frac{2p\cos\theta}{4\pi\varepsilon_0r^3} \qquad E_\theta = \frac{p\sin\theta}{4\pi\varepsilon_0r^3}$$
+
+- équipotentielles : $r^2 = K\cos\theta$ ;
+- lignes de champ : $d\vec r\wedge\vec E = \vec 0$, soit $\dfrac{dr}{E_r} = \dfrac{r\,d\theta}{E_\theta}$, d'où $r = C\sin^2\theta$.
+
+**Quadripôle** (TD 2 : $+q$ en $(\pm a,0)$, $-q$ en $(0,\pm a)$) :
+
+$$V(r,\theta) = \frac{k\cos 2\theta}{r^3} \qquad \text{lignes de champ : } |r| = C\,|\sin 2\theta|^{3/4}$$
+
+**Cas général.** On développe
+
+$$\frac{1}{|\vec r - \vec r_i|} = \sum_l\frac{r_i^l}{r^{l+1}}P_l(\cos\gamma)$$
+
+**Hiérarchie :**
+- monopôle : $V \propto 1/r$, $E \propto 1/r^2$ ;
+- dipôle : $V \propto 1/r^2$, $E \propto 1/r^3$ ;
+- quadripôle : $V \propto 1/r^3$, $E \propto 1/r^4$.
+
+Chaque ordre ajoute une puissance de $1/r$. Le premier terme non nul domine à grande distance.
+
+> [!retenir]
+> Molécule neutre : pas de monopôle. HCl est dipolaire. CO₂ (O=C=O) et H₂ n'ont pas de dipôle : ils sont quadripolaires.
+
+> [!piege]
+> $E_r$ a un facteur $2$, pas $E_\theta$. Ordre de grandeur moléculaire : $p \sim e\times1$ Å $\sim 10^{-29}$ C·m.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Quel est le potentiel d’un dipôle à grande distance ?'
+options = [
+  '$\dfrac{p\cos\theta}{4\pi\varepsilon_0r^2}$',
+  '$\dfrac{p\cos\theta}{4\pi\varepsilon_0r}$',
+  '$\dfrac{p\sin\theta}{4\pi\varepsilon_0r^2}$',
+  '$\dfrac{p\cos\theta}{4\pi\varepsilon_0r^3}$',
+]
+answer = [1]
+explain = '''$\frac{1}{r_+} - \frac{1}{r_-} \simeq \frac{l\cos\theta}{r^2}$. En $1/r$ ce serait un monopôle, en $1/r^3$ un quadripôle.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Quelle est l’équation des lignes de champ d’un dipôle ?'
+options = [
+  '$r = C\sin^2\theta$',
+  '$r^2 = K\cos\theta$',
+  '$r = C\cos^2\theta$',
+  '$|r| = C\,|\sin2\theta|^{3/4}$',
+]
+answer = [1]
+explain = '''$\frac{dr}{r} = \frac{E_r}{E_\theta}d\theta = \frac{2\cos\theta}{\sin\theta}d\theta$, donc $\ln r = 2\ln\sin\theta + $ cte. $r^2 = K\cos\theta$ donne les équipotentielles. La forme en $\sin 2\theta$ est celle du quadripôle.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = 'Dipôle : rapport $E(\theta = 0)/E(\theta = \pi/2)$ à même distance ?'
+answer = 2
+explain = 'À $\theta = 0$, $E = E_r = 2p/(4\pi\varepsilon_0r^3)$. À $\theta = \pi/2$, $E = E_\theta = p/(4\pi\varepsilon_0r^3)$.'
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = 'Comment décroît le champ électrique d’un quadripôle à grande distance ?'
+options = [
+  '$1/r^4$',
+  '$1/r^3$',
+  '$1/r^2$',
+  '$1/r^5$',
+]
+answer = [1]
+explain = '''$V \propto 1/r^3$, et le gradient ajoute une puissance : $E \propto 1/r^4$. $1/r^3$ est le champ d'un dipôle.'''
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = 'La molécule de CO₂ a un moment dipolaire non nul.'
+answer = false
+explain = 'O=C=O est linéaire et symétrique : les deux dipôles C=O se compensent. Le premier terme non nul est quadripolaire.'
+
+# ---------------------------------------------------------------
+[[concept]]
+id = 'ra-laplace-cart'
+label = 'Laplace en cartésiennes : la boîte (TD 3)'
+sheet = '''
+Boîte $a\times b\times c$. Toutes les faces à $V = 0$, sauf la face $z = c$ à $V_0(x,y)$.
+
+**Méthode :**
+1. Séparation : $V = X(x)\,Y(y)\,Z(z)$, et $\dfrac{X''}{X} + \dfrac{Y''}{Y} + \dfrac{Z''}{Z} = 0$.
+2. $X$ et $Y$ s'annulent aux deux bords : sinus.
+$$X_n = \sin\Big(\frac{n\pi x}{a}\Big) \qquad Y_m = \sin\Big(\frac{m\pi y}{b}\Big)$$
+3. Alors $Z'' = k_{nm}^2Z$, avec $k_{nm} = \pi\sqrt{(n/a)^2 + (m/b)^2}$.
+4. $Z(0) = 0$ : on choisit $\sinh$ plutôt que $\cosh$, car $\sinh(0) = 0$.
+5. Superposition (équation et conditions homogènes) :
+$$V = \sum_{n,m\geq1}\alpha_{nm}\sin\Big(\frac{n\pi x}{a}\Big)\sin\Big(\frac{m\pi y}{b}\Big)\sinh(k_{nm}z)$$
+6. On trouve $\alpha_{nm}$ en $z = c$ avec l'orthogonalité des sinus :
+$$\int_0^a\sin\Big(\frac{n\pi x}{a}\Big)\sin\Big(\frac{n^{\prime}\pi x}{a}\Big)dx = \frac a2\,\delta_{nn^{\prime}}$$
+
+**Cas $V_0$ constant :**
+
+$$\alpha_{nm} = \frac{16V_0}{nm\pi^2\sinh(k_{nm}c)} \quad (n, m \text{ impairs}) \qquad \alpha_{nm} = 0 \text{ sinon}$$
+
+**Deux faces à $V_0$** ($z = 0$ et $z = c$) : on superpose la solution « haut » et la même avec $\sinh\big(k_{nm}(c - z)\big)$.
+
+> [!piege]
+> En $x$ et $y$, des sinus (conditions nulles aux deux bords). En $z$, des $\sinh$ : les signes des constantes de séparation sont opposés.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Boîte de Laplace : quelle fonction de $z$ choisit-on si $V = 0$ en $z = 0$ ?'
+options = [
+  '$\sinh(k_{nm}z)$',
+  '$\cosh(k_{nm}z)$',
+  '$\sin(k_{nm}z)$',
+  '$e^{-k_{nm}z}$',
+]
+answer = [1]
+explain = '''$Z'' = +k_{nm}^2Z$ : solutions hyperboliques. $\sinh(0) = 0$ respecte la condition. $\sin$ correspondrait à une constante de séparation de l'autre signe.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Que vaut $k_{nm}$ ?'
+options = [
+  '$\pi\sqrt{(n/a)^2 + (m/b)^2}$',
+  '$\pi\left(\dfrac na + \dfrac mb\right)$',
+  '$\pi\sqrt{(a/n)^2 + (b/m)^2}$',
+  '$\sqrt{(n/a)^2 + (m/b)^2}$',
+]
+answer = [1]
+explain = '''$X''/X = -(n\pi/a)^2$ et $Y''/Y = -(m\pi/b)^2$. Leur somme vaut $-Z''/Z$, donc $k_{nm}^2 = (n\pi/a)^2 + (m\pi/b)^2$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '$V_0$ constant. Coefficient $\alpha_{11}\sinh(k_{11}c)/V_0$ ?'
+answer = 1.62
+tolerance = 0.01
+explain = '$16/(1\times1\times\pi^2) \approx 1{,}62$.'
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = 'Avec $V_0$ constant, les coefficients $\alpha_{nm}$ avec $n$ ou $m$ pair sont nuls.'
+answer = true
+explain = '$\int_0^a\sin(n\pi x/a)\,dx = \frac{a}{n\pi}(1 - (-1)^n)$, nul pour $n$ pair.'
+
+# ---------------------------------------------------------------
+[[concept]]
+id = 'ra-laplace-sph'
+label = 'Laplace en sphériques : sphère dans un champ uniforme'
+sheet = '''
+**Solution générale :**
+
+$$V(r,\theta,\phi) = \sum_{l=0}^{\infty}\sum_{m=-l}^{l}C_l^m\big(A_l^mr^l + B_l^mr^{-(l+1)}\big)P_l^m(\cos\theta)\,e^{im\phi}$$
+
+- symétrie de révolution autour de $Oz$ : seul $m = 0$ reste, avec $P_l(\cos\theta)$ ;
+- $B_l = 0$ si l'origine est dans le domaine ; $A_l = 0$ si l'infini en fait partie ;
+- $P_0 = 1$, $P_1(x) = x$, $P_2(x) = \frac12(3x^2 - 1)$.
+
+**Sphère conductrice** (rayon $R$, potentiel $\Phi_0$) dans $\vec E_0 = E_0\vec u_z$ (TD 3) :
+
+1. Champ extérieur seul : $\psi = -E_0r\cos\theta$.
+2. Forme du potentiel total : $\Phi = A_1r\cos\theta + \sum_l B_lr^{-(l+1)}P_l(\cos\theta)$, avec $A_1 = -E_0$.
+3. $\Phi(R,\theta) = \Phi_0$ pour tout $\theta$. On identifie $P_0$ et $P_1$ :
+$$B_0 = \Phi_0R \qquad -E_0R + \frac{B_1}{R^2} = 0 \Rightarrow B_1 = E_0R^3$$
+
+$$\Phi(r,\theta) = -E_0\Big(r - \frac{R^3}{r^2}\Big)\cos\theta + \frac{\Phi_0R}{r}$$
+
+**Charge de surface :** $\sigma = -\varepsilon_0\,\partial_r\Phi\big|_R = \varepsilon_0\Big(3E_0\cos\theta + \dfrac{\Phi_0}{R}\Big)$.
+
+**Charge totale :** $Q = 4\pi\varepsilon_0R\,\Phi_0$. **Dipôle induit :** $p = 4\pi\varepsilon_0R^3E_0$.
+
+> [!retenir]
+> Le terme $E_0R^3\cos\theta/r^2$ est le potentiel d'un dipôle $p = 4\pi\varepsilon_0R^3E_0$ placé au centre.
+
+> [!piege]
+> Le facteur $3$ dans $\sigma$ : $\partial_r$ agit sur $r$ (donne $1$) **et** sur $R^3/r^2$ (donne $2$ en $r = R$).
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = 'Sphère conductrice dans un champ uniforme, $\Phi_0 = 0$. Quelle est la charge de surface ?'
+options = [
+  '$3\varepsilon_0E_0\cos\theta$',
+  '$\varepsilon_0E_0\cos\theta$',
+  '$2\varepsilon_0E_0\cos\theta$',
+  '$3\varepsilon_0E_0\sin\theta$',
+]
+answer = [1]
+explain = '''$-\partial_r\Phi = E_0(1 + 2R^3/r^3)\cos\theta$, qui vaut $3E_0\cos\theta$ en $r = R$. Le facteur $1$ oublie le champ des charges induites.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = 'Quel dipôle porte la sphère conductrice placée dans $E_0\vec u_z$ ?'
+options = [
+  '$4\pi\varepsilon_0R^3E_0\,\vec u_z$',
+  '$4\pi\varepsilon_0R^2E_0\,\vec u_z$',
+  '$-4\pi\varepsilon_0R^3E_0\,\vec u_z$',
+  '$\dfrac43\pi R^3\varepsilon_0E_0\,\vec u_z$',
+]
+answer = [1]
+explain = '''On identifie $E_0R^3\cos\theta/r^2$ avec $p\cos\theta/(4\pi\varepsilon_0r^2)$. Il est dans le sens du champ : charges $+$ du côté où pointe $\vec E_0$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = 'Même sphère, $E_0 = 1{,}0\times10^4$ V/m. Charge de surface maximale, en $10^{-7}$ C/m² ? ($\varepsilon_0 = 8{,}85\times10^{-12}$ F/m)'
+answer = 2.66
+tolerance = 0.02
+explain = '$\sigma_{max} = 3\varepsilon_0E_0 = 3\times8{,}85\times10^{-12}\times10^4 \approx 2{,}66\times10^{-7}$ C/m², en $\theta = 0$.'
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = 'Pour un domaine qui contient l’infini, on doit garder les termes en $r^l$ pour $l \geq 2$.'
+answer = false
+explain = 'Ils divergent à l’infini. Seul le terme $l = 1$ du champ extérieur, $-E_0r\cos\theta$, est imposé par la condition à l’infini.'
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = 'Pourquoi ne garde-t-on que $m = 0$ dans ce problème ?'
+options = [
+  'Le problème est invariant par rotation autour de $Oz$',
+  'Le potentiel est nul sur la sphère',
+  'Les $P_l^m$ sont nuls pour $m \neq 0$',
+  'On se place loin de la sphère',
+]
+answer = [1]
+explain = '''$V$ ne dépend pas de $\phi$, donc les termes en $e^{im\phi}$ avec $m \neq 0$ disparaissent. On peut le voir aussi avec $\int_0^{2\pi}e^{-im\phi}d\phi = 0$.'''
