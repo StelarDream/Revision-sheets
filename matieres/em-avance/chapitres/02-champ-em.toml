@@ -33,6 +33,48 @@ Le couple $(\vec A', V')$ donne les mêmes $\vec E$ et $\vec B$. C'est une **tra
 > [!piege]
 > En régime variable, $\vec E \neq -\vec\nabla V$. Il ne faut pas oublier le terme $-\partial_t\vec A$.
 '''
+annexe = '''
+On cherche $V'$ tel que les deux couples donnent le même $\vec E$.
+
+**Ce que l'on sait :**
+
+$$
+\begin{cases}
+\vec E = -\vec\nabla V - \dfrac{\partial\vec A}{\partial t} & \text{(ancien couple)}\\[2ex]
+\vec E' = -\vec\nabla V' - \dfrac{\partial\vec A'}{\partial t} & \text{(nouveau couple)}\\[2ex]
+\vec A' = \vec A + \vec\nabla\phi & \text{(changement choisi)}\\[1ex]
+\vec E' = \vec E & \text{(ce que l'on veut)}
+\end{cases}
+$$
+
+**1. On remplace $\vec A'$ dans $\vec E'$.**
+
+$$\vec E' = -\vec\nabla V' - \frac{\partial\vec A}{\partial t} - \frac{\partial}{\partial t}\big(\vec\nabla\phi\big)$$
+
+**2. On permute les dérivées.** Les dérivées en espace et en temps commutent :
+
+$$\frac{\partial}{\partial t}\big(\vec\nabla\phi\big) = \vec\nabla\Big(\frac{\partial\phi}{\partial t}\Big)$$
+
+**3. On écrit $\vec E' = \vec E$.** Les termes en $\partial_t\vec A$ se simplifient :
+
+$$-\vec\nabla V' - \cancel{\frac{\partial\vec A}{\partial t}} - \vec\nabla\Big(\frac{\partial\phi}{\partial t}\Big) = -\vec\nabla V - \cancel{\frac{\partial\vec A}{\partial t}}$$
+
+**4. On regroupe sous un seul gradient.**
+
+$$\vec\nabla\Big(V' - V + \frac{\partial\phi}{\partial t}\Big) = \vec 0$$
+
+Un gradient nul donne une fonction du temps seulement, $f(t)$. On peut la mettre dans $\phi$ (remplacer $\phi$ par $\phi - \int f\,\mathrm{d}t$ ne change pas $\vec A'$), donc on la prend nulle.
+
+$$V' = V - \frac{\partial\phi}{\partial t}$$
+
+**Pourquoi le signe $+$ ne marche pas.** Avec $V' = V + \partial_t\phi$ :
+
+$$\vec E' = \vec E - 2\,\vec\nabla\Big(\frac{\partial\phi}{\partial t}\Big)$$
+
+Le terme venant de $\vec A'$ reste, et $V'$ en ajoute un second.
+
+**Et $\vec B$ ?** $\vec B' = \vec\nabla\wedge\vec A + \vec\nabla\wedge(\vec\nabla\phi) = \vec B$, car le rotationnel d'un gradient est nul. Seul $\vec E$ impose une condition sur $V'$.
+'''
 
 [[concept.question]]
 id = 'a'
@@ -59,7 +101,7 @@ options = [
 ]
 answer = [1]
 hint = '''Écrire $\vec E$ avec $(\vec A^{\prime}, V^{\prime})$ et comparer.'''
-explain = '''$-\partial_t\vec A^{\prime} = -\partial_t\vec A - \vec\nabla(\partial_t\phi)$. Pour compenser, il faut $-\vec\nabla V^{\prime} = -\vec\nabla V + \vec\nabla(\partial_t\phi)$, soit $V^{\prime} = V - \partial_t\phi$. Le signe $+$ double l'erreur au lieu de l'annuler.'''
+explain = '''$-\partial_t\vec A^{\prime} = -\partial_t\vec A - \vec\nabla(\partial_t\phi)$. Pour compenser, il faut $-\vec\nabla V^{\prime} = -\vec\nabla V + \vec\nabla(\partial_t\phi)$, soit $V^{\prime} = V - \partial_t\phi$. Le signe $+$ double l'erreur au lieu de l'annuler. [Voir l'annexe : le calcul de $V'$ →](#annexe)'''
 
 [[concept.question]]
 id = 'c'
