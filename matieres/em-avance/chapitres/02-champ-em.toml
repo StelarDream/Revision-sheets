@@ -279,9 +279,20 @@ explain = '''$\partial_\mu A^\mu = \frac1c\partial_t(V/c) + \vec\nabla\cdot\vec 
 id = 'ch-green'
 label = 'Fonction de Green de l’équation de Helmholtz'
 sheet = '''
-**Forme générale** ($\Upsilon$ vaut $V$ ou une composante de $\vec A$) :
+**Forme générale.** En jauge de Lorenz, $V$ et chaque composante de $\vec A$ vérifient la même équation d'ondes avec source. On l'écrit une seule fois, avec des lettres génériques :
 
 $$\Delta\Upsilon - \frac{1}{c^2}\frac{\partial^2\Upsilon}{\partial t^2} = -\xi(\vec r, t)$$
+
+- $\Upsilon(\vec r,t)$ : l'inconnue, c'est-à-dire le potentiel cherché ;
+- $\xi(\vec r,t)$ : le terme de source, qui contient les charges ou les courants ;
+- $\Delta$ : le laplacien, les dérivées secondes en espace ;
+- $\dfrac{1}{c^2}\dfrac{\partial^2}{\partial t^2}$ : la dérivée seconde en temps, qui fait propager l'onde à la vitesse $c$.
+
+**Les deux cas :**
+- pour le potentiel scalaire : $\Upsilon = V$ et $\xi = \rho/\varepsilon_0$ ;
+- pour le potentiel vecteur : $\Upsilon = A_x$, $A_y$ ou $A_z$, et $\xi = \mu_0 j_x$, $\mu_0 j_y$ ou $\mu_0 j_z$.
+
+On résout l'équation une seule fois pour $\Upsilon$. On remplace ensuite $\xi$ selon le cas.
 
 **Méthode :**
 1. Transformée de Fourier en temps : $\Upsilon(\vec r,t) = \displaystyle\int\frac{d\omega}{2\pi}\,\hat\Upsilon(\vec r,\omega)\,e^{-i\omega t}$.
