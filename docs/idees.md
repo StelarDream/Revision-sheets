@@ -81,3 +81,27 @@ forbid = []          # optionnel, pour les cas particuliers
 - math.js (~170 ko) : lecture et calcul d'expressions.
 - MathLive : éditeur visuel, plus agréable sur téléphone, mais plus lourd.
 - Un moteur formel complet (≥ 1 Mo) : seulement si on en a vraiment besoin.
+
+## 3. Table des variables (glossaire de symboles)
+
+Idée : chaque concept déclare ses symboles, une fois, avec leur sens.
+Une fiche ou une question peut alors les rappeler, sans tout réécrire.
+
+```toml
+[[concept.symbole]]
+tex = '\Upsilon(\vec r, t)'
+sens = '''l'inconnue : le potentiel cherché'''
+
+[[concept.symbole]]
+tex = '\xi(\vec r, t)'
+sens = 'le terme de source : charges ou courants'
+```
+
+- **Dans la fiche** : un encadré « Notations » repliable, rempli depuis cette table.
+- **Entre les cartes** : un symbole défini dans une carte précédente est reconnu
+  plus loin (même `tex`). Survol ou clic sur le symbole → rappel de son sens et
+  de la carte où il est défini.
+- **Pendant un quiz** : un bouton « Rappel des notations » montre la table du concept,
+  sans coûter de points (ce n'est pas un indice).
+- **Contrôle** : `validate.py` peut signaler un même `tex` défini avec deux sens différents
+  dans la matière (ex. $\phi$ pour une jauge et pour un angle).
