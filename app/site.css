@@ -136,7 +136,9 @@ body.loading main {
 }
 /* La frise a autant de colonnes que la matière a de chapitres (--nch, posé par loader.js) */
 .timeline { grid-template-columns: repeat(var(--nch, 7), var(--col)); }
-.page > header { max-width: calc(var(--nch, 7) * var(--col) + (var(--nch, 7) - 1) * var(--gap)); }
+/* L'en-tête a la largeur de la frise, et au moins celle de 4 colonnes :
+   le titre à gauche et le panneau de stats à droite doivent tenir côte à côte. */
+.page > header { max-width: calc(max(var(--nch, 7), 4) * var(--col) + (max(var(--nch, 7), 4) - 1) * var(--gap)); }
 
 /* « Composer un quiz » : boutons du bas et vue Historique */
 .bld-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
@@ -296,4 +298,15 @@ body.loading main {
 
 .mi-bar [data-last] {
   margin-right: 10px;
+}
+
+/* En-tête : le bloc du titre peut rétrécir (le sous-titre passe sur deux lignes),
+   pour que le panneau de stats reste à droite même avec un long sous-titre. */
+.page > header > div:first-child {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.page > header > .hud {
+  max-width: 460px;
 }
