@@ -97,9 +97,9 @@ type = 'mcq'
 text = 'Dans Hamilton–Jacobi, que vaut $p$ ?'
 options = [
   '$\partial S/\partial q$',
-  '$\partial S/\partial t$',
-  '$\partial S/\partial P$',
   '$-\partial S/\partial q$',
+  '$\partial S/\partial t$',
+  '$-\partial S/\partial t$',
 ]
 answer = [1]
 explain = '$S$ est une génératrice de type 2 : $p = \partial F_2/\partial q$.'
@@ -132,9 +132,9 @@ type = 'mcq'
 text = 'Si $H$ ne dépend pas du temps, quelle forme cherche-t-on pour $S$ ?'
 options = [
   '$S = W(q) - \alpha t$',
+  '$S = W(q) + \alpha t$',
   '$S = W(q)\,e^{-\alpha t}$',
-  '$S = \alpha\,t\,W(q)$',
-  '$S = W(q) + \alpha t^2$',
+  '$S = W(q)\,e^{+\alpha t}$',
 ]
 answer = [1]
 explain = '''Une somme d'une fonction de $q$ et d'une fonction de $t$. L'équation impose $F(t) = -\alpha t$.'''
@@ -197,7 +197,7 @@ options = [
   '$\sqrt{2m\alpha - m^2\omega^2 q^2}$',
   '$\sqrt{2m\alpha + m^2\omega^2 q^2}$',
   '$\sqrt{2\alpha - \omega^2 q^2}$',
-  '$2m\alpha - m^2\omega^2 q^2$',
+  '$\sqrt{2\alpha + \omega^2 q^2}$',
 ]
 answer = [1]
 explain = '''$\frac{1}{2m}W'^2 + \frac12 m\omega^2 q^2 = \alpha$. On multiplie par $2m$ et on prend la racine.'''
@@ -287,7 +287,7 @@ options = [
   '$\sqrt{2m(\alpha - mgq)}$',
   '$\sqrt{2m(\alpha + mgq)}$',
   '$\sqrt{2(\alpha - gq)}$',
-  '$2m(\alpha - mgq)$',
+  '$\sqrt{2(\alpha + gq)}$',
 ]
 answer = [1]
 explain = '''$\frac{1}{2m}W'^2 + mgq = \alpha$. On multiplie par $2m$ et on prend la racine.'''
@@ -299,8 +299,8 @@ text = 'Que vaut $q(t)$ ?'
 options = [
   '$\dfrac{\alpha}{mg} - \dfrac{g}{2}(t + \beta)^2$',
   '$\dfrac{\alpha}{mg} + \dfrac{g}{2}(t + \beta)^2$',
-  '$\dfrac{\alpha}{m} - g\,(t + \beta)$',
-  '$\sqrt{\dfrac{2\alpha}{m}}\,\sin(t + \beta)$',
+  '$\dfrac{\alpha}{m} - \dfrac{g}{2}(t + \beta)^2$',
+  '$\dfrac{\alpha}{m} + \dfrac{g}{2}(t + \beta)^2$',
 ]
 answer = [1]
 explain = '''$\beta + t = \mp\frac{1}{mg}\sqrt{2m(\alpha - mgq)}$. On élève au carré : $2m(\alpha - mgq) = m^2g^2(t + \beta)^2$, puis on isole $q$.'''

@@ -88,7 +88,7 @@ options = [
   '$\vec\nabla S$',
   '$\hbar\,\vec\nabla S$',
   '$\vec\nabla|\psi|$',
-  '$S/\hbar$',
+  '$\hbar\,\vec\nabla|\psi|$',
 ]
 answer = [1]
 explain = 'Comme en Hamilton–Jacobi : $p = \partial S/\partial q$.'
@@ -118,8 +118,8 @@ text = 'Que vaut le courant de probabilité $\vec j$ ?'
 options = [
   '$\rho\,\dfrac{\vec\nabla S}{m}$',
   '$\rho\,\vec\nabla S$',
-  '$\dfrac{\vec\nabla\rho}{m}$',
-  '$\dfrac{\rho}{m}$',
+  '$S\,\dfrac{\vec\nabla\rho}{m}$',
+  '$S\,\vec\nabla\rho$',
 ]
 answer = [1]
 explain = '$\vec j = |\psi|^2\,\vec\nabla S/m = \rho\,\vec v$.'
@@ -130,9 +130,9 @@ type = 'mcq'
 text = '''Quelle est l'équation de conservation ?'''
 options = [
   '$\dfrac{\partial\rho}{\partial t} + \operatorname{div}\vec j = 0$',
-  '$\dfrac{\partial\rho}{\partial t} = \operatorname{div}\vec j$',
-  '$\operatorname{div}\vec j = \rho$',
-  '$\dfrac{\partial\vec j}{\partial t} + \vec\nabla\rho = 0$',
+  '$\dfrac{\partial\rho}{\partial t} - \operatorname{div}\vec j = 0$',
+  '$\dfrac{\partial\vec j}{\partial t} + \vec\nabla\rho = \vec 0$',
+  '$\dfrac{\partial\vec j}{\partial t} - \vec\nabla\rho = \vec 0$',
 ]
 answer = [1]
 explain = '''Ce qui sort d'un volume est exactement ce qui y disparaît : signe plus.'''

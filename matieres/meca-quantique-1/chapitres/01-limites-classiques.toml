@@ -60,7 +60,12 @@ explain = '''$\theta \sim E_\text{int}/E_\alpha \sim 10Z\ \text{eV} / 5\ \text{M
 id = 'd'
 type = 'mcq'
 text = '''Pour Rutherford, la section efficace différentielle varie comme :'''
-options = ['$1/\sin^4(\theta/2)$', '$\sin^2\theta$', '$1/\theta$', 'une constante']
+options = [
+  '$1/\sin^4(\theta/2)$',
+  '$1/\sin^2(\theta/2)$',
+  '$1/\cos^4(\theta/2)$',
+  '$1/\cos^2(\theta/2)$',
+]
 answer = [1]
 explain = '''Calcul exact de Rutherford. La section efficace diverge aux petits angles, car on y néglige l'écrantage par les électrons.'''
 

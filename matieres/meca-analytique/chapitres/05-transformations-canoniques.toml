@@ -73,7 +73,7 @@ options = [
   '$K = \omega P$',
   '$K = \omega P^2$',
   '$K = P/\omega$',
-  '$K = \omega Q$',
+  '$K = P^2/\omega$',
 ]
 answer = [1]
 explain = 'La transformation ne dépend pas du temps : $K$ est $H$ écrit avec les nouvelles variables, donc $\omega P$.'

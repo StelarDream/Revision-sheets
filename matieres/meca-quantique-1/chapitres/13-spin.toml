@@ -102,7 +102,12 @@ explain = '''Diagonale nulle : $0 + 0$.'''
 id = 'd'
 type = 'mcq'
 text = '''Vecteur propre de $S_x$ pour $+\hbar/2$ :'''
-options = ['$\frac{1}{\sqrt2}(1, 1)$', '$\frac{1}{\sqrt2}(1, i)$', '$(1, 0)$', '$\frac{1}{\sqrt2}(1, -1)$']
+options = [
+  '$\frac{1}{\sqrt2}(1, 1)$',
+  '$\frac{1}{\sqrt2}(1, -1)$',
+  '$\frac{1}{\sqrt2}(1, i)$',
+  '$\frac{1}{\sqrt2}(1, -i)$',
+]
 answer = [1]
 explain = '''$\sigma_x(1, 1)^T = (1, 1)^T$ : valeur propre $+1$.'''
 
@@ -118,7 +123,12 @@ explain = '''Les trois matrices de Pauli vérifient $\sigma_i^2 = \mathbb 1$.'''
 id = 'f'
 type = 'mcq'
 text = '''Que vaut $[\sigma_x,\sigma_y]$ ?'''
-options = ['$2i\sigma_z$', '$i\sigma_z$', '$0$', '$-2i\sigma_z$']
+options = [
+  '$2i\sigma_z$',
+  '$-2i\sigma_z$',
+  '$i\sigma_z$',
+  '$-i\sigma_z$',
+]
 answer = [1]
 explain = '''$[\sigma_i,\sigma_j] = 2i\,\epsilon_{ijk}\sigma_k$ avec $(x,y,z)$ dans l'ordre direct.'''
 
@@ -172,7 +182,12 @@ explain = '''$+\hbar/2$ et $-\hbar/2$ avec la probabilité $\tfrac12$ chacun.'''
 id = 'e'
 type = 'mcq'
 text = '''L'état $|{+}_\mathbf n\rangle$ pour la direction $(\theta, \varphi)$ :'''
-options = ['$\cos\frac\theta2|{+}\rangle + e^{i\varphi}\sin\frac\theta2|{-}\rangle$', '$\cos\theta|{+}\rangle + e^{i\varphi}\sin\theta|{-}\rangle$', '$\cos\frac\varphi2|{+}\rangle + e^{i\theta}\sin\frac\varphi2|{-}\rangle$', '$\frac{1}{\sqrt2}(|{+}\rangle + |{-}\rangle)$']
+options = [
+  '$\cos\frac\theta2|{+}\rangle + e^{i\varphi}\sin\frac\theta2|{-}\rangle$',
+  '$\cos\theta|{+}\rangle + e^{i\varphi}\sin\theta|{-}\rangle$',
+  '$\cos\frac\varphi2|{+}\rangle + e^{i\theta}\sin\frac\varphi2|{-}\rangle$',
+  '$\cos\varphi|{+}\rangle + e^{i\theta}\sin\varphi|{-}\rangle$',
+]
 answer = [1]
 explain = '''Angles moitiés : $\theta = 0$ donne $|{+}\rangle$, $\theta = \pi$ donne $|{-}\rangle$.'''
 
@@ -341,7 +356,12 @@ explain = '''$j = \ell \pm \tfrac12$ avec $\ell = 0$ donne seulement $j = \tfrac
 id = 'e'
 type = 'mcq'
 text = '''Que vaut $\hat{\mathbf L}\cdot\hat{\mathbf S}$ ?'''
-options = ['$\frac12(\hat J^2 - \hat L^2 - \hat S^2)$', '$\hat J^2 - \hat L^2 - \hat S^2$', '$\hat L_z\hat S_z$', '$\frac12(\hat J^2 + \hat L^2 + \hat S^2)$']
+options = [
+  '$\frac12(\hat J^2 - \hat L^2 - \hat S^2)$',
+  '$\hat J^2 - \hat L^2 - \hat S^2$',
+  '$\frac12(\hat J^2 + \hat L^2 + \hat S^2)$',
+  '$\hat J^2 + \hat L^2 + \hat S^2$',
+]
 answer = [1]
 explain = '''On développe $\hat J^2 = (\hat{\mathbf L} + \hat{\mathbf S})^2 = \hat L^2 + \hat S^2 + 2\hat{\mathbf L}\cdot\hat{\mathbf S}$.'''
 
@@ -408,7 +428,12 @@ explain = '''$\frac{j-m+1}{2(j+1)} = \frac{1}{3}$. Le reste, $\frac23$, est pour
 id = 'd'
 type = 'mcq'
 text = '''$j = \ell + \tfrac12$ et $m = j$ (état « tout en haut »). Que vaut $|\ell\,j\,m\rangle$ ?'''
-options = ['$|\ell,\,\ell,\,\uparrow\rangle$', '$|\ell,\,\ell,\,\downarrow\rangle$', '$\frac{1}{\sqrt2}\left(|\ell,\,\ell,\,\uparrow\rangle + |\ell,\,\ell-1,\,\downarrow\rangle\right)$', '$|\ell,\,\ell-1,\,\uparrow\rangle$']
+options = [
+  '$|\ell,\,\ell,\,\uparrow\rangle$',
+  '$|\ell,\,\ell,\,\downarrow\rangle$',
+  '$|\ell,\,\ell-1,\,\uparrow\rangle$',
+  '$|\ell,\,\ell-1,\,\downarrow\rangle$',
+]
 answer = [1]
 explain = '''$\frac{j-m}{2j} = 0$ : seul le terme $\uparrow$ reste, avec $m_\ell = \ell$.'''
 

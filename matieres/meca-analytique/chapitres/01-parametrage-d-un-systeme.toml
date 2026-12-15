@@ -293,9 +293,9 @@ type = 'mcq'
 text = 'Que dit le lemme 1 ?'
 options = [
   '$\dfrac{\partial \dot x_s}{\partial \dot q_j} = \dfrac{\partial x_s}{\partial q_j}$',
-  '$\dfrac{\partial \dot x_s}{\partial \dot q_j} = \dfrac{\partial \dot x_s}{\partial q_j}$',
+  '$\dfrac{\partial \dot x_s}{\partial \dot q_j} = \dfrac{\mathrm{d}}{\mathrm{d}t}\dfrac{\partial x_s}{\partial q_j}$',
+  '$\dfrac{\partial \dot x_s}{\partial q_j} = \dfrac{\partial x_s}{\partial q_j}$',
   '$\dfrac{\partial \dot x_s}{\partial q_j} = \dfrac{\mathrm{d}}{\mathrm{d}t}\dfrac{\partial x_s}{\partial q_j}$',
-  '$\dfrac{\partial \dot x_s}{\partial \dot q_j} = 0$',
 ]
 answer = [1]
 explain = 'Lemme 1 : « on élimine les points ». Le lemme 2 est $\partial \dot x_s/\partial q_j = \frac{\mathrm{d}}{\mathrm{d}t}\,\partial x_s/\partial q_j$.'

@@ -75,9 +75,14 @@ explain = '''On insère une relation de fermeture et on échange les deux sommes
 id = 'g'
 type = 'mcq'
 text = '''La composante $c_i$ de $|\psi\rangle$ sur $|u_i\rangle$ (base orthonormée) vaut :'''
-options = ['$\langle u_i|\psi\rangle$', '$\langle\psi|u_i\rangle$', '$|\langle u_i|\psi\rangle|^2$', '$\langle u_i|u_i\rangle$']
+options = [
+  '$\langle u_i|\psi\rangle$',
+  '$\langle\psi|u_i\rangle$',
+  '$|u_i\rangle\langle u_i|\psi\rangle$',
+  '$|\psi\rangle\langle\psi|u_i\rangle$',
+]
 answer = [1]
-explain = '''$|\psi\rangle = \sum_j c_j|u_j\rangle$. On projette sur $\langle u_i|$ et on utilise $\langle u_i|u_j\rangle = \delta_{ij}$.'''
+explain = '''$|\psi\rangle = \sum_j c_j|u_j\rangle$. On projette sur $\langle u_i|$ et on utilise $\langle u_i|u_j\rangle = \delta_{ij}$. $|u_i\rangle\langle u_i|\psi\rangle$ est le vecteur projeté, pas sa composante : c'est un ket, pas un nombre.'''
 
 [[concept]]
 id = 'ma-hermitien'
@@ -249,7 +254,12 @@ explain = '''Le sous-espace $\lambda = 2$ contient $(1,0,1)/\sqrt2$ et $(0,1,0)$
 id = 'e'
 type = 'mcq'
 text = '''Les valeurs propres d'une matrice $3\times3$ sont $\lambda_1, \lambda_2, \lambda_3$. Que vaut leur somme ?'''
-options = ['$\mathrm{Tr}\,M$', '$\det M$', '$0$', '$\mathrm{Tr}\,M^2$']
+options = [
+  '$\mathrm{Tr}\,M$',
+  '$\det M$',
+  '$\mathrm{Tr}\,M^2$',
+  '$\det M^2$',
+]
 answer = [1]
 explain = '''La trace ne change pas quand on diagonalise. Dans la base propre, elle vaut $\lambda_1 + \lambda_2 + \lambda_3$.'''
 
@@ -264,9 +274,14 @@ explain = '''Dans chaque sous-espace propre de $\hat A$, on diagonalise $\hat B$
 id = 'g'
 type = 'mcq'
 text = '''Une matrice vérifie $M^2 = \mathbb 1$. Ses valeurs propres possibles sont :'''
-options = ['$\pm1$', '$0$ et $1$', '$\pm i$', '$1$ seulement']
+options = [
+  '$\pm1$',
+  '$\pm i$',
+  '$0$ et $1$',
+  '$0$ et $-1$',
+]
 answer = [1]
-explain = '''$Mv = \lambda v \Rightarrow v = \lambda^2 v$, donc $\lambda^2 = 1$.'''
+explain = '''$Mv = \lambda v \Rightarrow v = \lambda^2 v$, donc $\lambda^2 = 1$. Les valeurs $0$ et $1$ sont celles d'un projecteur, qui vérifie $M^2 = M$.'''
 
 [[concept.question]]
 id = 'h'
@@ -280,10 +295,15 @@ explain = '''$M^2 = \mathbb 1$ donc $\lambda = \pm1$. La trace est nulle : deux 
 id = 'i'
 type = 'mcq'
 text = '''Même matrice. Quelle paire forme une base orthonormée du sous-espace $\lambda = +1$ ?'''
-options = ['$(1,0,0,1)/\sqrt2$ et $(0,1,1,0)/\sqrt2$', '$(1,0,0,-1)/\sqrt2$ et $(0,1,-1,0)/\sqrt2$', '$(1,0,0,1)/\sqrt2$ et $(1,0,0,-1)/\sqrt2$', '$(1,1,1,1)/2$ et $(1,0,0,1)/\sqrt2$']
+options = [
+  '$(1,0,0,1)/\sqrt2$ et $(0,1,1,0)/\sqrt2$',
+  '$(1,0,0,1)/\sqrt2$ et $(0,1,-1,0)/\sqrt2$',
+  '$(1,0,0,-1)/\sqrt2$ et $(0,1,1,0)/\sqrt2$',
+  '$(1,0,0,-1)/\sqrt2$ et $(0,1,-1,0)/\sqrt2$',
+]
 answer = [1]
 after = 'h'
-explain = '''$M$ échange les composantes 1 ↔ 4 et 2 ↔ 3. Un vecteur propre pour $+1$ reste le même après l'échange. La paire avec $(1,1,1,1)/2$ n'est pas orthogonale.'''
+explain = '''$M$ échange les composantes 1 ↔ 4 et 2 ↔ 3. Un vecteur propre pour $+1$ reste le même après l'échange : les deux vecteurs doivent être symétriques. Les vecteurs antisymétriques sont ceux de $-1$.'''
 
 [[concept]]
 id = 'ma-matrice'
@@ -334,7 +354,12 @@ explain = '''Si $\hat A|v\rangle = 0$ avec $|v\rangle \neq 0$, on ne peut pas re
 id = 'e'
 type = 'mcq'
 text = '''Un opérateur $\hat U$ est unitaire si :'''
-options = ['$\hat U^\dagger\hat U = \mathbb 1$', '$\hat U^\dagger = \hat U$', '$\hat U^2 = \mathbb 1$', '$\det\hat U = 0$']
+options = [
+  '$\hat U^\dagger\hat U = \mathbb 1$',
+  '$\hat U^\dagger = \hat U$',
+  '$\hat U^T\hat U = \mathbb 1$',
+  '$\hat U^T = \hat U$',
+]
 answer = [1]
 explain = '''Unitaire : $\hat U^{-1} = \hat U^\dagger$. Il conserve les produits scalaires.'''
 
@@ -375,7 +400,12 @@ La fonction doit être la même après un tour, donc $l \in \mathbb Z$ : le spec
 id = 'a'
 type = 'mcq'
 text = '''Que vaut $[\hat X,\hat P]$ ?'''
-options = ['$i\hbar$', '$-i\hbar$', '$0$', '$\hbar$']
+options = [
+  '$i\hbar$',
+  '$-i\hbar$',
+  '$\hbar$',
+  '$-\hbar$',
+]
 answer = [1]
 explain = '''Appliqué à $f$ : $-i\hbar xf' + i\hbar(f + xf') = i\hbar f$.'''
 
@@ -383,7 +413,12 @@ explain = '''Appliqué à $f$ : $-i\hbar xf' + i\hbar(f + xf') = i\hbar f$.'''
 id = 'b'
 type = 'mcq'
 text = '''Les fonctions propres de $\hat P = -i\hbar\,d/dx$ sont :'''
-options = ['$e^{ipx/\hbar}$', '$\delta(x - x_0)$', '$\sin(px/\hbar)$', '$e^{-x^2}$']
+options = [
+  '$e^{ipx/\hbar}$',
+  '$\sin(px/\hbar)$',
+  '$\cos(px/\hbar)$',
+  '$\delta(x - x_0)$',
+]
 answer = [1]
 explain = '''$-i\hbar\varphi' = p\varphi$ donne $\varphi = e^{ipx/\hbar}$, pour tout $p$ réel.'''
 
@@ -455,7 +490,12 @@ $$x\,\psi(x) = \frac{1}{\sqrt{2\pi}}\int\left(i\,\partial_k\tilde\psi\right)e^{i
 id = 'a'
 type = 'mcq'
 text = '''Dans l'espace des $k$, l'opérateur position s'écrit :'''
-options = ['$i\,\partial/\partial k$', '$-i\,\partial/\partial k$', '$\hbar k$', '$k$']
+options = [
+  '$i\,\partial/\partial k$',
+  '$-i\,\partial/\partial k$',
+  '$i\,k$',
+  '$-i\,k$',
+]
 answer = [1]
 explain = '''On écrit $x\,e^{ikx} = -i\,\partial_k e^{ikx}$ et on intègre par parties : le signe change, il reste $+i\,\partial_k$.'''
 
@@ -478,7 +518,12 @@ explain = '''C'est Parseval. La démonstration utilise $\frac{1}{2\pi}\int e^{ik
 id = 'd'
 type = 'mcq'
 text = '''Quelle représentation de $\delta(x)$ sert à démontrer Parseval ?'''
-options = ['$\frac{1}{2\pi}\int e^{iqx}dq$', '$\int e^{iqx}dq$', '$\frac{1}{\sqrt{2\pi}}\int e^{-q^2x}dq$', '$\lim e^{-x^2}$']
+options = [
+  '$\frac{1}{2\pi}\int e^{iqx}dq$',
+  '$\frac{1}{\sqrt{2\pi}}\int e^{iqx}dq$',
+  '$\int e^{iqx}dq$',
+  '$2\pi\int e^{iqx}dq$',
+]
 answer = [1]
 explain = '''Le facteur $\frac{1}{2\pi}$ vient des deux facteurs $\frac{1}{\sqrt{2\pi}}$ de la transformée et de son inverse.'''
 
@@ -493,7 +538,12 @@ explain = '''Une gaussienne de largeur $\sigma$ en $x$ donne une gaussienne de l
 id = 'f'
 type = 'mcq'
 text = '''Dans l'espace des $k$, le commutateur position–impulsion vaut :'''
-options = ['$i\hbar$', '$0$', '$-i\hbar$', '$\hbar k$']
+options = [
+  '$i\hbar$',
+  '$-i\hbar$',
+  '$\hbar$',
+  '$-\hbar$',
+]
 answer = [1]
 explain = '''$[i\partial_k,\hbar k]\tilde\psi = i\hbar\tilde\psi$ : le même que dans l'espace des $x$.'''
 
@@ -523,8 +573,8 @@ text = '''Si $\hat\Delta^2 = \varepsilon_0^2\,\mathbb 1$, que vaut $e^{-i\hat\De
 options = [
   '$\cos(\varepsilon_0t/\hbar)\,\mathbb 1 - i(\hat\Delta/\varepsilon_0)\sin(\varepsilon_0t/\hbar)$',
   '$\cos(\varepsilon_0t/\hbar)\,\mathbb 1 + i(\hat\Delta/\varepsilon_0)\sin(\varepsilon_0t/\hbar)$',
-  '$e^{-i\varepsilon_0t/\hbar}\,\mathbb 1$',
-  '$\mathbb 1 - i\hat\Delta t/\hbar$',
+  '$\cos(\varepsilon_0t/\hbar)\,\mathbb 1 - i\hat\Delta\sin(\varepsilon_0t/\hbar)$',
+  '$\cos(\varepsilon_0t/\hbar)\,\mathbb 1 + i\hat\Delta\sin(\varepsilon_0t/\hbar)$',
 ]
 answer = [1]
 explain = '''On développe la série. Les puissances paires de $\hat\Delta$ donnent $\varepsilon_0^{2n}$, les impaires $\varepsilon_0^{2n}\hat\Delta$. On reconnaît cos et sin.'''

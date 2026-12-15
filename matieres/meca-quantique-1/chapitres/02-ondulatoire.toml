@@ -34,9 +34,14 @@ explain = '''L'équation est linéaire.'''
 id = 'b'
 type = 'mcq'
 text = '''Pour connaître $\psi(\mathbf r, t)$ à tout instant, il suffit de connaître :'''
-options = ['$\psi(\mathbf r, 0)$', '''$\psi(\mathbf r, 0)$ et $\partial_t\psi(\mathbf r, 0)$''', '''$|\psi(\mathbf r, 0)|^2$''', 'Seulement $V$']
+options = [
+  '$\psi(\mathbf r, 0)$',
+  '$|\psi(\mathbf r, 0)|^2$',
+  '$\psi(\mathbf r, 0)$ et $\partial_t\psi(\mathbf r, 0)$',
+  '$|\psi(\mathbf r, 0)|^2$ et $\partial_t|\psi(\mathbf r, 0)|^2$',
+]
 answer = [1]
-explain = '''L'équation est du premier ordre en temps.'''
+explain = '''L'équation est du premier ordre en temps : la fonction d'onde à un instant suffit. Le module seul ne suffit pas, car il perd la phase.'''
 
 [[concept.question]]
 id = 'c'
@@ -49,7 +54,12 @@ explain = '''Interprétation de Born : $|\psi|^2\,d^3r$ est la probabilité de t
 id = 'd'
 type = 'mcq'
 text = '''Pour une particule libre, la relation de dispersion est :'''
-options = ['$\omega = \hbar k^2/2m$', '$\omega = ck$', '$\omega = \hbar k/m$', '$\omega = k^2/2m\hbar$']
+options = [
+  '$\omega = \hbar k^2/2m$',
+  '$\omega = k^2/2m\hbar$',
+  '$\omega = \hbar k/m$',
+  '$\omega = k/m\hbar$',
+]
 answer = [1]
 explain = '''On injecte $e^{i(kx-\omega t)}$ : $\hbar\omega = \hbar^2k^2/2m$.'''
 
@@ -167,7 +177,12 @@ Si $V$ avait une partie imaginaire, les termes en $V$ ne se compenseraient pas.
 id = 'a'
 type = 'mcq'
 text = '''Courant de l'onde plane $A\,e^{i(kx-\omega t)}$ ?'''
-options = ['$\hbar k|A|^2/m$', '$0$', '$\hbar k^2|A|^2/2m$', '$|A|^2$']
+options = [
+  '$\hbar k|A|^2/m$',
+  '$\hbar k|A|/m$',
+  '$\hbar k^2|A|^2/2m$',
+  '$\hbar k^2|A|/2m$',
+]
 answer = [1]
 explain = '''$j = v\rho$ avec $v = \hbar k/m$.'''
 
@@ -182,7 +197,12 @@ explain = '''$\mathrm{Im}(\psi^*\nabla\psi) = 0$ si $\psi$ est réelle.'''
 id = 'c'
 type = 'mcq'
 text = '''Quelle condition faut-il pour avoir $\partial_t\rho + \nabla\cdot\mathbf j = 0$ ?'''
-options = ['$V$ réel', '$V = 0$', '$\psi$ réelle', '$V$ pair']
+options = [
+  '$V$ réel',
+  '$V$ imaginaire pur',
+  '$\psi$ réelle',
+  '$\psi$ imaginaire pure',
+]
 answer = [1]
 explain = '''Si $V$ est réel, les termes $V\psi^*\psi$ se compensent quand on soustrait l'équation conjuguée. Sinon, il reste un terme source ou puits.'''
 
@@ -313,7 +333,12 @@ explain = '''$|\tilde\psi(k,t)| = |\tilde\psi(k,0)|$ : seule la phase change.'''
 id = 'b'
 type = 'mcq'
 text = '''À quelle vitesse se déplace le centre du paquet ?'''
-options = ['$\hbar k_0/m$', '$\hbar k_0/2m$', '$\hbar k_0^2/2m$', '$\hbar\alpha/m$']
+options = [
+  '$\hbar k_0/m$',
+  '$\hbar k_0/2m$',
+  '$\hbar k_0^2/m$',
+  '$\hbar k_0^2/2m$',
+]
 answer = [1]
 explain = '''C'est la vitesse de groupe $d\omega/dk$ en $k_0$ : $\hbar k_0/m$. La moitié, $\hbar k_0/2m$, est la vitesse de phase.'''
 
@@ -345,7 +370,12 @@ explain = '''$\Delta x \approx \Delta x_0\,\beta = \Delta p\,t/m$.'''
 id = 'f'
 type = 'mcq'
 text = '''Que vaut $\int e^{-(Ax^2+Bx+C)}dx$ sur $\mathbb R$ ($\mathrm{Re}\,A>0$) ?'''
-options = ['$\sqrt{\pi/A}\;e^{B^2/4A - C}$', '$\sqrt{\pi A}\;e^{B^2/4A - C}$', '$\sqrt{\pi/A}\;e^{-B^2/4A + C}$', '$\pi/A\;e^{B^2/2A}$']
+options = [
+  '$\sqrt{\pi/A}\;e^{B^2/4A - C}$',
+  '$\sqrt{\pi A}\;e^{B^2/4A - C}$',
+  '$\sqrt{\pi/A}\;e^{-B^2/4A + C}$',
+  '$\sqrt{\pi A}\;e^{-B^2/4A + C}$',
+]
 answer = [1]
 explain = '''On complète le carré dans l'exposant. Le signe $+B^2/4A$ vient de là. La condition $\mathrm{Re}\,A > 0$ assure la convergence.'''
 

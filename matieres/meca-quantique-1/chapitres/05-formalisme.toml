@@ -124,7 +124,12 @@ $$|\psi(t)\rangle = \sum_n c_n\,e^{-iE_n(t-t_0)/\hbar}\,|\varphi_n\rangle$$
 id = 'a'
 type = 'mcq'
 text = '''L'état vaut $\sum_n c_n|\varphi_n\rangle$ à l'instant $\tau$. Que vaut-il à l'instant $t$ ?'''
-options = ['$\sum_n c_n e^{-iE_n(t-\tau)/\hbar}|\varphi_n\rangle$', '$\sum_n c_n e^{-iE_nt/\hbar}|\varphi_n\rangle$', '$\sum_n c_n e^{+iE_n(t-\tau)/\hbar}|\varphi_n\rangle$', '$e^{-iE_1(t-\tau)/\hbar}\sum_n c_n|\varphi_n\rangle$']
+options = [
+  '$\sum_n c_n e^{-iE_n(t-\tau)/\hbar}|\varphi_n\rangle$',
+  '$\sum_n c_n e^{+iE_n(t-\tau)/\hbar}|\varphi_n\rangle$',
+  '$\sum_n c_n e^{-iE_nt/\hbar}|\varphi_n\rangle$',
+  '$\sum_n c_n e^{+iE_nt/\hbar}|\varphi_n\rangle$',
+]
 answer = [1]
 explain = '''Chaque état propre prend la phase $e^{-iE_n\Delta t/\hbar}$, avec $\Delta t = t - \tau$ le temps écoulé.'''
 

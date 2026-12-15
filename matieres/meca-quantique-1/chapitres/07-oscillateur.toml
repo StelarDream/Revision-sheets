@@ -26,7 +26,12 @@ On trouve $E_n \simeq n\,\dfrac{\pi}{4}\,\hbar\omega$ : **linéaire en $n$** (au
 id = 'a'
 type = 'mcq'
 text = '''La longueur caractéristique de l'oscillateur est :'''
-options = ['$\sqrt{\hbar/m\omega}$', '$\hbar/m\omega$', '$\sqrt{m\omega/\hbar}$', '$\hbar\omega$']
+options = [
+  '$\sqrt{\hbar/m\omega}$',
+  '$\sqrt{m\omega/\hbar}$',
+  '$\hbar/m\omega$',
+  '$m\omega/\hbar$',
+]
 answer = [1]
 explain = '''Seule combinaison de $\hbar$, $m$, $\omega$ qui a la dimension d'une longueur.'''
 
@@ -298,7 +303,12 @@ explain = '''On complète le carré : c'est le même oscillateur, déplacé. L'�
 id = 'b'
 type = 'mcq'
 text = '''De combien les niveaux sont-ils décalés ?'''
-options = ['$-\eta^2/2m\omega^2$', '$+\eta^2/2m\omega^2$', '$-\eta x_0/2$ fois $n$', '''Ils ne bougent pas.''']
+options = [
+  '$-\eta^2/2m\omega^2$',
+  '$+\eta^2/2m\omega^2$',
+  '$-\eta^2/2m\omega$',
+  '$+\eta^2/2m\omega$',
+]
 answer = [1]
 explain = '''Le terme constant $-\eta^2/2m\omega^2$ sort du carré.'''
 

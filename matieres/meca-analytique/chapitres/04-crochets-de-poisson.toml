@@ -88,8 +88,8 @@ text = 'Pour $z(q, p, t)$, que vaut $\mathrm{d}z/\mathrm{d}t$ ?'
 options = [
   '$\{z, H\} + \dfrac{\partial z}{\partial t}$',
   '$\{H, z\} + \dfrac{\partial z}{\partial t}$',
-  '$\{z, H\}$',
   '$\{z, H\} - \dfrac{\partial z}{\partial t}$',
+  '$\{H, z\} - \dfrac{\partial z}{\partial t}$',
 ]
 answer = [1]
 explain = '''L'ordre compte : $\{z, H\}$, pas $\{H, z\}$. Et on n'oublie pas la dépendance explicite en $t$.'''
@@ -230,7 +230,7 @@ options = [
   '$\sigma_y$',
   '$-\sigma_y$',
   '$\sigma_z$',
-  '$0$',
+  '$-\sigma_z$',
 ]
 answer = [1]
 explain = 'Permutation circulaire $x \to y \to z \to x$ : $\{\sigma_z, \sigma_x\} = \sigma_y$.'
@@ -316,9 +316,9 @@ type = 'mcq'
 text = '''Pour l'oscillateur, la condition $\{z, H\} = 0$ s'écrit :'''
 options = [
   '$\dfrac{p}{m}\dfrac{\partial z}{\partial q} - m\omega^2 q\dfrac{\partial z}{\partial p} = 0$',
-  '$\dfrac{p}{m}\dfrac{\partial z}{\partial p} - m\omega^2 q\dfrac{\partial z}{\partial q} = 0$',
   '$\dfrac{p}{m}\dfrac{\partial z}{\partial q} + m\omega^2 q\dfrac{\partial z}{\partial p} = 0$',
-  '$p\dfrac{\partial z}{\partial q} - q\dfrac{\partial z}{\partial p} = 0$',
+  '$\dfrac{p}{m}\dfrac{\partial z}{\partial p} - m\omega^2 q\dfrac{\partial z}{\partial q} = 0$',
+  '$\dfrac{p}{m}\dfrac{\partial z}{\partial p} + m\omega^2 q\dfrac{\partial z}{\partial q} = 0$',
 ]
 answer = [1]
 explain = '$\{z, H\} = \frac{\partial z}{\partial q}\frac{\partial H}{\partial p} - \frac{\partial z}{\partial p}\frac{\partial H}{\partial q}$, avec $\partial H/\partial p = p/m$ et $\partial H/\partial q = m\omega^2 q$.'

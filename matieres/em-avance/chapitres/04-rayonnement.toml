@@ -98,7 +98,7 @@ options = [
   '$1 - \vec u_R\cdot\vec\beta$',
   '$1 + \vec u_R\cdot\vec\beta$',
   '$1 - \beta^2$',
-  '$\vec u_R\cdot\vec\beta$',
+  '$1 + \beta^2$',
 ]
 answer = [1]
 hint = '$\vec R = \vec r - \vec s(t^{\prime})$, avec $\vec r$ fixe.'
@@ -226,10 +226,10 @@ options = [
   '$\dfrac{d_0^2\,\omega^4}{12\pi\varepsilon_0c^3}$',
   '$\dfrac{d_0^2\,\omega^4}{6\pi\varepsilon_0c^3}$',
   '$\dfrac{d_0^2\,\omega^2}{12\pi\varepsilon_0c^3}$',
-  '$\dfrac{d_0^2\,\omega^4}{32\pi^2\varepsilon_0c^3}$',
+  '$\dfrac{d_0^2\,\omega^2}{6\pi\varepsilon_0c^3}$',
 ]
 answer = [1]
-explain = '''$\langle S\rangle$ intégré sur la sphère : $\frac{d_0^2\omega^4}{32\pi^2\varepsilon_0c^3}\times\frac{8\pi}{3}$. La forme avec $6\pi$ oublie la moyenne $\langle\cos^2\rangle = 1/2$. Celle avec $32\pi^2$ est le préfacteur de $\langle S\rangle$, pas la puissance.'''
+explain = '$\langle S\rangle$ intégré sur la sphère : $\frac{d_0^2\omega^4}{32\pi^2\varepsilon_0c^3}\times\frac{8\pi}{3}$. La forme en $6\pi$ oublie la moyenne $\langle\cos^2\rangle = 1/2$. Le $\omega^4$ vient de la dérivée seconde du dipôle, au carré.'
 
 [[concept.question]]
 id = 'b'
@@ -315,7 +315,7 @@ options = [
   '$P = \dfrac{q^2a^2}{6\pi\varepsilon_0c^3}$',
   '$P = \dfrac{q^2a^2}{12\pi\varepsilon_0c^3}$',
   '$P = \dfrac{q^2a^2}{6\pi\varepsilon_0c^2}$',
-  '$P = \dfrac{q^2a}{6\pi\varepsilon_0c^3}$',
+  '$P = \dfrac{q^2a^2}{12\pi\varepsilon_0c^2}$',
 ]
 answer = [1]
 explain = '''$\frac{2q^2}{4\pi\varepsilon_0}\frac{a^2}{3c^3} = \frac{q^2a^2}{6\pi\varepsilon_0c^3}$. La version en $12\pi$ est une moyenne temporelle pour une accélération sinusoïdale, pas la puissance instantanée.'''
@@ -404,12 +404,12 @@ type = 'mcq'
 text = 'Quelle est la section efficace dans la limite de Rayleigh ($\omega \ll \omega_0$) ?'
 options = [
   '$\dfrac{8\pi}{3}r_0^2\left(\dfrac{\omega}{\omega_0}\right)^4$',
-  '$\dfrac{8\pi}{3}r_0^2$',
   '$\dfrac{8\pi}{3}r_0^2\left(\dfrac{\omega_0}{\omega}\right)^4$',
   '$\dfrac{8\pi}{3}r_0^2\left(\dfrac{\omega}{\omega_0}\right)^2$',
+  '$\dfrac{8\pi}{3}r_0^2\left(\dfrac{\omega_0}{\omega}\right)^2$',
 ]
 answer = [1]
-explain = '''Le dénominateur devient $\omega_0^4$ et il reste $\omega^4$ au numérateur. La valeur sans facteur est la limite de Thomson, pour $\omega \gg \omega_0$.'''
+explain = '''Le dénominateur devient $\omega_0^4$ et il reste $\omega^4$ au numérateur. C'est pourquoi le bleu est plus diffusé que le rouge : le ciel est bleu.'''
 
 [[concept.question]]
 id = 'b'
@@ -550,8 +550,8 @@ text = 'Accélération linéaire, ultra-relativiste. À quel angle de $\vec v$ l
 options = [
   '$\theta_{max} \simeq \dfrac{1}{2\gamma}$',
   '$\theta_{max} \simeq \dfrac{1}{\gamma}$',
-  '$\theta = 0$, exactement le long de $\vec v$',
-  '$\theta = \pi/2$',
+  '$\theta_{max} \simeq \dfrac{1}{2\gamma^2}$',
+  '$\theta_{max} \simeq \dfrac{1}{\gamma^2}$',
 ]
 answer = [1]
 explain = '''Le maximum de $\sin^2\theta/(1-\beta\cos\theta)^5$ est en $1/(2\gamma)$. Le long de $\vec v$, le $\sin^2\theta$ annule tout. L'angle $1/\gamma$ est celui où le rayonnement circulaire s'annule.'''

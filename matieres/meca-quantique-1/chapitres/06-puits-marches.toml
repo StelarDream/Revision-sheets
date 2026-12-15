@@ -24,7 +24,12 @@ sheet = '''
 id = 'a'
 type = 'mcq'
 text = '''Dans une région où $E < V$, la solution est de la forme :'''
-options = ['$e^{\pm\kappa x}$', '$e^{\pm ikx}$', '$x^n$', '$\delta(x)$']
+options = [
+  '$e^{\pm\kappa x}$',
+  '$e^{\pm i\kappa x}$',
+  '$e^{\pm\kappa^2 x}$',
+  '$e^{\pm i\kappa^2 x}$',
+]
 answer = [1]
 explain = '''$\varphi'' = \kappa^2\varphi$ avec $\kappa^2 > 0$ : exponentielles réelles.'''
 
@@ -185,7 +190,12 @@ Un nouvel état apparaît chaque fois que $q_0a$ passe un multiple de $\pi/2$.
 id = 'a'
 type = 'mcq'
 text = '''Condition de quantification des états pairs du puits fini :'''
-options = ['$q\tan(qa) = k$', '$q\cot(qa) = -k$', '$\tan(qa) = q/k$', '$qa = n\pi$']
+options = [
+  '$q\tan(qa) = k$',
+  '$q\tan(qa) = -k$',
+  '$q\cot(qa) = k$',
+  '$q\cot(qa) = -k$',
+]
 answer = [1]
 explain = '''Dérivée logarithmique en $x = a$ : $-q\tan(qa)$ dedans, $-k$ dehors.'''
 
@@ -335,7 +345,12 @@ explain = '''C'est l'effet tunnel : $T > 0$ dès que la barrière a une largeur 
 id = 'b'
 type = 'mcq'
 text = '''Pour une barrière épaisse, $T$ dépend de la largeur $a$ comme :'''
-options = ['$e^{-2\kappa a}$', '$1/a^2$', '$e^{-\kappa a/2}$', '$\cos(\kappa a)$']
+options = [
+  '$e^{-2\kappa a}$',
+  '$e^{+2\kappa a}$',
+  '$e^{-\kappa a/2}$',
+  '$e^{+\kappa a/2}$',
+]
 answer = [1]
 explain = '''Pour $\kappa a \gg 1$, $\sinh^2(\kappa a) \approx e^{2\kappa a}/4$.'''
 
@@ -421,7 +436,12 @@ explain = '''$\Phi_0 = 2\pi\hbar/e = h/e$.'''
 id = 'e'
 type = 'mcq'
 text = '''Dans la boîte périodique, la densité de probabilité de $\psi_\mathbf k$ vaut :'''
-options = ['$1/L^3$', '$L^3$', '$\hbar k/m$', '''Elle dépend de $\mathbf r$.''']
+options = [
+  '$1/L^3$',
+  '$L^3$',
+  '$1/L^{3/2}$',
+  '$L^{3/2}$',
+]
 answer = [1]
 explain = '''$|L^{-3/2}e^{i\mathbf k\cdot\mathbf r}|^2 = 1/L^3$ partout.'''
 

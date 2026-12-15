@@ -23,9 +23,9 @@ type = 'mcq'
 text = '''Comment définit-on l'hamiltonien ?'''
 options = [
   '$H = \sum_i p_i\dot q_i - L$',
-  '$H = L - \sum_i p_i\dot q_i$',
-  '$H = T - V$',
+  '$H = -\sum_i p_i\dot q_i + L$',
   '$H = \sum_i p_i\dot q_i + L$',
+  '$H = -\sum_i p_i\dot q_i - L$',
 ]
 answer = [1]
 explain = '''C'est la transformation de Legendre de $L$. Elle échange la variable $\dot q$ contre $p$.'''
@@ -36,9 +36,9 @@ type = 'mcq'
 text = 'Pour $L = \frac12 m\dot q^2 - V(q)$, que vaut $H(q, p)$ ?'
 options = [
   '$\dfrac{p^2}{2m} + V(q)$',
-  '$\frac12 m\dot q^2 + V(q)$',
   '$\dfrac{p^2}{2m} - V(q)$',
-  '$\dfrac{p^2}{m} + V(q)$',
+  '$\frac12 m\dot q^2 + V(q)$',
+  '$\frac12 m\dot q^2 - V(q)$',
 ]
 answer = [1]
 explain = '$p = m\dot q$, donc $H = p\dot q - L = \frac{p^2}{m} - \frac{p^2}{2m} + V = \frac{p^2}{2m} + V$. $\frac12 m\dot q^2 + V(q)$ a la bonne valeur, mais elle est écrite en $\dot q$ : $H$ doit dépendre de $p$.'
@@ -84,11 +84,11 @@ text = 'Oscillateur : $H = \dfrac{p^2}{2m} + \frac12 m\omega^2 q^2$. Que vaut $\
 options = [
   '$-m\omega^2 q$',
   '$m\omega^2 q$',
-  '$p/m$',
   '$-\omega^2 q$',
+  '$\omega^2 q$',
 ]
 answer = [1]
-explain = '''$\dot p = -\partial H/\partial q = -m\omega^2 q$. ($p/m$, c'est $\dot q$.)'''
+explain = '$\dot p = -\partial H/\partial q = -m\omega^2 q$. Le signe moins est celui de la force de rappel, et le $m$ vient de $\frac12 m\omega^2 q^2$.'
 
 [[concept.question]]
 id = 'c'

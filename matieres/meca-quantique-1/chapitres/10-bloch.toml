@@ -23,7 +23,12 @@ La translation $\hat T_\ell$ commute avec $\hat H$. Elle est unitaire, donc ses 
 id = 'a'
 type = 'mcq'
 text = '''Selon Bloch, les états propres d'un potentiel de période $\ell$ s'écrivent :'''
-options = ['$e^{iqx}u_q(x)$ avec $u_q$ de période $\ell$', '$e^{iqx}$ seulement', '$u_q(x)$ de période $\ell$ seulement', '$\sin(qx)$']
+options = [
+  '$e^{iqx}u_q(x)$ avec $u_q$ de période $\ell$',
+  '$e^{iqx}u_q(x)$ avec $u_q$ quelconque',
+  '$u_q(x)$ seule, de période $\ell$',
+  '$u_q(x)$ seule, quelconque',
+]
 answer = [1]
 explain = '''La translation de $\ell$ multiplie $\varphi_q$ par une phase. La fonction $u_q$ garde la période du réseau.'''
 
@@ -124,7 +129,12 @@ On remplit jusqu'au **niveau de Fermi**.
 id = 'a'
 type = 'mcq'
 text = '''Pour des électrons libres à 3D, la densité d'états varie comme :'''
-options = ['$\sqrt E$', '$E$', '$1/\sqrt E$', '''une constante''']
+options = [
+  '$\sqrt E$',
+  '$1/\sqrt E$',
+  '$E$',
+  '$1/E$',
+]
 answer = [1]
 explain = '''$n(E) \propto k^2\,\frac{dk}{dE}$ avec $k \propto\sqrt E$ et $dk/dE \propto 1/\sqrt E$.'''
 

@@ -22,7 +22,12 @@ Le dernier terme est le terme **centrifuge**. C'est de l'énergie cinétique.
 id = 'a'
 type = 'mcq'
 text = '''En coordonnées sphériques, $\hat L_z$ s'écrit :'''
-options = ['$-i\hbar\,\partial_\varphi$', '$-i\hbar\,\partial_\theta$', '$-\hbar^2\partial_\varphi^2$', '$i\hbar\,\partial_r$']
+options = [
+  '$-i\hbar\,\partial_\varphi$',
+  '$+i\hbar\,\partial_\varphi$',
+  '$-i\hbar\,\partial_\theta$',
+  '$+i\hbar\,\partial_\theta$',
+]
 answer = [1]
 explain = '''Une rotation autour de $Oz$ ne change que $\varphi$.'''
 
@@ -30,7 +35,12 @@ explain = '''Une rotation autour de $Oz$ ne change que $\varphi$.'''
 id = 'b'
 type = 'mcq'
 text = '''Le terme centrifuge de l'énergie cinétique est :'''
-options = ['$\hat L^2/2mr^2$', '$\hat L_z^2/2m$', '$\hat L^2/2m$', '$\hbar^2/2mr^2$']
+options = [
+  '$\hat L^2/2mr^2$',
+  '$\hat L_z^2/2mr^2$',
+  '$\hat L^2/2m$',
+  '$\hat L_z^2/2m$',
+]
 answer = [1]
 explain = '''C'est la partie angulaire du laplacien : $\hat L^2/2mr^2$.'''
 
@@ -45,7 +55,12 @@ explain = '''$\hat S_{\boldsymbol\alpha} = e^{-i\boldsymbol\alpha\cdot\hat{\math
 id = 'd'
 type = 'mcq'
 text = '''En coordonnées cartésiennes, $\hat L_z$ vaut :'''
-options = ['$-i\hbar(x\partial_y - y\partial_x)$', '$-i\hbar(y\partial_x - x\partial_y)$', '$-i\hbar(x\partial_x + y\partial_y)$', '$x\hat P_y + y\hat P_x$']
+options = [
+  '$-i\hbar(x\partial_y - y\partial_x)$',
+  '$+i\hbar(x\partial_y - y\partial_x)$',
+  '$-i\hbar(x\partial_x + y\partial_y)$',
+  '$+i\hbar(x\partial_x + y\partial_y)$',
+]
 answer = [1]
 explain = '''$L_z = xp_y - yp_x$, avec $p = -i\hbar\,\partial$.'''
 
@@ -69,7 +84,12 @@ $\hat L_x$ et $\hat L_z$ ne commutent pas : pas de base commune.
 id = 'a'
 type = 'mcq'
 text = '''Que vaut $[\hat L_y,\hat L_z]$ ?'''
-options = ['$i\hbar\hat L_x$', '$-i\hbar\hat L_x$', '$0$', '$i\hbar\hat L_y$']
+options = [
+  '$i\hbar\hat L_x$',
+  '$-i\hbar\hat L_x$',
+  '$i\hbar\hat L_y$',
+  '$-i\hbar\hat L_y$',
+]
 answer = [1]
 explain = '''Permutation circulaire $x \to y \to z \to x$ de $[\hat L_x,\hat L_y] = i\hbar\hat L_z$.'''
 
@@ -77,7 +97,12 @@ explain = '''Permutation circulaire $x \to y \to z \to x$ de $[\hat L_x,\hat L_y
 id = 'b'
 type = 'mcq'
 text = '''Que vaut $[\hat L_z,\hat L_+]$ ?'''
-options = ['$\hbar\hat L_+$', '$-\hbar\hat L_+$', '$0$', '$\hbar\hat L_z$']
+options = [
+  '$\hbar\hat L_+$',
+  '$-\hbar\hat L_+$',
+  '$\hbar\hat L_-$',
+  '$-\hbar\hat L_-$',
+]
 answer = [1]
 explain = '''$\hat L_+$ monte $m$ de 1 : $\hat L_z\hat L_+ = \hat L_+(\hat L_z + \hbar)$.'''
 
@@ -243,7 +268,12 @@ explain = '''$|e^{i\varphi}|^2 = 1$.'''
 id = 'e'
 type = 'mcq'
 text = '''$Y_\ell^\ell$ est proportionnelle à :'''
-options = ['$\sin^\ell\theta\,e^{i\ell\varphi}$', '$\cos^\ell\theta$', '$e^{-i\ell\varphi}$', '$\sin\theta\,e^{i\varphi}$ pour tout $\ell$']
+options = [
+  '$\sin^\ell\theta\,e^{i\ell\varphi}$',
+  '$\sin^\ell\theta\,e^{-i\ell\varphi}$',
+  '$\cos^\ell\theta\,e^{i\ell\varphi}$',
+  '$\cos^\ell\theta\,e^{-i\ell\varphi}$',
+]
 answer = [1]
 explain = '''$\hat L_+ Y_\ell^\ell = 0$ donne $P' = \ell\cot\theta\,P$, donc $P = \sin^\ell\theta$.'''
 

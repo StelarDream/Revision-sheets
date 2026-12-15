@@ -169,7 +169,12 @@ explain = '''Le résultat est certain : $\langle A^2\rangle = a^2 = \langle A\ra
 id = 'd'
 type = 'mcq'
 text = '''La relation de Heisenberg position–impulsion est :'''
-options = ['$\Delta x\,\Delta p \geq \hbar/2$', '$\Delta x\,\Delta p \geq \hbar$', '$\Delta x\,\Delta p = \hbar/2$', '$\Delta x\,\Delta p \leq \hbar/2$']
+options = [
+  '$\Delta x\,\Delta p \geq \hbar/2$',
+  '$\Delta x\,\Delta p \geq \hbar$',
+  '$\Delta x\,\Delta p \leq \hbar/2$',
+  '$\Delta x\,\Delta p \leq \hbar$',
+]
 answer = [1]
 explain = '''Cas particulier de la relation générale avec $[\hat X,\hat P] = i\hbar$ : $\frac12|i\hbar| = \hbar/2$.'''
 
@@ -177,7 +182,12 @@ explain = '''Cas particulier de la relation générale avec $[\hat X,\hat P] = i
 id = 'e'
 type = 'mcq'
 text = '''Dans le cas général, $\Delta A\,\Delta B$ est supérieur ou égal à :'''
-options = ['$\frac12|\langle[\hat A,\hat B]\rangle|$', '$|\langle\hat A\hat B\rangle|$', '$\hbar/2$', '$0$ seulement']
+options = [
+  '$\frac12|\langle[\hat A,\hat B]\rangle|$',
+  '$|\langle[\hat A,\hat B]\rangle|$',
+  '$\frac12|\langle\hat A\hat B\rangle|$',
+  '$|\langle\hat A\hat B\rangle|$',
+]
 answer = [1]
 explain = '''Relation de Robertson. Avec $\hat X$ et $\hat P$, elle redonne $\hbar/2$.'''
 
@@ -185,7 +195,12 @@ explain = '''Relation de Robertson. Avec $\hat X$ et $\hat P$, elle redonne $\hb
 id = 'f'
 type = 'mcq'
 text = '''$\langle\hat A\rangle$ se calcule par :'''
-options = ['$\langle\psi|\hat A|\psi\rangle$', '$\langle\psi|\psi\rangle$', '$\mathrm{Tr}\,\hat A$', '$|\langle\psi|\hat A\rangle|^2$']
+options = [
+  '$\langle\psi|\hat A|\psi\rangle$',
+  '$|\langle\psi|\hat A|\psi\rangle|^2$',
+  '$\mathrm{Tr}\,\hat A$',
+  '$|\mathrm{Tr}\,\hat A|^2$',
+]
 answer = [1]
 explain = '''On insère la décomposition $\sum_n |a_n\rangle a_n\langle a_n|$ : on retrouve $\sum_n a_n P(a_n)$.'''
 

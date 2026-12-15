@@ -119,7 +119,7 @@ options = [
   '$\dfrac{\vec n\wedge\vec E}{c}$',
   '$\dfrac{\vec E\wedge\vec n}{c}$',
   '$c\,\vec n\wedge\vec E$',
-  '$\dfrac{\vec n\cdot\vec E}{c}$',
+  '$c\,\vec E\wedge\vec n$',
 ]
 answer = [1]
 explain = '''$\vec k\wedge\vec E = \omega\vec B$ et $\vec k = (\omega/c)\vec n$. L'ordre $\vec E\wedge\vec n$ donne $-\vec B$ : le trièdre ne serait plus direct.'''
@@ -183,11 +183,11 @@ text = 'Quelle est l’identité de Poynting locale en présence de charges ?'
 options = [
   '$\vec\nabla\cdot\vec S + \dfrac{\partial u_{em}}{\partial t} = -\vec\jmath\cdot\vec E$',
   '$\vec\nabla\cdot\vec S + \dfrac{\partial u_{em}}{\partial t} = +\vec\jmath\cdot\vec E$',
-  '$\vec\nabla\cdot\vec S + \dfrac{\partial u_{em}}{\partial t} = 0$',
   '$\vec\nabla\cdot\vec S - \dfrac{\partial u_{em}}{\partial t} = -\vec\jmath\cdot\vec E$',
+  '$\vec\nabla\cdot\vec S - \dfrac{\partial u_{em}}{\partial t} = +\vec\jmath\cdot\vec E$',
 ]
 answer = [1]
-explain = '''L'énergie du champ diminue quand il fournit $\vec\jmath\cdot\vec E$ aux charges. Le second membre nul est le cas sans charges.'''
+explain = '''L'énergie du champ diminue quand il fournit $\vec\jmath\cdot\vec E$ aux charges, d'où le signe $-$ à droite. À gauche, on reconnaît une équation de conservation : flux sortant plus variation.'''
 
 [[concept.question]]
 id = 'b'
@@ -212,8 +212,8 @@ text = 'TD 5 : un champ $\vec E$, $\vec B$ agit sur une charge $q$ de vitesse $\
 options = [
   '$q\,\vec E\cdot\vec v$',
   '$q\,\vec E\cdot\vec v + q\,vB$',
-  '$q\,(\vec v\wedge\vec B)\cdot\vec v$',
-  '$q\,\vec E\wedge\vec v$',
+  '$q\,vB$',
+  '$q\,(\vec E + \vec v\wedge\vec B)\wedge\vec v$',
 ]
 answer = [1]
 explain = '''$(\vec v\wedge\vec B)\cdot\vec v = 0$ : la force magnétique ne travaille pas. Il reste $q\,\vec E\cdot\vec v$, qui devient $\vec\jmath\cdot\vec E$ par unité de volume.'''
@@ -273,13 +273,13 @@ id = 'b'
 type = 'mcq'
 text = 'Quel dispositif transforme une polarisation rectiligne à 45° des axes en polarisation circulaire ?'
 options = [
-  'Une lame quart d’onde',
-  'Une lame demi-onde',
-  'Un polariseur',
-  'Une lame d’onde ($\lambda$)',
+  'Une lame $\lambda/4$ (quart d’onde)',
+  'Une lame $\lambda/2$ (demi-onde)',
+  'Une lame $\lambda$ (onde entière)',
+  'Une lame $\lambda/8$ (huitième d’onde)',
 ]
 answer = [1]
-explain = '''La lame quart d'onde ajoute un déphasage $\pi/2$ entre les deux composantes. La lame demi-onde ajoute $\pi$ : la polarisation reste rectiligne, avec une autre direction.'''
+explain = '''La lame quart d'onde ajoute un déphasage $\pi/2$ entre les deux composantes. La lame demi-onde ajoute $\pi$ et la lame d'onde $2\pi$ : la polarisation reste rectiligne. Un huitième d'onde donne une polarisation elliptique.'''
 
 [[concept.question]]
 id = 'c'
