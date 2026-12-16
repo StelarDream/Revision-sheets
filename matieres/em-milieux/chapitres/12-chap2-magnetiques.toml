@@ -1,0 +1,305 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '2'
+kicker = 'Poly · Chap 2'
+title = 'Milieux magnétiques : l’aimantation'
+
+[[concept]]
+id = 'm2-aiman'
+label = '''Vecteur aimantation $\vec M$'''
+sheet = '''
+Le magnétisme de la matière ne vient pas de courants macroscopiques. Il a deux sources :
+
+1. le mouvement des électrons : boucles de courant (**magnétisme orbital**) ;
+2. le moment magnétique intrinsèque de chaque électron (**spin**).
+
+On admet que tout élément de volume $\Delta\tau$ porte un moment dipolaire magnétique :
+
+$$\Delta\vec{\mathscr M}=\vec M\,\Delta\tau\qquad\vec M=\frac{\sum_i\vec{\mathscr M}_i}{\Delta\tau}$$
+
+- $\vec M$ est une **densité volumique de moment magnétique**.
+- Un moment $\mathscr M$ s'exprime en $\mathrm{A\,m^2}$ ($I\times S$).
+- Unité de $\vec M$ : $\mathrm{A\,m^{-1}}$.
+
+> [!retenir]
+> $M$ en $\mathrm{A\,m^{-1}}$, comme $H$. Comparer avec $P$ en $\mathrm{C\,m^{-2}}$.
+
+> [!piege]
+> Dans le cours, $\vec{\mathscr M}$ (calligraphique) est le moment d'une boucle. $\vec M$ (droit) est l'aimantation.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est l'unité de l'aimantation $M$ ?'''
+options = [
+  '''Ampère par mètre''',
+  '''Ampère mètre''',
+  '''Ampère par mètre carré''',
+  '''Ampère mètre carré''',
+]
+answer = [1]
+explain = '''Un moment s'exprime en $\mathrm{A\,m^2}$. Divisé par un volume en $\mathrm{m^3}$, cela donne $\mathrm{A\,m^{-1}}$. C'est la réponse du QCM du CC1 2025.'''
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''Le magnétisme de la matière peut exister même dans un isolant, sans courant macroscopique.'''
+answer = true
+explain = '''Il vient des électrons de la matière (orbite et spin). Certains aimants sont des isolants.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Un volume de $1\ \mathrm{cm^3}$ porte un moment magnétique total de $0{,}5\ \mathrm{A\,m^2}$. Quelle est l'aimantation moyenne, en $10^5\ \mathrm{A\,m^{-1}}$ ?'''
+answer = 5
+tolerance = 0.05
+explain = '''$M=\dfrac{0{,}5}{10^{-6}}=5\times10^5\ \mathrm{A\,m^{-1}}$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Quelles sont les deux sources microscopiques du magnétisme de la matière ?'''
+options = [
+  '''Le mouvement orbital des électrons et leur spin''',
+  '''Le mouvement orbital des électrons et le spin des neutrons''',
+  '''Le spin des protons et celui des neutrons''',
+  '''Les courants de conduction et les courants de déplacement''',
+]
+answer = [1]
+explain = '''Les noyaux ont un moment magnétique environ $1838$ fois plus petit. Les effets sont dus essentiellement aux électrons.'''
+
+[[concept]]
+id = 'm2-courants'
+label = '''Courants ampériens équivalents'''
+sheet = '''
+Une boucle de moment $\vec{\mathscr M}=I\vec S$ crée $\vec A=\dfrac{\mu_0}{4\pi}\dfrac{\vec{\mathscr M}\times\vec r}{r^3}$. On somme sur tout le volume aimanté. Le résultat est celui de courants **équivalents** :
+
+$$\boxed{\vec\jmath_{\rm amp}=\overrightarrow{\rm rot}\,\vec M}\ \ (\mathrm{A\,m^{-2}})\qquad\boxed{\vec\jmath^{\,s}_{\rm amp}=\vec M\times\vec n}\ \ (\mathrm{A\,m^{-1}})$$
+
+$$\vec A(\vec r_2)=\frac{\mu_0}{4\pi}\left[\iiint\frac{\vec\jmath_{\rm amp}}{r_{12}}\,d\tau+\oiint\frac{\vec\jmath^{\,s}_{\rm amp}}{r_{12}}\,dS\right]$$
+
+- $\vec M$ **uniforme** : $\vec\jmath_{\rm amp}=\vec0$. Il reste le courant de surface $\vec M\times\vec n$.
+- $\vec M$ non uniforme : courants volumiques **et** surfaciques.
+
+Intuition : à l'intérieur, les courants des boucles voisines s'annulent. Il reste un courant sur le bord.
+
+> [!retenir]
+> Volume : $\overrightarrow{\rm rot}\,\vec M$. Surface : $\vec M\times\vec n$ (normale sortante). Compare avec $-\operatorname{div}\vec P$ et $\vec P\cdot\vec n$.
+
+> [!piege]
+> $\vec M\times\vec n$ est un produit **vectoriel** : le courant de surface est $\perp$ à $\vec M$ et $\perp$ à $\vec n$. Le produit scalaire est pour $\vec P$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quels sont les courants ampériens équivalents à $\vec M$ ?'''
+options = [
+  '$\vec\jmath_{\rm amp}=\overrightarrow{\rm rot}\,\vec M$ et $\vec\jmath^{\,s}_{\rm amp}=\vec M\times\vec n$',
+  '$\vec\jmath_{\rm amp}=\overrightarrow{\rm rot}\,\vec M$ et $\vec\jmath^{\,s}_{\rm amp}=\vec M\cdot\vec n$',
+  '$\vec\jmath_{\rm amp}=\operatorname{div}\vec M$ et $\vec\jmath^{\,s}_{\rm amp}=\vec M\times\vec n$',
+  '$\vec\jmath_{\rm amp}=\operatorname{div}\vec M$ et $\vec\jmath^{\,s}_{\rm amp}=\vec M\cdot\vec n$',
+]
+answer = [1]
+explain = '''Un courant est un vecteur : rotationnel (volume) et produit vectoriel (surface). La divergence et le produit scalaire donnent des scalaires, ils servent pour les charges $\rho_{\rm pol}$ et $\sigma_{\rm pol}$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''Pour une aimantation uniforme, il n'y a aucun courant ampérien équivalent.'''
+answer = false
+explain = '''Il n'y a pas de courant en volume ($\overrightarrow{\rm rot}\,\vec M=\vec0$). Mais le courant de surface $\vec M\times\vec n$ est non nul sur le bord.'''
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Quelle est l'unité de $\vec\jmath^{\,s}_{\rm amp}$ ?'''
+options = [
+  '''Ampère par mètre''',
+  '''Ampère par mètre carré''',
+  '''Ampère mètre''',
+  '''Ampère mètre carré''',
+]
+answer = [1]
+explain = '''$\vec\jmath^{\,s}=\vec M\times\vec n$ a l'unité de $M$ : $\mathrm{A\,m^{-1}}$. C'est un courant par unité de **longueur** de bord.'''
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Une aimantation $\vec M=M_0\,y\,\vec u_z$ avec $M_0=10^3\ \mathrm{A\,m^{-2}}$ occupe un volume. Quelle est la norme de $\overrightarrow{\rm rot}\,\vec M$, en $\mathrm{A\,m^{-2}}$ ?'''
+answer = 1000
+tolerance = 1
+hint = '''$(\overrightarrow{\rm rot}\,\vec M)_x=\partial_yM_z-\partial_zM_y$.'''
+explain = '''Seul $\partial_yM_z=M_0$ est non nul : $\overrightarrow{\rm rot}\,\vec M=M_0\,\vec u_x$. La norme vaut $10^3\ \mathrm{A\,m^{-2}}$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'fill'
+text = '''$\vec M\times\vec n$ est un courant ... (volumique ou surfacique).'''
+answer = ['surfacique']
+explain = '''Il est défini par unité de longueur de surface, en $\mathrm{A\,m^{-1}}$.'''
+
+[[concept]]
+id = 'm2-cylindre'
+label = '''Cylindre aimanté : équivalent solénoïde (CC1, TD 1)'''
+sheet = '''
+Cylindre infini de rayon $R$, $\vec M=M\,\vec e_z$ uniforme (CC1 2025, exercice 4).
+
+1. $\vec\jmath_{\rm amp}=\overrightarrow{\rm rot}\,\vec M=\vec0$.
+2. Surface latérale ($\vec n=\vec e_r$) : $\vec\jmath^{\,s}=M\,\vec e_z\times\vec e_r=M\,\vec e_\theta$.
+3. Bases ($\vec n=\pm\vec e_z$) : $\vec M\times\vec n=\vec0$.
+
+C'est un **solénoïde** avec $nI\to M$.
+
+**Symétries.** Invariance par rotation et translation : $\vec B=B(r)\,\vec e_z$.
+
+**Ampère** sur un rectangle à cheval sur la paroi :
+
+$$B_{\rm int}-B_{\rm ext}=\mu_0M$$
+
+Un second contour à l'extérieur, vers l'infini, donne $B_{\rm ext}=0$.
+
+$$\boxed{\vec B=\mu_0M\,\vec e_z\ (r<R)\qquad\vec B=\vec0\ (r>R)}$$
+
+> [!retenir]
+> Aimant infini = solénoïde infini avec $B_{\rm int}=\mu_0M$. $B_{\rm ext}=0$.
+
+> [!piege]
+> $\vec B=\mu_0\vec M$ vaut pour le cylindre **infini**. Pour une sphère, c'est $\tfrac23\mu_0\vec M$ au centre.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quel est le courant de surface sur la paroi latérale d'un cylindre infini aimanté selon $\vec e_z$ ?'''
+options = [
+  '$M\,\vec e_\theta$',
+  '$-M\,\vec e_\theta$',
+  '$M\,\vec e_z$',
+  '$-M\,\vec e_z$',
+]
+answer = [1]
+explain = '''$\vec M\times\vec n=M\,\vec e_z\times\vec e_r=M\,\vec e_\theta$. Le courant tourne autour de l'axe, comme les spires d'un solénoïde. Il est $\perp$ à $\vec M$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Quel est le champ $\vec B$ à l'intérieur du cylindre infini ?'''
+options = [
+  '$\mu_0M\,\vec e_z$',
+  '$\dfrac{\mu_0M}{2}\,\vec e_z$',
+  '$\dfrac{M}{\mu_0}\,\vec e_z$',
+  '$\dfrac{M}{2\mu_0}\,\vec e_z$',
+]
+answer = [1]
+explain = '''L'équivalent solénoïde donne $B=\mu_0nI$ avec $nI\to M$. Le facteur $\mu_0$ est en numérateur : $M$ s'exprime en A/m, et $B$ en tesla.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Un aimant cylindrique infini a $M=10^6\ \mathrm{A\,m^{-1}}$ (ordre de grandeur d'un aimant NdFeB). Quel est $B$ à l'intérieur, en tesla ?'''
+answer = 1.26
+tolerance = 0.01
+explain = '''$B=\mu_0M=4\pi\times10^{-7}\times10^6\simeq1{,}26$ T.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Le champ $\vec B$ à l'extérieur d'un cylindre aimanté infini est nul.'''
+answer = true
+explain = '''Même résultat que pour le solénoïde infini. L'argument : $B_{\rm ext}$ est uniforme, et il tend vers $0$ à l'infini.'''
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Pourquoi les bases du cylindre ne portent-elles pas de courant de surface ?'''
+options = [
+  '''Parce que $\vec M\parallel\vec n$ sur les bases, donc $\vec M\times\vec n=\vec0$''',
+  '''Parce que $\vec M\perp\vec n$ sur les bases, donc $\vec M\cdot\vec n=0$''',
+  '''Parce que $\overrightarrow{\rm rot}\,\vec M=\vec0$''',
+  '''Parce que $B_{\rm ext}=0$''',
+]
+answer = [1]
+explain = '''Sur les bases, la normale est $\pm\vec e_z$, parallèle à $\vec M$. Le produit vectoriel est nul. Le fait que $\overrightarrow{\rm rot}\,\vec M=\vec0$ concerne le volume, pas la surface.'''
+
+[[concept.question]]
+id = 'f'
+type = 'mcq'
+text = '''Dans le théorème d'Ampère pour le contour rectangulaire à cheval sur la paroi, que vaut le courant enlacé par unité de longueur $\ell$ ?'''
+options = [
+  '''$j^s_{\rm amp}=M$''',
+  '''$j^s_{\rm amp}=\mu_0M$''',
+  '''$j^s_{\rm amp}=M/\mu_0$''',
+  '''$j^s_{\rm amp}=0$''',
+]
+answer = [1]
+explain = '''Le contour de longueur $\ell$ enlace $j^s\ell=M\ell$. Le $\mu_0$ est déjà dans le second membre : $B_{\rm int}\ell-B_{\rm ext}\ell=\mu_0M\ell$.'''
+
+[[concept]]
+id = 'm2-sphere'
+label = '''Sphère uniformément aimantée (TD 1, exo 4)'''
+sheet = '''
+Sphère de rayon $R$, $\vec M=M_0\vec u_z$.
+
+- $\vec\jmath_{\rm amp}=\vec0$ et $\vec\jmath^{\,s}_{\rm amp}=\vec M\times\vec n=M_0\sin\theta\,\vec e_\varphi$.
+- La sphère est une pile de spires de rayon $R\sin\theta$ et de largeur $R\,d\theta$, qui portent $dI=M_0R\,d\theta\,\sin\theta$.
+
+On applique **Biot et Savart** sur l'axe :
+
+$$B_z=\frac{\mu_0M_0R^3}{2}\int_0^\pi\frac{\sin^3\theta\,d\theta}{\left[(z-R\cos\theta)^2+R^2\sin^2\theta\right]^{3/2}}$$
+
+- **Au centre** ($z=0$) : $\displaystyle\int_0^\pi\sin^3\theta\,d\theta=\tfrac43$, donc $\boxed{\vec B=\tfrac23\mu_0\vec M}$.
+- **Loin** ($z\gg R$) : dipôle de moment $\vec{\mathscr M}=\tfrac43\pi R^3\vec M$.
+
+> [!retenir]
+> Au centre : $\tfrac23\mu_0M$. Loin : dipôle $\tfrac43\pi R^3M$. Ces deux nombres sont à connaître.
+
+> [!piege]
+> Pour une sphère polarisée, $\vec E_{\rm int}=-\vec P/(3\varepsilon_0)$. Pour une sphère aimantée, $\vec B_{\rm int}=+\tfrac23\mu_0\vec M$ : le signe et le facteur diffèrent. C'est $\vec H_{\rm int}=-\vec M/3$ qui est analogue.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quel est le champ $\vec B$ au centre d'une sphère uniformément aimantée ?'''
+options = [
+  '$\dfrac23\mu_0\vec M$',
+  '$\dfrac13\mu_0\vec M$',
+  '$\mu_0\vec M$',
+  '$-\dfrac23\mu_0\vec M$',
+]
+answer = [1]
+explain = '''$B_z=\dfrac{\mu_0M_0}{2}\int_0^\pi\sin^3\theta\,d\theta=\dfrac{\mu_0M_0}{2}\cdot\dfrac43=\dfrac23\mu_0M_0$. Il est dans le sens de $\vec M$. Le cas $\mu_0\vec M$ est celui du cylindre infini.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Calculer $\int_0^\pi\sin^3\theta\,d\theta$.'''
+answer = 1.3333
+tolerance = 0.001
+hint = '''$\sin^3\theta=\sin\theta(1-\cos^2\theta)$, avec $u=\cos\theta$.'''
+explain = '''$\int_{-1}^{1}(1-u^2)\,du=2-\dfrac23=\dfrac43$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Sphère de rayon $R=1$ cm, avec $M=10^6\ \mathrm{A\,m^{-1}}$. Quel est son moment magnétique total $\tfrac43\pi R^3M$, en $\mathrm{A\,m^2}$ ?'''
+answer = 4.19
+tolerance = 0.02
+explain = '''$\dfrac43\pi\times10^{-6}\times10^6\simeq4{,}19\ \mathrm{A\,m^2}$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Même sphère. Quel est $B$ au centre, en tesla ?'''
+answer = 0.838
+tolerance = 0.005
+after = 'c'
+explain = '''$B=\tfrac23\mu_0M=\tfrac23\times4\pi\times10^{-7}\times10^6\simeq0{,}838$ T.'''
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''À grande distance sur l'axe, le champ d'une sphère aimantée décroît en $1/z^3$.'''
+answer = true
+explain = '''C'est un champ de dipôle : $B_z=\tfrac23\mu_0M\,R^3/z^3$. Sur l'axe, $B=\dfrac{\mu_0}{4\pi}\dfrac{2\mathscr M}{z^3}$, avec $\mathscr M=\tfrac43\pi R^3M$.'''

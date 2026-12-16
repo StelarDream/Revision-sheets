@@ -1,0 +1,630 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '0'
+kicker = 'Poly · Chap 0'
+title = 'Rappels de L2 : électrostatique et magnétostatique'
+
+[[concept]]
+id = 'r0-coulomb'
+label = '''Loi de Coulomb et champ électrique'''
+sheet = '''
+Deux charges $q$ et $q'$ séparées de $r$ :
+
+$$\vec F_{q\to q'}=\frac{1}{4\pi\varepsilon_0}\,\frac{qq'}{r^2}\,\vec u_r\qquad\vec E=\frac{q}{4\pi\varepsilon_0}\,\frac{\vec r}{r^3}$$
+
+- Force **répulsive** si $q$ et $q'$ ont le même signe.
+- Force **attractive** si les signes sont opposés.
+- $\varepsilon_0\simeq8{,}85\times10^{-12}$ F/m.
+
+Plusieurs charges : on **superpose** les champs. Pour une densité $\rho$ :
+
+$$\vec E(\vec r)=\frac{1}{4\pi\varepsilon_0}\iiint\frac{\rho(\vec r')\,d\tau}{|\vec r-\vec r'|^3}\,(\vec r-\vec r')$$
+
+**Exercice.** Deux charges $q_1$ et $q_2$ de même signe, à la distance $d$. Une charge $q$ libre est en équilibre entre elles, à la distance $x$ de $q_2$ :
+
+$$\frac{q_1}{(d-x)^2}=\frac{q_2}{x^2}\ \Rightarrow\ x=\frac{d}{1+\sqrt{q_1/q_2}}$$
+
+Pour $q_1=9e$, $q_2=e$, $d=1$ m : $x=0{,}25$ m. La position ne dépend pas de $q$.
+
+> [!retenir]
+> Le champ en $1/r^2$ est celui d'une charge ponctuelle. On additionne les champs vectoriellement.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est la force de Coulomb entre deux charges ponctuelles ?'''
+options = [
+  '''$\dfrac{1}{4\pi\varepsilon_0}\dfrac{qq'}{r^2}$''',
+  '''$\dfrac{1}{4\pi\varepsilon_0}\dfrac{qq'}{r}$''',
+  '''$\dfrac{1}{\varepsilon_0}\dfrac{qq'}{r^2}$''',
+  '''$\dfrac{1}{\varepsilon_0}\dfrac{qq'}{r}$''',
+]
+answer = [1]
+explain = '''La force décroît en $1/r^2$ et contient le facteur $4\pi$ (géométrie sphérique). L'énergie potentielle, elle, décroît en $1/r$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Deux charges fixes $q_1=9e$ et $q_2=e$, à $d=1$ m l'une de l'autre. Une charge libre $q$ est en équilibre entre elles. À quelle distance de $q_2$, en mètres ?'''
+answer = 0.25
+tolerance = 0.005
+hint = '''$x=d/(1+\sqrt{q_1/q_2})$.'''
+explain = '''$x=\dfrac{1}{1+\sqrt9}=\dfrac14=0{,}25$ m. La charge est plus proche de la plus petite charge $q_2$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''La position d'équilibre de la charge libre $q$ entre $q_1$ et $q_2$ dépend de la valeur de $q$.'''
+answer = false
+explain = '''$q$ se simplifie dans l'équation d'équilibre. Seul le rapport $q_1/q_2$ compte. (La stabilité, elle, dépend du signe de $q$.)'''
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Quel est le champ d'une charge $q=1$ nC à $1$ m, en V/m ? On prend $1/(4\pi\varepsilon_0)=9\times10^9$ SI.'''
+answer = 9.0
+tolerance = 0.1
+explain = '''$E=9\times10^9\times10^{-9}/1^2=9$ V/m.'''
+
+[[concept]]
+id = 'r0-potentiel'
+label = '''Potentiel, circulation et $\overrightarrow{\rm rot}\,\vec E=\vec0$'''
+sheet = '''
+Le champ électrostatique dérive d'un potentiel scalaire :
+
+$$\vec E=-\vec\nabla\phi\qquad\phi=\frac{q}{4\pi\varepsilon_0\,r}\ \text{(charge ponctuelle, }\phi(\infty)=0)$$
+
+$$\phi(\vec r)=\frac{1}{4\pi\varepsilon_0}\iiint\frac{\rho(\vec r')}{|\vec r-\vec r'|}\,d\tau$$
+
+La circulation de $\vec E$ ne dépend que des extrémités :
+
+$$\int_A^B\vec E\cdot d\vec l=\phi_A-\phi_B\qquad\Rightarrow\qquad\oint\vec E\cdot d\vec l=0\ \Rightarrow\ \overrightarrow{\rm rot}\,\vec E=\vec0$$
+
+> [!retenir]
+> Il est souvent plus facile de calculer $\phi$ d'abord, puis $\vec E=-\vec\nabla\phi$ (sauf si on peut appliquer Gauss).
+
+> [!piege]
+> $\overrightarrow{\rm rot}\,\vec E=\vec0$ est vrai **uniquement en électrostatique**. En régime variable, $\overrightarrow{\rm rot}\,\vec E=-\partial_t\vec B$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Que vaut la circulation $\int_A^B\vec E\cdot d\vec l$ en électrostatique ?'''
+options = [
+  '''$\phi_A-\phi_B$, indépendante du chemin suivi''',
+  '''$\phi_B-\phi_A$, indépendante du chemin suivi''',
+  '''$\phi_A-\phi_B$, dépendant du chemin suivi''',
+  '''$\phi_B-\phi_A$, dépendant du chemin suivi''',
+]
+answer = [1]
+explain = '''$\int_A^B\vec E\cdot d\vec l=-\int_A^B d\phi=\phi_A-\phi_B$. Le résultat ne dépend que des extrémités : $\vec E$ est conservatif.'''
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''La relation $\overrightarrow{\rm rot}\,\vec E=\vec0$ reste vraie en régime variable.'''
+answer = false
+explain = '''En régime variable, la loi de Faraday donne $\overrightarrow{\rm rot}\,\vec E=-\partial\vec B/\partial t\neq\vec0$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Quel est le potentiel d'une charge $q=2$ nC à $3$ m, en volts ? On prend $1/(4\pi\varepsilon_0)=9\times10^9$ SI et $\phi(\infty)=0$.'''
+answer = 6.0
+tolerance = 0.1
+explain = '''$\phi=\dfrac{9\times10^9\times2\times10^{-9}}{3}=6$ V.'''
+
+[[concept.question]]
+id = 'd'
+type = 'fill'
+text = '''Le potentiel électrostatique est défini à une ... additive près.'''
+answer = ['constante']
+explain = '''On fixe cette constante en choisissant $\phi\to0$ à l'infini.'''
+
+[[concept]]
+id = 'r0-gauss'
+label = '''Théorème de Gauss et équations de Poisson, Laplace'''
+sheet = '''
+$$\oiint_S\vec E\cdot d\vec S=\frac{Q_{\rm int}}{\varepsilon_0}\qquad\Longleftrightarrow\qquad\operatorname{div}\vec E=\frac{\rho}{\varepsilon_0}$$
+
+Avec $\vec E=-\vec\nabla\phi$ :
+
+$$\Delta\phi=-\frac{\rho}{\varepsilon_0}\ \text{(Poisson)}\qquad\Delta\phi=0\ \text{si }\rho=0\ \text{(Laplace)}$$
+
+**Symétries.** $\vec E$ a les invariances des charges. Il est dans un plan de symétrie, et $\perp$ aux plans d'antisymétrie.
+
+**Cylindre infini** de rayon $R$ chargé uniformément ($\rho$) :
+
+$$E(r)=\frac{\rho\,r}{2\varepsilon_0}\ \ (r<R)\qquad E(r)=\frac{\rho\,R^2}{2\varepsilon_0\,r}\ \ (r>R)$$
+
+**Plan infini** chargé ($\sigma$) : $E=\dfrac{\sigma}{2\varepsilon_0}$ de chaque côté.
+
+> [!retenir]
+> Gauss : on choisit une surface fermée adaptée aux symétries. Le champ y est constant ou nul.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quel est le champ à l'intérieur ($r<R$) d'un cylindre infini chargé uniformément en volume ($\rho$) ?'''
+options = [
+  '$\dfrac{\rho\,r}{2\varepsilon_0}$',
+  '$\dfrac{\rho\,r}{\varepsilon_0}$',
+  '$\dfrac{\rho\,R^2}{2\varepsilon_0\,r}$',
+  '$\dfrac{\rho\,R^2}{\varepsilon_0\,r}$',
+]
+answer = [1]
+explain = '''Gauss sur un cylindre de rayon $r<R$ et hauteur $h$ : $E\cdot2\pi rh=\rho\pi r^2h/\varepsilon_0$, donc $E=\rho r/(2\varepsilon_0)$. La forme en $R^2/r$ est celle de l'extérieur.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Même cylindre. Que vaut $E(2R)/E(R)$ ?'''
+answer = 0.5
+tolerance = 0.01
+explain = '''Pour $r\geq R$, $E\propto1/r$. Donc $E(2R)/E(R)=\dfrac{R}{2R}=0{,}5$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Quelle est l'équation de Poisson ?'''
+options = [
+  '$\Delta\phi=-\dfrac{\rho}{\varepsilon_0}$',
+  '$\Delta\phi=+\dfrac{\rho}{\varepsilon_0}$',
+  '$\Delta\phi=-\varepsilon_0\rho$',
+  '$\Delta\phi=+\varepsilon_0\rho$',
+]
+answer = [1]
+explain = '''$\operatorname{div}\vec E=\rho/\varepsilon_0$ et $\vec E=-\vec\nabla\phi$ donnent $-\Delta\phi=\rho/\varepsilon_0$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Un plan infini porte $\sigma=2\ \mu{\rm C/m^2}$. Quel est le champ de chaque côté, en $10^5$ V/m ? On prend $\varepsilon_0=8{,}85\times10^{-12}$ F/m.'''
+answer = 1.13
+tolerance = 0.02
+explain = '''$E=\dfrac{\sigma}{2\varepsilon_0}=\dfrac{2\times10^{-6}}{2\times8{,}85\times10^{-12}}\simeq1{,}13\times10^5$ V/m.'''
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''Le théorème de Gauss permet de calculer $\vec E$ directement dès que les symétries de la distribution sont suffisantes.'''
+answer = true
+explain = '''Sans symétries suffisantes (sphère polarisée par exemple), on passe par l'équation de Laplace. Gauss reste vrai, mais il ne suffit plus à trouver $\vec E$.'''
+
+[[concept]]
+id = 'r0-condo'
+label = '''Énergie électrostatique et condensateur plan (TD 0)'''
+sheet = '''
+Densité d'énergie et énergie totale :
+
+$$u_E=\frac12\varepsilon_0E^2\qquad U=\iiint u_E\,d\tau=\frac12\sum_iq_i\phi_i$$
+
+**Condensateur plan** (armatures $\pm\sigma$, surface $S$, distance $a$) :
+
+- Entre les plaques : $E=\dfrac{\sigma}{\varepsilon_0}$. À l'extérieur : $E=0$ (les champs des deux plans s'annulent).
+- Tension : $\Delta V=\dfrac{\sigma a}{\varepsilon_0}$.
+- Capacité (avec $Q=\sigma S=C\Delta V$) :
+
+$$C=\frac{\varepsilon_0S}{a}\qquad W=\frac12\,C\,(\Delta V)^2=\frac12\,\Delta V\,Q$$
+
+> [!retenir]
+> $C=\varepsilon_0S/a$ : grande surface, faible écartement. On verra au chap 4 que le diélectrique multiplie $C$ par $\varepsilon_r$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est la capacité d'un condensateur plan à air ?'''
+options = [
+  '$\dfrac{\varepsilon_0S}{a}$',
+  '$\dfrac{\varepsilon_0a}{S}$',
+  '$\dfrac{S}{\varepsilon_0a}$',
+  '$\dfrac{a}{\varepsilon_0S}$',
+]
+answer = [1]
+explain = '''$Q=\sigma S$ et $\Delta V=\sigma a/\varepsilon_0$. Donc $C=Q/\Delta V=\varepsilon_0S/a$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Condensateur à air : $S=100$ cm² et $a=1$ mm. Quelle est sa capacité, en pF ? On prend $\varepsilon_0=8{,}85\times10^{-12}$ F/m.'''
+answer = 88.5
+tolerance = 0.5
+explain = '''$S=10^{-2}$ m² et $a=10^{-3}$ m. $C=8{,}85\times10^{-12}\times10=8{,}85\times10^{-11}$ F $=88{,}5$ pF.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Même condensateur ($C=88{,}5$ pF) sous $\Delta V=100$ V. Quelle énergie stocke-t-il, en $10^{-7}$ J ?'''
+answer = 4.43
+tolerance = 0.05
+after = 'b'
+explain = '''$W=\dfrac12C(\Delta V)^2=\dfrac12\times88{,}5\times10^{-12}\times10^4\simeq4{,}43\times10^{-7}$ J.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Quelle est la densité volumique d'énergie électrostatique ?'''
+options = [
+  '$\dfrac12\varepsilon_0E^2$',
+  '$\varepsilon_0E^2$',
+  '$\dfrac{E^2}{2\varepsilon_0}$',
+  '$\dfrac{E^2}{\varepsilon_0}$',
+]
+answer = [1]
+explain = '''On a $u_E=\tfrac12\varepsilon_0E^2$ : facteur $\tfrac12$ et $\varepsilon_0$ au numérateur. Pour le champ magnétique, c'est $B^2/(2\mu_0)$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''Dans un condensateur plan idéal, le champ est nul à l'extérieur des armatures.'''
+answer = true
+explain = '''À l'extérieur, les champs des deux plans (charges $+\sigma$ et $-\sigma$) sont opposés et s'annulent.'''
+
+[[concept]]
+id = 'r0-ampere'
+label = '''Ampère et champs magnétiques usuels'''
+sheet = '''
+$$\operatorname{div}\vec B=0\qquad\overrightarrow{\rm rot}\,\vec B=\mu_0\vec j\qquad\oint_{\mathcal C}\vec B\cdot d\vec l=\mu_0\,I_{\rm enlacé}$$
+
+$\mu_0=4\pi\times10^{-7}$ H/m. $\vec B$ est dans un plan d'**anti**symétrie des courants.
+
+- **Fil infini** : $\vec B=\dfrac{\mu_0I}{2\pi r}\vec u_\theta$.
+- **Cylindre plein** (courant uniforme) : $B=\dfrac{\mu_0I\,r}{2\pi R^2}$ ($r<R$), $B=\dfrac{\mu_0I}{2\pi r}$ ($r>R$).
+- **Solénoïde infini** ($n$ spires par mètre) : $B_{\rm int}=\mu_0nI$, $B_{\rm ext}=0$.
+- **Spire circulaire** sur l'axe : $B=\dfrac{\mu_0I}{2}\dfrac{R^2}{(R^2+z^2)^{3/2}}$.
+
+> [!retenir]
+> Ampère : on choisit un contour fermé où $\vec B$ est constant ou perpendiculaire à $d\vec l$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quel est le champ à la distance $r$ d'un fil infini parcouru par $I$ ?'''
+options = [
+  '$\dfrac{\mu_0I}{2\pi r}$',
+  '$\dfrac{\mu_0I}{4\pi r}$',
+  '$\dfrac{\mu_0I}{2\pi r^2}$',
+  '$\dfrac{\mu_0I}{4\pi r^2}$',
+]
+answer = [1]
+explain = '''Ampère sur un cercle de rayon $r$ : $B\cdot2\pi r=\mu_0I$. Le contour a la longueur $2\pi r$ : on retrouve $2\pi r$ au dénominateur, pas $r^2$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Fil infini avec $I=1$ A. Quel est $B$ à $r=1$ cm, en $10^{-5}$ T ?'''
+answer = 2.0
+tolerance = 0.05
+explain = '''$B=\dfrac{4\pi\times10^{-7}\times1}{2\pi\times10^{-2}}=2\times10^{-5}$ T. C'est du même ordre que le champ terrestre.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Solénoïde infini avec $n=1000$ spires/m et $I=2$ A. Quel est $B$ à l'intérieur, en mT ?'''
+answer = 2.51
+tolerance = 0.05
+explain = '''$B=\mu_0nI=4\pi\times10^{-7}\times1000\times2\simeq2{,}51\times10^{-3}$ T.'''
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Spire de rayon $R=5$ cm parcourue par $I=5$ A. Quel est $B$ en son centre, en $\mu$T ?'''
+answer = 62.8
+tolerance = 0.5
+hint = '''Au centre $z=0$ : $B=\mu_0I/(2R)$.'''
+explain = '''$B=\dfrac{4\pi\times10^{-7}\times5}{2\times0{,}05}\simeq6{,}28\times10^{-5}$ T $=62{,}8\ \mu$T.'''
+
+[[concept.question]]
+id = 'e'
+type = 'numeric'
+text = '''Cylindre plein de rayon $R$, courant uniforme. Que vaut $B(R/2)/B(R)$ ?'''
+answer = 0.5
+tolerance = 0.01
+explain = '''Pour $r<R$, $B\propto r$. Donc $B(R/2)/B(R)=0{,}5$.'''
+
+[[concept]]
+id = 'r0-potvect'
+label = '''Potentiel vecteur, Biot–Savart et énergie magnétique'''
+sheet = '''
+Comme $\operatorname{div}\vec B=0$ : il existe $\vec A$ avec $\vec B=\overrightarrow{\rm rot}\,\vec A$. $\vec A$ est défini à un gradient près.
+
+**Jauge de Coulomb** $\operatorname{div}\vec A=0$ :
+
+$$\Delta\vec A+\mu_0\vec j=\vec0\qquad\vec A(M)=\frac{\mu_0}{4\pi}\iiint\frac{\vec j(P)}{PM}\,d\tau$$
+
+Analogie avec Poisson : $\phi\leftrightarrow\vec A$, $\rho\leftrightarrow\vec j$, $1/\varepsilon_0\leftrightarrow\mu_0$.
+
+**Biot et Savart** (circuit filiforme : $\vec j\,d\tau\to I\,d\vec l$) :
+
+$$\vec B(M)=\frac{\mu_0}{4\pi}\iiint\frac{\vec j(P)\wedge\vec{PM}}{PM^3}\,d\tau$$
+
+**Énergie magnétique** : $u_B=\dfrac{B^2}{2\mu_0}$.
+
+> [!retenir]
+> $\operatorname{div}\vec B=0$ : pas de charges magnétiques. Même structure que l'électrostatique, avec $\vec A$ à la place de $\phi$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''En jauge de Coulomb, quelle équation vérifie $\vec A$ ?'''
+options = [
+  '$\Delta\vec A=-\mu_0\vec j$',
+  '$\Delta\vec A=+\mu_0\vec j$',
+  '$\Delta\vec A=-\vec j/\mu_0$',
+  '$\Delta\vec A=+\vec j/\mu_0$',
+]
+answer = [1]
+explain = '''$\overrightarrow{\rm rot}\,\overrightarrow{\rm rot}\,\vec A=\vec\nabla(\operatorname{div}\vec A)-\Delta\vec A=\mu_0\vec j$. Avec $\operatorname{div}\vec A=0$ : $\Delta\vec A=-\mu_0\vec j$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Quelle est la loi de Biot et Savart pour un circuit filiforme ?'''
+options = [
+  '$\dfrac{\mu_0}{4\pi}\oint\dfrac{I\,d\vec l\wedge\vec{PM}}{PM^3}$',
+  '$\dfrac{\mu_0}{4\pi}\oint\dfrac{\vec{PM}\wedge I\,d\vec l}{PM^3}$',
+  '$\dfrac{\mu_0}{4\pi}\oint\dfrac{I\,d\vec l\wedge\vec{PM}}{PM^2}$',
+  '$\dfrac{\mu_0}{4\pi}\oint\dfrac{\vec{PM}\wedge I\,d\vec l}{PM^2}$',
+]
+answer = [1]
+explain = '''L'ordre $d\vec l\wedge\vec{PM}$ fixe le sens de $\vec B$ (règle de la main droite). Le vecteur $\vec{PM}$ a pour norme $PM$ : il faut $PM^3$ au dénominateur pour avoir $1/PM^2$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Dans un champ $B=1$ T, quelle est la densité d'énergie magnétique $B^2/(2\mu_0)$, en $10^5$ J/m³ ?'''
+answer = 3.98
+tolerance = 0.05
+explain = '''$u_B=\dfrac{1}{2\times4\pi\times10^{-7}}\simeq3{,}98\times10^5$ J/m³.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''La relation $\operatorname{div}\vec B=0$ exprime l'inexistence de charges magnétiques.'''
+answer = true
+explain = '''Par comparaison avec Gauss ($\operatorname{div}\vec E=\rho/\varepsilon_0$), le flux de $\vec B$ à travers toute surface fermée est nul.'''
+
+[[concept]]
+id = 'r0-dipoles'
+label = '''Dipôles électrique et magnétique (TD 0)'''
+sheet = '''
+**Dipôle électrique** $\vec p=q\vec d$ (de $-q$ vers $+q$), vu de loin ($r\gg d$) :
+
+$$\phi=\frac{\vec p\cdot\vec r}{4\pi\varepsilon_0r^3}=\frac{p\cos\theta}{4\pi\varepsilon_0r^2}\qquad\vec E=\frac{p}{4\pi\varepsilon_0r^3}\left(2\cos\theta\,\vec u_r+\sin\theta\,\vec u_\theta\right)$$
+
+**Dipôle magnétique** : boucle de courant, $\vec{\mathscr M}=I\,S\,\vec n$.
+
+$$\vec A=\frac{\mu_0}{4\pi}\frac{\vec{\mathscr M}\times\vec r}{r^3}\qquad\vec B=\frac{\mu_0}{4\pi}\left[\frac{3(\vec{\mathscr M}\cdot\vec r)\vec r}{r^5}-\frac{\vec{\mathscr M}}{r^3}\right]$$
+
+Analogie : $\mu_0/4\pi\leftrightarrow1/(4\pi\varepsilon_0)$ et $\vec{\mathscr M}\times\vec r\leftrightarrow\vec p\cdot\vec r$.
+
+> [!retenir]
+> Le champ d'un dipôle décroît en $1/r^3$ (et son potentiel en $1/r^2$). La forme est identique pour $\vec E$ et pour $\vec B$.
+
+[Voir l'annexe : calcul du potentiel →](#annexe)
+'''
+annexe = '''
+Charges $+q$ en $z=+d/2$ et $-q$ en $z=-d/2$. À grande distance :
+
+$$r_\pm^2=r^2+\frac{d^2}{4}\mp rd\cos\theta\quad\Rightarrow\quad\frac1{r_\pm}\simeq\frac1r\left(1\pm\frac{d}{2r}\cos\theta\right)$$
+
+$$\phi=\frac{q}{4\pi\varepsilon_0}\left(\frac1{r_+}-\frac1{r_-}\right)\simeq\frac{q\,d\cos\theta}{4\pi\varepsilon_0r^2}$$
+
+Le champ vient de $\vec E=-\vec\nabla\phi$ en coordonnées sphériques : $E_r=\dfrac{2p\cos\theta}{4\pi\varepsilon_0r^3}$ et $E_\theta=\dfrac{p\sin\theta}{4\pi\varepsilon_0r^3}$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quel est le champ d'un dipôle électrique $\vec p=p\,\vec u_z$ (loin du dipôle) ? On écrit $K=\dfrac{p}{4\pi\varepsilon_0r^3}$.'''
+options = [
+  '$K\,(2\cos\theta\,\vec u_r+\sin\theta\,\vec u_\theta)$',
+  '$K\,(\cos\theta\,\vec u_r+2\sin\theta\,\vec u_\theta)$',
+  '$K\,(2\cos\theta\,\vec u_r-\sin\theta\,\vec u_\theta)$',
+  '$K\,(\cos\theta\,\vec u_r-2\sin\theta\,\vec u_\theta)$',
+]
+answer = [1]
+explain = '''$E_r=-\partial_r\phi=\dfrac{2p\cos\theta}{4\pi\varepsilon_0r^3}$ et $E_\theta=-\dfrac1r\partial_\theta\phi=\dfrac{p\sin\theta}{4\pi\varepsilon_0r^3}$. Sur l'axe ($\theta=0$), le champ est le double de celui de l'équateur.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Quelle est l'expression du potentiel vecteur d'une petite boucle de moment $\vec{\mathscr M}$ ?'''
+options = [
+  '$\dfrac{\mu_0}{4\pi}\dfrac{\vec{\mathscr M}\times\vec r}{r^3}$',
+  '$\dfrac{\mu_0}{4\pi}\dfrac{\vec r\times\vec{\mathscr M}}{r^3}$',
+  '$\dfrac{\mu_0}{4\pi}\dfrac{\vec{\mathscr M}\times\vec r}{r^2}$',
+  '$\dfrac{\mu_0}{4\pi}\dfrac{\vec r\times\vec{\mathscr M}}{r^2}$',
+]
+answer = [1]
+explain = '''Avec $\vec{\mathscr M}=\mathscr M\vec u_z$ et $\vec r=(x,y,z)$ : $\vec{\mathscr M}\times\vec r=\mathscr M(-y,x,0)$. C'est le sens de circulation de $I$. Le vecteur $\vec r$ a la norme $r$ : il faut $r^3$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Une boucle de rayon $R=1$ cm est parcourue par $I=2$ A. Quel est son moment magnétique, en $10^{-4}$ A·m² ?'''
+answer = 6.28
+tolerance = 0.05
+explain = '''$\mathscr M=I\pi R^2=2\pi\times10^{-4}\simeq6{,}28\times10^{-4}$ A·m².'''
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Sur l'axe d'un dipôle magnétique, $B\propto1/r^3$. Que vaut $B(2r)/B(r)$ ?'''
+answer = 0.125
+tolerance = 0.005
+explain = '''$B\propto r^{-3}$ donc $B(2r)/B(r)=2^{-3}=1/8=0{,}125$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''Le potentiel d'un dipôle électrique décroît en $1/r^2$ à grande distance.'''
+answer = true
+explain = '''$\phi=p\cos\theta/(4\pi\varepsilon_0r^2)$. Les deux charges opposées font disparaître le terme en $1/r$.'''
+
+[[concept]]
+id = 'r0-laplace-cart'
+label = '''Équation de Laplace : séparation des variables (cartésiennes)'''
+sheet = '''
+Sans charges : $\Delta\phi=0$. Il faut des **conditions aux limites**.
+
+**Séparation des variables** : $\phi=X(x)Y(y)Z(z)$. En divisant par $\phi$ :
+
+$$\frac1X\frac{d^2X}{dx^2}+\frac1Y\frac{d^2Y}{dy^2}+\frac1Z\frac{d^2Z}{dz^2}=0$$
+
+Chaque terme est une constante : $p^2$, $q^2$, $r^2$, avec $p^2+q^2+r^2=0$.
+
+$$X=A_+e^{px}+A_-e^{-px}\quad\text{(idem pour }Y,Z)$$
+
+**Exemple.** Deux électrodes à $0$ V en $y=0$ et $y=L$, une électrode à $V_0$ en $x=0$ (invariance en $z$) :
+
+$$V(x,y)=\frac{4V_0}{\pi}\sum_{n=1,3,5,\dots}\frac1n\,e^{-n\pi x/L}\,\sin\frac{n\pi y}{L}$$
+
+> [!retenir]
+> Les conditions aux limites en $y=0$ et $y=L$ quantifient la constante : $\sqrt\alpha=n\pi/L$. Les harmoniques paires ont un coefficient nul.
+
+[Voir l'annexe : le calcul des coefficients →](#annexe)
+'''
+annexe = '''
+Avec $V=XY$ : $\dfrac{X''}{X}=\alpha$ et $\dfrac{Y''}{Y}=-\alpha$.
+
+- $V=0$ en $y=0$ donne $Y\propto\sin(\sqrt\alpha\,y)$.
+- $V=0$ en $y=L$ donne $\sin(\sqrt\alpha\,L)=0$, donc $\sqrt\alpha=n\pi/L$.
+- $V$ fini quand $x\to\infty$ : on garde $e^{-n\pi x/L}$.
+
+En $x=0$ : $V_0=\sum E_n\sin(n\pi y/L)$. On multiplie par $\sin(p\pi y/L)$ et on intègre sur $[0,L]$ :
+
+$$E_p=\frac{-2V_0}{p\pi}\left((-1)^p-1\right)=\begin{cases}0&p\ \text{pair}\\ \dfrac{4V_0}{p\pi}&p\ \text{impair}\end{cases}$$
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = '''Dans la séparation des variables en coordonnées cartésiennes, les constantes vérifient $p^2+q^2+r^2=0$.'''
+answer = true
+explain = '''La somme des trois termes de $\Delta\phi/\phi$ est nulle, et chacun est une constante : $p^2+q^2+r^2=0$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Pourquoi les valeurs de $\sqrt\alpha$ sont-elles quantifiées ($n\pi/L$) dans l'exemple des deux électrodes ?'''
+options = [
+  '''Parce que $V=0$ en $y=0$ et en $y=L$, ce qui impose $\sin(\sqrt\alpha\,L)=0$''',
+  '''Parce que $V$ doit rester fini quand $x\to\infty$''',
+  '''Parce que $V=V_0$ en $x=0$''',
+  '''Parce que le problème est invariant par translation selon $z$''',
+]
+answer = [1]
+explain = '''Les deux conditions en $y=0$ et $y=L$ imposent $Y(0)=Y(L)=0$. La condition en $x\to\infty$ élimine $e^{+n\pi x/L}$. La condition en $x=0$ fixe les coefficients.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Quel est le coefficient du premier terme ($n=1$) du développement, c'est-à-dire $E_1/V_0$ ?'''
+answer = 1.27
+tolerance = 0.01
+explain = '''$E_1=\dfrac{4V_0}{\pi}$ donc $E_1/V_0=4/\pi\simeq1{,}27$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Les termes de $n$ pair ont un coefficient nul dans ce développement.'''
+answer = true
+explain = '''$E_p\propto(-1)^p-1$, nul pour $p$ pair. Seuls $n=1,3,5,\dots$ contribuent.'''
+
+[[concept.question]]
+id = 'e'
+type = 'numeric'
+text = '''Pour le terme $n=1$, on a $e^{-\pi x/L}$. Avec $L=\pi$ cm, à quelle distance $x$ du bord l'amplitude est-elle divisée par $e$, en cm ?'''
+answer = 1
+tolerance = 0.01
+explain = '''$e^{-\pi x/L}=e^{-1}$ pour $x=L/\pi=1$ cm.'''
+
+[[concept]]
+id = 'r0-laplace-sph'
+label = '''Laplace en sphériques : sphère à la terre dans $\vec E_0$'''
+sheet = '''
+En coordonnées sphériques, avec $\phi=R(r)\,T(\theta)\,F(\varphi)$ :
+
+$$\phi=\sum_{l=0}^{\infty}\sum_{m=-l}^{l}\left[A_l\,r^l+\frac{B_l}{r^{l+1}}\right]P_l^m(\cos\theta)\,e^{im\varphi}$$
+
+$P_0=1$, $P_1(x)=x$, $P_2(x)=\tfrac32x^2-\tfrac12$ (polynômes de Legendre).
+
+- Invariance en $\varphi$ : $m=0$.
+- Potentiel fini en $r=0$ : $B_l=0$.
+- Potentiel fini en $r\to\infty$ : $A_l=0$ (pour $l\geq1$).
+
+**Sphère conductrice à la terre** (rayon $R$), champ uniforme $\vec E_0=E_0\vec u_z$ :
+
+$$V=E_0\,r\cos\theta\left(\frac{R^3}{r^3}-1\right)\qquad\vec E=\begin{pmatrix}E_0\cos\theta\left(1+\dfrac{2R^3}{r^3}\right)\\[2mm]E_0\sin\theta\left(\dfrac{R^3}{r^3}-1\right)\end{pmatrix}$$
+
+> [!retenir]
+> On garde le terme $l=1$ car le champ extérieur impose $-E_0r\cos\theta$. La condition $V(R)=0$ fixe $B_1C_1=E_0R^3$.
+
+[Voir l'annexe : le calcul →](#annexe)
+'''
+annexe = '''
+Potentiel total : $V=-E_0r\cos\theta+\dfrac{B_1C_1}{r^2}\cos\theta+\beta$.
+
+En $r=R$ : $\cos\theta\left(E_0R-\dfrac{B_1C_1}{R^2}\right)=\beta$ pour tout $\theta$. Donc $\beta=0$ et $B_1C_1=E_0R^3$.
+
+Pour $l>1$ : $P_l(\cos\theta)$ ne peut pas compenser le terme en $\cos\theta$, donc $B_lC_l=0$.
+
+$$V=-E_0r\cos\theta+\frac{E_0R^3}{r^2}\cos\theta$$
+
+Puis $E_r=-\partial_rV$ et $E_\theta=-\dfrac1r\partial_\theta V$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est la partie radiale de la solution générale de Laplace en coordonnées sphériques ?'''
+options = [
+  '$A_l\,r^l+\dfrac{B_l}{r^{l+1}}$',
+  '$A_l\,r^{l+1}+\dfrac{B_l}{r^{l}}$',
+  '$A_l\,r^l+\dfrac{B_l}{r^{l}}$',
+  '$A_l\,r^{l+1}+\dfrac{B_l}{r^{l+1}}$',
+]
+answer = [1]
+explain = '''On cherche $R=r^\alpha$ : $\alpha(\alpha+1)=l(l+1)$, donc $\alpha=l$ ou $\alpha=-l-1$. Les deux solutions sont $r^l$ et $r^{-(l+1)}$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''Si le potentiel doit rester fini en $r=0$, alors $B_l=0$ pour tout $l$.'''
+answer = true
+explain = '''Les termes $B_l/r^{l+1}$ divergent en $r=0$. Seuls $A_lr^l$ sont acceptables.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Sphère à la terre : $V=E_0r\cos\theta(R^3/r^3-1)$. Sur l'axe $\theta=0$ à $r=2R$, que vaut $V/(E_0R)$ ?'''
+answer = -1.75
+tolerance = 0.01
+explain = '''$\dfrac{V}{E_0R}=\dfrac rR\left(\dfrac{R^3}{r^3}-1\right)=2\left(\dfrac18-1\right)=-1{,}75$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Même sphère. À la surface ($r=R$) sur l'axe ($\theta=0$), que vaut $E_r/E_0$ ?'''
+answer = 3
+tolerance = 0.01
+explain = '''$E_r=E_0\cos\theta\left(1+\dfrac{2R^3}{r^3}\right)=E_0(1+2)=3E_0$. Le champ est amplifié à la surface du conducteur (effet de pointe).'''
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Pourquoi prend-on $m=0$ dans l'exercice de la sphère à la terre ?'''
+options = [
+  '''Parce que le problème est invariant par rotation autour de l'axe $Oz$''',
+  '''Parce que le potentiel est nul à la surface de la sphère''',
+  '''Parce que le potentiel doit rester fini à l'infini''',
+  '''Parce que $l=0$''',
+]
+answer = [1]
+explain = '''Le champ $\vec E_0$ est selon $Oz$ et la sphère est de révolution autour de $Oz$ : $V$ ne dépend pas de $\varphi$. Le facteur $e^{im\varphi}$ doit donc être constant, soit $m=0$.'''

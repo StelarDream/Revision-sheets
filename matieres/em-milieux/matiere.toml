@@ -1,0 +1,21 @@
+#:schema ../../schema/matiere.schema.json
+id = 'em-milieux'
+title = 'Électromagnétisme des milieux'
+subtitle = 'L3 PFA/PC · Université de Lorraine · 2026/2027'
+
+# Pour ajouter un chapitre : créer chapitres/NN-nom.toml (id de chapitre nouveau),
+# puis ajouter son chemin ici, à la bonne place (l'ordre = la frise).
+chapters = [
+  'chapitres/10-chap0-rappels.toml',
+  'chapitres/11-chap1-dielectriques.toml',
+  'chapitres/12-chap2-magnetiques.toml',
+  'chapitres/13-chap3-maxwell-matiere.toml',
+  'chapitres/14-chap4-susceptibilite.toml',
+  'chapitres/01-chap5-polarisabilite.toml',
+  'chapitres/15-chap5-magnetisme.toml',
+  'chapitres/02-chap0bis-vide.toml',
+  'chapitres/03-chap6-dielectriques.toml',
+  'chapitres/04-chap7-conducteurs.toml',
+  'chapitres/16-chap8-snell.toml',
+  'chapitres/05-annexe-dispersion.toml',
+]

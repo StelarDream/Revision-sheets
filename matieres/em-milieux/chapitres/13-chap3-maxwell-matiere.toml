@@ -1,0 +1,278 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '3'
+kicker = 'Poly · Chap 3'
+title = 'Équations de Maxwell dans un milieu matériel'
+
+[[concept]]
+id = 'x3-moyenne'
+label = '''Champs microscopiques et moyenne spatiale'''
+sheet = '''
+La matière est faite de charges. Elles créent des champs **microscopiques** $\vec e,\vec b$ :
+
+$$\operatorname{div}\vec e=\frac{\rho_{\rm micro}}{\varepsilon_0}\quad\operatorname{div}\vec b=0\quad\overrightarrow{\rm rot}\,\vec e=-\partial_t\vec b\quad\overrightarrow{\rm rot}\,\vec b=\mu_0\vec\jmath_{\rm micro}+\mu_0\varepsilon_0\partial_t\vec e$$
+
+Ces champs varient très vite sur des distances interatomiques. On ne peut pas les mesurer.
+
+On moyenne sur un domaine **mésoscopique** (petit devant le macroscopique, grand devant l'atome) :
+
+$$\vec E=\langle\vec e\rangle\qquad\vec B=\langle\vec b\rangle$$
+
+Ordres de grandeur pour un solide : micro $\sim$ Å, méso $\sim10$ nm, macro $\sim10$ cm.
+
+La moyenne **commute** avec les dérivées : $\partial_x\langle a\rangle=\langle\partial_xa\rangle$ et $\partial_t\langle a\rangle=\langle\partial_ta\rangle$. Les équations gardent donc la même forme :
+
+$$\operatorname{div}\vec E=\frac{\langle\rho_{\rm micro}\rangle}{\varepsilon_0}\quad\overrightarrow{\rm rot}\,\vec B=\mu_0\langle\vec\jmath_{\rm micro}\rangle+\mu_0\varepsilon_0\partial_t\vec E$$
+
+> [!retenir]
+> Même philosophie que la « particule fluide ». Le problème restant : exprimer $\langle\rho_{\rm micro}\rangle$ et $\langle\vec\jmath_{\rm micro}\rangle$ avec des grandeurs mesurables.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Sur quelle échelle fait-on la moyenne spatiale pour passer aux champs macroscopiques ?'''
+options = [
+  '''Une échelle mésoscopique : petite devant le macroscopique, grande devant l'atome''',
+  '''Une échelle atomique : de l'ordre de l'ångström''',
+  '''Une échelle macroscopique : de l'ordre du centimètre''',
+  '''Une échelle nulle : le point mathématique''',
+]
+answer = [1]
+explain = '''Il faut lisser les fluctuations atomiques (donc une fenêtre grande devant l'atome), sans effacer les variations du champ macroscopique (donc petite devant elles).'''
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''La moyenne spatiale commute avec les dérivées $\partial_x$ et $\partial_t$.'''
+answer = true
+explain = '''C'est ce qui permet de garder la forme des équations de Maxwell pour les champs moyennés.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Les champs microscopiques $\vec e$ et $\vec b$ sont directement mesurables.'''
+answer = false
+explain = '''Les instruments sont sensibles à une valeur moyenne. Seuls les champs macroscopiques $\vec E,\vec B$ sont accessibles.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Quelle est la fenêtre de moyenne $W(\vec s)$ citée en exemple dans le cours ?'''
+options = [
+  '$W(s)=\exp\!\left(-s^2/s_0^2\right)$',
+  '$W(s)=\exp\!\left(-s/s_0\right)$',
+  '$W(s)=\exp\!\left(+s^2/s_0^2\right)$',
+  '$W(s)=\exp\!\left(+s/s_0\right)$',
+]
+answer = [1]
+explain = '''Une gaussienne, centrée en $0$ et de largeur $s_0$. Une exponentielle positive diverge : ce n'est pas une fenêtre.'''
+
+[[concept]]
+id = 'x3-sources'
+label = '''Sources : charges libres et liées'''
+sheet = '''
+Les sources des champs macroscopiques sont les charges et courants **libres** ($\rho_\ell,\vec\jmath_\ell$) et ceux **liés** à la matière :
+
+$$\rho_{\rm pol}=-\operatorname{div}\vec P\qquad\vec\jmath_{\rm pol}=\frac{\partial\vec P}{\partial t}\qquad\vec\jmath_{\rm amp}=\overrightarrow{\rm rot}\,\vec M$$
+
+Donc, en moyenne :
+
+$$\langle\rho_{\rm micro}\rangle=\rho_\ell-\operatorname{div}\vec P\qquad\langle\vec\jmath_{\rm micro}\rangle=\vec\jmath_\ell+\overrightarrow{\rm rot}\,\vec M+\frac{\partial\vec P}{\partial t}$$
+
+Les équations deviennent :
+
+$$\operatorname{div}\vec E=\frac{1}{\varepsilon_0}(\rho_\ell-\operatorname{div}\vec P)\qquad\overrightarrow{\rm rot}\,\vec B=\mu_0\!\left(\vec\jmath_\ell+\overrightarrow{\rm rot}\,\vec M+\partial_t\vec P\right)+\mu_0\varepsilon_0\partial_t\vec E$$
+
+$\vec P$ et $\vec M$ dépendent de $\vec E$ et $\vec B$ : c'est la réponse de la matière.
+
+> [!retenir]
+> Trois sources liées : $\rho_{\rm pol}$, $\vec\jmath_{\rm pol}$, $\vec\jmath_{\rm amp}$. Il n'y a **pas** de charge liée magnétique ($\operatorname{div}\vec B=0$).
+
+> [!piege]
+> Le courant de polarisation $\partial_t\vec P$ est dans le $\overrightarrow{\rm rot}\,\vec B$, pas dans $\operatorname{div}\vec E$. Il ne faut pas le confondre avec $\varepsilon_0\partial_t\vec E$ (courant de déplacement du vide).
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est la moyenne du courant microscopique dans un milieu matériel ?'''
+options = [
+  '$\vec\jmath_\ell+\overrightarrow{\rm rot}\,\vec M+\dfrac{\partial\vec P}{\partial t}$',
+  '$\vec\jmath_\ell-\overrightarrow{\rm rot}\,\vec M+\dfrac{\partial\vec P}{\partial t}$',
+  '$\vec\jmath_\ell+\overrightarrow{\rm rot}\,\vec M-\dfrac{\partial\vec P}{\partial t}$',
+  '$\vec\jmath_\ell-\overrightarrow{\rm rot}\,\vec M-\dfrac{\partial\vec P}{\partial t}$',
+]
+answer = [1]
+explain = '''Tous les signes sont $+$ : $\vec\jmath_{\rm amp}=\overrightarrow{\rm rot}\,\vec M$ et $\vec\jmath_{\rm pol}=\partial_t\vec P$. Seule la charge a un signe $-$ : $\rho_{\rm pol}=-\operatorname{div}\vec P$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Quelles sont les sources possibles des champs macroscopiques dans un milieu (question 1 du test bilan et du CC1) ?'''
+options = [
+  '''Charges et courants libres, charges de polarisation, courants de polarisation et courants d'aimantation''',
+  '''Seulement les charges et courants libres''',
+  '''Charges libres, charges de polarisation et charges magnétiques''',
+  '''Seulement $\vec P$ et $\vec M$''',
+]
+answer = [1]
+explain = '''Il y a les sources libres et les trois sources liées $\rho_{\rm pol}$, $\vec\jmath_{\rm pol}$, $\vec\jmath_{\rm amp}$. Il n'y a pas de charges magnétiques.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''$\operatorname{div}\vec B=0$ reste vraie dans un milieu matériel.'''
+answer = true
+explain = '''Il n'existe pas de charge magnétique, même liée. $\vec B$ reste à flux conservatif.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Pour un milieu où $\vec P$ et $\vec M$ sont uniformes et indépendants du temps, il ne reste que des charges et courants de **surface** liés.'''
+answer = true
+explain = '''$\operatorname{div}\vec P=0$, $\overrightarrow{\rm rot}\,\vec M=\vec0$ et $\partial_t\vec P=\vec0$. Restent $\sigma_{\rm pol}=\vec P\cdot\vec n$ et $\vec M\times\vec n$.'''
+
+[[concept]]
+id = 'x3-dh'
+label = '''Vecteurs $\vec D$ et $\vec H$'''
+sheet = '''
+On réécrit Gauss avec $\operatorname{div}\vec E=(\rho_\ell-\operatorname{div}\vec P)/\varepsilon_0$ :
+
+$$\operatorname{div}\!\left(\varepsilon_0\vec E+\vec P\right)=\rho_\ell\quad\Rightarrow\quad\boxed{\vec D=\varepsilon_0\vec E+\vec P}\quad\operatorname{div}\vec D=\rho_\ell$$
+
+On réécrit Ampère–Maxwell :
+
+$$\overrightarrow{\rm rot}\!\left(\frac{\vec B}{\mu_0}-\vec M\right)=\vec\jmath_\ell+\frac{\partial}{\partial t}\left(\varepsilon_0\vec E+\vec P\right)\quad\Rightarrow\quad\boxed{\vec H=\frac{\vec B}{\mu_0}-\vec M}\quad\overrightarrow{\rm rot}\,\vec H=\vec\jmath_\ell+\frac{\partial\vec D}{\partial t}$$
+
+- $\vec D$ : **vecteur induction électrique**, en $\mathrm{C\,m^{-2}}$ (comme $\vec P$).
+- $\vec H$ : **vecteur excitation magnétique**, en $\mathrm{A\,m^{-1}}$ (comme $\vec M$).
+- $\vec D$ a pour source les charges **libres** seulement. $\vec H$ les courants **libres** seulement.
+
+> [!retenir]
+> $\vec D=\varepsilon_0\vec E+\vec P$ et $\vec H=\vec B/\mu_0-\vec M$. Dans le vide $\vec D=\varepsilon_0\vec E$ et $\vec H=\vec B/\mu_0$.
+
+> [!piege]
+> Le signe : $\vec P$ s'**ajoute** à $\varepsilon_0\vec E$, mais $\vec M$ se **retranche** de $\vec B/\mu_0$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelles sont les définitions de $\vec D$ et $\vec H$ ?'''
+options = [
+  '$\vec D=\varepsilon_0\vec E+\vec P$ et $\vec H=\dfrac{\vec B}{\mu_0}-\vec M$',
+  '$\vec D=\varepsilon_0\vec E-\vec P$ et $\vec H=\dfrac{\vec B}{\mu_0}-\vec M$',
+  '$\vec D=\varepsilon_0\vec E+\vec P$ et $\vec H=\dfrac{\vec B}{\mu_0}+\vec M$',
+  '$\vec D=\varepsilon_0\vec E-\vec P$ et $\vec H=\dfrac{\vec B}{\mu_0}+\vec M$',
+]
+answer = [1]
+explain = '''Le signe de $\vec P$ vient de $\rho_{\rm pol}=-\operatorname{div}\vec P$ : on le passe à gauche avec un $+$. Pour $\vec M$, $\vec\jmath_{\rm amp}=+\overrightarrow{\rm rot}\,\vec M$ passe à gauche avec un $-$. Attention : $\vec B=\mu_0(\vec H+\vec M)$ a bien $+\vec M$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Quelles sont les unités de $\vec D$ et $\vec H$ ?'''
+options = [
+  '''$\vec D$ en $\mathrm{C\,m^{-2}}$ et $\vec H$ en $\mathrm{A\,m^{-1}}$''',
+  '''$\vec D$ en $\mathrm{A\,m^{-1}}$ et $\vec H$ en $\mathrm{C\,m^{-2}}$''',
+  '''$\vec D$ en $\mathrm{C\,m^{-2}}$ et $\vec H$ en $\mathrm{C\,m^{-2}}$''',
+  '''$\vec D$ en $\mathrm{A\,m^{-1}}$ et $\vec H$ en $\mathrm{A\,m^{-1}}$''',
+]
+answer = [1]
+explain = '''$\vec D$ a la dimension de $\vec P$, et $\vec H$ celle de $\vec M$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Le flux de $\vec D$ à travers une surface fermée ne dépend que des charges **libres** enfermées.'''
+answer = true
+explain = '''Théorème de Gauss pour $\vec D$ : $\oiint\vec D\cdot d\vec S=Q_\ell$. Les charges de polarisation sont absorbées dans la définition de $\vec D$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Dans un milieu, $B=1{,}0$ T et $M=5\times10^5\ \mathrm{A\,m^{-1}}$ (même direction). Quel est $H$, en $10^5\ \mathrm{A\,m^{-1}}$ ? On prend $\mu_0=4\pi\times10^{-7}$.'''
+answer = 2.96
+tolerance = 0.02
+explain = '''$H=\dfrac{B}{\mu_0}-M=\dfrac{1}{4\pi\times10^{-7}}-5\times10^5=7{,}96\times10^5-5\times10^5\simeq2{,}96\times10^5\ \mathrm{A\,m^{-1}}$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'numeric'
+text = '''Dans le vide, $E=10^3$ V/m. Quelle est la norme de $D$, en $10^{-9}\ \mathrm{C\,m^{-2}}$ ? On prend $\varepsilon_0=8{,}85\times10^{-12}$ F/m.'''
+answer = 8.85
+tolerance = 0.05
+explain = '''$D=\varepsilon_0E=8{,}85\times10^{-12}\times10^3=8{,}85\times10^{-9}\ \mathrm{C\,m^{-2}}$.'''
+
+[[concept]]
+id = 'x3-maxwell'
+label = '''Les quatre équations de Maxwell dans la matière'''
+sheet = '''
+$$\boxed{\begin{aligned}\operatorname{div}\vec D&=\rho_\ell&\quad\operatorname{div}\vec B&=0\\\overrightarrow{\rm rot}\,\vec E&=-\frac{\partial\vec B}{\partial t}&\quad\overrightarrow{\rm rot}\,\vec H&=\vec\jmath_\ell+\frac{\partial\vec D}{\partial t}\end{aligned}}$$
+
+Ces équations sont **incomplètes**. Il manque les relations constitutives :
+
+- le lien entre $\vec D$ et $\vec E$ (ou $\vec P$ et $\vec E$) ;
+- le lien entre $\vec B$ et $\vec H$ (ou $\vec B$ et $\vec M$).
+
+C'est l'objet du chapitre 4.
+
+> [!retenir]
+> Seules les sources **libres** ($\rho_\ell,\vec\jmath_\ell$) apparaissent dans ces équations. $\vec E$ et $\vec B$ gardent leurs deux équations « sans source » : $\overrightarrow{\rm rot}\,\vec E$ et $\operatorname{div}\vec B$.
+
+> [!piege]
+> $\overrightarrow{\rm rot}\,\vec E=-\partial_t\vec B$ et $\operatorname{div}\vec B=0$ ne changent pas par rapport au vide. Ce sont $\vec D$ et $\vec H$ qui remplacent $\varepsilon_0\vec E$ et $\vec B/\mu_0$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est l'équation de Maxwell–Ampère dans un milieu matériel ?'''
+options = [
+  '$\overrightarrow{\rm rot}\,\vec H=\vec\jmath_\ell+\dfrac{\partial\vec D}{\partial t}$',
+  '$\overrightarrow{\rm rot}\,\vec B=\vec\jmath_\ell+\dfrac{\partial\vec D}{\partial t}$',
+  '$\overrightarrow{\rm rot}\,\vec H=\vec\jmath_\ell+\dfrac{\partial\vec E}{\partial t}$',
+  '$\overrightarrow{\rm rot}\,\vec B=\vec\jmath_\ell+\dfrac{\partial\vec E}{\partial t}$',
+]
+answer = [1]
+explain = '''Le rotationnel porte sur $\vec H$ (source : $\vec\jmath_\ell$), et la dérivée sur $\vec D$. Les formes avec $\vec B$ ou $\vec E$ seuls ne sont justes qu'avec les facteurs $\mu_0$, $\varepsilon_0$ du vide.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Laquelle de ces équations est **inchangée** par rapport au vide ?'''
+options = [
+  '$\overrightarrow{\rm rot}\,\vec E=-\partial_t\vec B$',
+  '$\operatorname{div}\vec D=\rho_\ell$',
+  '$\overrightarrow{\rm rot}\,\vec H=\vec\jmath_\ell+\partial_t\vec D$',
+  '$\operatorname{div}\vec E=\rho_\ell/\varepsilon_0$',
+]
+answer = [1]
+explain = '''La loi de Faraday garde sa forme avec $\vec E$ et $\vec B$. Les deux équations avec sources font intervenir $\vec D$ et $\vec H$. La dernière est fausse dans la matière.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Les équations de Maxwell dans la matière suffisent à déterminer les champs sans autre information sur le milieu.'''
+answer = false
+explain = '''Il faut les relations constitutives : $\vec D(\vec E)$ et $\vec B(\vec H)$ (chapitre 4).'''
+
+[[concept.question]]
+id = 'd'
+type = 'fill'
+text = '''Dans $\operatorname{div}\vec D=\rho_\ell$, la densité $\rho_\ell$ est la densité de charges ... (libres ou liées).'''
+answer = ['libres']
+explain = '''Les charges de polarisation sont déjà incluses dans $\vec D$ par le terme $\vec P$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Interface entre deux diélectriques d'indices différents, sans charge libre. Laquelle de ces composantes n'est **pas** continue ? (Chap 8)'''
+options = [
+  '''La composante normale de $\vec E$''',
+  '''La composante normale de $\vec D$''',
+  '''La composante tangentielle de $\vec E$''',
+  '''La composante normale de $\vec B$''',
+]
+answer = [1]
+explain = '''Gauss pour $\vec D$ donne $\varepsilon_1E_{n1}=\varepsilon_2E_{n2}$ (avec $\sigma_\ell=0$) : $D_n$ est continue, mais $E_n$ saute si $\varepsilon_1\neq\varepsilon_2$. $E_t$ et $B_n$ sont toujours continues.'''

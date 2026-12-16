@@ -1,0 +1,344 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '1'
+kicker = 'Poly · Chap 1'
+title = 'Milieux diélectriques : la polarisation'
+
+[[concept]]
+id = 'e1-pola'
+label = '''Vecteur polarisation $\vec P$'''
+sheet = '''
+Un diélectrique est un isolant. Sous un champ $\vec E$, ses atomes se déforment : chaque élément de volume $\Delta\tau$ acquiert un moment dipolaire $\Delta\vec p$.
+
+$$\Delta\vec p=\vec P\,\Delta\tau\qquad\vec P=\frac{\sum_i\vec p_i}{\Delta\tau}$$
+
+- $\vec P$ est une **densité volumique de moment dipolaire**.
+- Unité : $\mathrm{C\,m^{-2}}$ (moment en C·m, divisé par un volume en $\mathrm{m^3}$).
+- $\vec P$ a la même dimension que $\vec D$ et que $\sigma$.
+
+Expérience de Faraday : un condensateur rempli de diélectrique a une capacité plus grande que dans l'air.
+
+> [!retenir]
+> $\vec P$ en $\mathrm{C\,m^{-2}}$ : c'est une charge par unité de **surface**, comme $\sigma$.
+
+> [!piege]
+> $\vec p$ (un dipôle, en C·m) n'est pas $\vec P$ (une densité, en $\mathrm{C\,m^{-2}}$).
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est l'unité de $\vec P$ ?'''
+options = [
+  '''Coulomb par mètre carré''',
+  '''Coulomb par mètre''',
+  '''Coulomb mètre''',
+  '''Coulomb par mètre cube''',
+]
+answer = [1]
+explain = '''$\Delta p$ s'exprime en C·m et $\Delta\tau$ en $\mathrm{m^3}$. Donc $P$ s'exprime en $\mathrm{C\,m^{-2}}$. C'est homogène à une densité surfacique de charge.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Un diélectrique contient $n=10^{28}$ dipôles par $\mathrm{m^3}$, tous de moment $p=10^{-30}$ C·m, alignés. Quelle est la norme de $\vec P$, en $10^{-2}$ $\mathrm{C\,m^{-2}}$ ?'''
+answer = 1
+tolerance = 0.01
+explain = '''$P=np=10^{28}\times10^{-30}=10^{-2}\ \mathrm{C\,m^{-2}}$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''$\vec P$ et $\vec D$ ont la même dimension.'''
+answer = true
+explain = '''$\vec D=\varepsilon_0\vec E+\vec P$ : on additionne deux termes, qui sont donc homogènes. $\varepsilon_0E$ s'exprime en $\mathrm{C\,m^{-2}}$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'fill'
+text = '''Le vecteur polarisation est une densité ... de moment dipolaire.'''
+answer = ['volumique']
+explain = '''$\vec P=d\vec p/d\tau$ : un moment dipolaire par unité de volume.'''
+
+[[concept]]
+id = 'e1-charges'
+label = '''Charges de polarisation $\rho_{\rm pol}$ et $\sigma_{\rm pol}$'''
+sheet = '''
+Un milieu polarisé crée le même champ que des charges **liées** :
+
+$$\boxed{\rho_{\rm pol}=-\operatorname{div}\vec P}\qquad\boxed{\sigma_{\rm pol}=\vec P\cdot\vec n}$$
+
+($\vec n$ : normale **sortante** du milieu.)
+
+Le potentiel s'écrit :
+
+$$\phi(M)=\frac{1}{4\pi\varepsilon_0}\left[\iiint\frac{\rho_{\rm pol}}{r_{12}}\,d\tau+\oiint\frac{\sigma_{\rm pol}}{r_{12}}\,dS\right]$$
+
+- $\vec P$ **uniforme** : $\rho_{\rm pol}=0$. Il ne reste que les charges de surface.
+- La charge totale liée est nulle : le milieu reste neutre.
+
+> [!retenir]
+> Volume : $-\operatorname{div}\vec P$. Surface : $+\vec P\cdot\vec n$ avec $\vec n$ sortante.
+
+> [!piege]
+> Le signe $-$ de $\rho_{\rm pol}$ n'est pas dans $\sigma_{\rm pol}$. Sur une face sortante où $\vec P$ sort, $\sigma_{\rm pol}>0$.
+
+[Voir l'annexe : démonstration →](#annexe)
+'''
+annexe = '''
+Un élément $d\tau$ en $\vec r_1$ crée en $\vec r_2$ :
+
+$$d\phi=\frac{1}{4\pi\varepsilon_0}\frac{\vec P(\vec r_1)\cdot\vec r_{12}}{r_{12}^3}\,d\tau$$
+
+On utilise $\vec\nabla_1\!\left(\dfrac1{r_{12}}\right)=\dfrac{\vec r_{12}}{r_{12}^3}$ (c'est le point 1 qui bouge) et :
+
+$$\operatorname{div}\!\left(\frac{\vec P}{r_{12}}\right)=\frac{\operatorname{div}\vec P}{r_{12}}+\vec P\cdot\vec\nabla\!\left(\frac1{r_{12}}\right)$$
+
+Donc $\vec P\cdot\dfrac{\vec r_{12}}{r_{12}^3}=\operatorname{div}\!\left(\dfrac{\vec P}{r_{12}}\right)-\dfrac{\operatorname{div}\vec P}{r_{12}}$. Le premier terme devient une intégrale de surface par Green–Ostrogradsky.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelles sont les charges de polarisation ?'''
+options = [
+  '$\rho_{\rm pol}=-\operatorname{div}\vec P$ et $\sigma_{\rm pol}=\vec P\cdot\vec n$',
+  '$\rho_{\rm pol}=+\operatorname{div}\vec P$ et $\sigma_{\rm pol}=\vec P\cdot\vec n$',
+  '$\rho_{\rm pol}=-\operatorname{div}\vec P$ et $\sigma_{\rm pol}=-\vec P\cdot\vec n$',
+  '$\rho_{\rm pol}=+\operatorname{div}\vec P$ et $\sigma_{\rm pol}=-\vec P\cdot\vec n$',
+]
+answer = [1]
+explain = '''Le signe $-$ n'est que dans la densité volumique. Pour $\sigma_{\rm pol}$, on prend $+\vec P\cdot\vec n$ avec la normale sortante. Une face où $\vec P$ sort porte une charge positive.'''
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''Dans un milieu uniformément polarisé, $\rho_{\rm pol}=0$.'''
+answer = true
+explain = '''$\vec P$ uniforme donne $\operatorname{div}\vec P=0$. Il reste les charges de surface $\sigma_{\rm pol}=\vec P\cdot\vec n$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Un bloc est polarisé uniformément, avec $P=2\times10^{-6}\ \mathrm{C\,m^{-2}}$ perpendiculaire à deux faces. Quelle est la charge de polarisation sur une de ces faces de $S=50$ cm², en $10^{-9}$ C ? On prend la valeur absolue.'''
+answer = 10
+tolerance = 0.1
+explain = '''$|\sigma_{\rm pol}|=P$. $|q|=PS=2\times10^{-6}\times5\times10^{-3}=10^{-8}$ C $=10\times10^{-9}$ C.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Dans quel cas $\rho_{\rm pol}\neq0$ ?'''
+options = [
+  '''$\vec P=P_0\,x\,\vec u_x$ (croissant avec $x$)''',
+  '''$\vec P=P_0\,\vec u_x$ (uniforme)''',
+  '''$\vec P=\vec0$''',
+  '''$\vec P=P_0\,y\,\vec u_x$ (croissant avec $y$)''',
+]
+answer = [1]
+explain = '''$\operatorname{div}\vec P=P_0\neq0$ pour $\vec P=P_0x\,\vec u_x$. Pour $\vec P=P_0y\,\vec u_x$, on a $\partial_xP_x=0$ : la divergence est nulle (piège). Elle est aussi nulle si $\vec P$ est uniforme ou nul.'''
+
+[[concept.question]]
+id = 'e'
+type = 'fill'
+text = '''Dans $\sigma_{\rm pol}=\vec P\cdot\vec n$, le vecteur $\vec n$ est la normale ... au milieu.'''
+answer = ['sortante']
+explain = '''La normale est orientée vers l'extérieur du milieu polarisé.'''
+
+[[concept]]
+id = 'e1-courant'
+label = '''Courant de polarisation $\vec\jmath_{\rm pol}$'''
+sheet = '''
+Si $\vec P$ varie dans le temps, les charges liées bougent : c'est un **courant**.
+
+$$\boxed{\vec\jmath_{\rm pol}=\frac{\partial\vec P}{\partial t}}$$
+
+Il vérifie la conservation de la charge :
+
+$$\operatorname{div}\vec\jmath_{\rm pol}+\frac{\partial\rho_{\rm pol}}{\partial t}=\frac{\partial\,\operatorname{div}\vec P}{\partial t}-\frac{\partial\,\operatorname{div}\vec P}{\partial t}=0$$
+
+- Unité : $\mathrm{A\,m^{-2}}$ (dérivée de $\mathrm{C\,m^{-2}}$ par des secondes).
+- C'est lui qui apparaît dans les ondes (chap. 6) : $\vec P\propto e^{-i\omega t}$ donne $\vec\jmath_{\rm pol}=-i\omega\vec P$.
+
+> [!retenir]
+> $\rho_{\rm pol}=-\operatorname{div}\vec P$ et $\vec\jmath_{\rm pol}=\partial_t\vec P$ : charges et courants liés, compatibles avec la conservation de la charge.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est l'expression du courant de polarisation ?'''
+options = [
+  '$\dfrac{\partial\vec P}{\partial t}$',
+  '$-\dfrac{\partial\vec P}{\partial t}$',
+  '$\overrightarrow{\rm rot}\,\vec P$',
+  '$-\overrightarrow{\rm rot}\,\vec P$',
+]
+answer = [1]
+explain = '''Le courant de polarisation est $\partial_t\vec P$. Le rotationnel est lié à l'aimantation : $\vec\jmath_{\rm amp}=\overrightarrow{\rm rot}\,\vec M$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''$\vec\jmath_{\rm pol}$ est nul si $\vec P$ est constant dans le temps.'''
+answer = true
+explain = '''$\vec\jmath_{\rm pol}=\partial_t\vec P=\vec0$. En régime statique, les charges liées ne bougent pas.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''On a $\vec P=P_0\cos(\omega t)\,\vec u_x$ avec $P_0=10^{-6}\ \mathrm{C\,m^{-2}}$ et $\omega=10^{6}$ rad/s. Quelle est l'amplitude de $\jmath_{\rm pol}$, en $\mathrm{A\,m^{-2}}$ ?'''
+answer = 1
+tolerance = 0.01
+explain = '''$\jmath_{\rm pol}=-P_0\omega\sin(\omega t)$. L'amplitude vaut $P_0\omega=10^{-6}\times10^6=1\ \mathrm{A\,m^{-2}}$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Quelle équation relie $\rho_{\rm pol}$ et $\vec\jmath_{\rm pol}$ ?'''
+options = [
+  '$\operatorname{div}\vec\jmath_{\rm pol}+\partial_t\rho_{\rm pol}=0$',
+  '$\operatorname{div}\vec\jmath_{\rm pol}-\partial_t\rho_{\rm pol}=0$',
+  '$\overrightarrow{\rm rot}\,\vec\jmath_{\rm pol}+\partial_t\rho_{\rm pol}=0$',
+  '$\overrightarrow{\rm rot}\,\vec\jmath_{\rm pol}-\partial_t\rho_{\rm pol}=0$',
+]
+answer = [1]
+explain = '''C'est la conservation de la charge : divergence et signe $+$. Avec $\rho_{\rm pol}=-\operatorname{div}\vec P$ et $\vec\jmath_{\rm pol}=\partial_t\vec P$, la somme est nulle.'''
+
+[[concept]]
+id = 'e1-plaque'
+label = '''Plaque polarisée (TD 1, exo 1)'''
+sheet = '''
+Plaque d'épaisseur $a$ selon $Ox$ (faces en $x=\pm a/2$), infinie ailleurs. $\vec P$ uniforme, angle $\alpha$ avec $Ox$.
+
+1. $\rho_{\rm pol}=-\operatorname{div}\vec P=0$.
+2. $\sigma_{\rm pol}=\vec P\cdot\vec n$ :
+   - en $x=+a/2$ ($\vec n=+\vec u_x$) : $+P\cos\alpha$ ;
+   - en $x=-a/2$ ($\vec n=-\vec u_x$) : $-P\cos\alpha$.
+3. C'est un condensateur plan. Champ **entre** les faces, nul dehors :
+
+$$\vec E=-\frac{P\cos\alpha}{\varepsilon_0}\,\vec u_x\qquad(|x|<a/2)$$
+
+Seule la composante **normale** de $\vec P$ compte. La composante tangentielle ne crée pas de charge.
+
+> [!retenir]
+> $\vec E_{\rm pol}$ est opposé à $\vec P$ dans la plaque. Si $\vec P\parallel Ox$ ($\alpha=0$) : $\vec E=-\vec P/\varepsilon_0$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est la charge surfacique de polarisation sur la face en $x=+a/2$ ?'''
+options = [
+  '$+P\cos\alpha$',
+  '$-P\cos\alpha$',
+  '$+P\sin\alpha$',
+  '$-P\sin\alpha$',
+]
+answer = [1]
+explain = '''$\vec n=+\vec u_x$ et $\vec P\cdot\vec n=P\cos\alpha$. Le sinus est la composante tangentielle, qui ne donne aucune charge de surface.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''$P=8{,}85\times10^{-6}\ \mathrm{C\,m^{-2}}$, $\alpha=60^\circ$. Quelle est la norme du champ dans la plaque, en $10^5$ V/m ? On prend $\varepsilon_0=8{,}85\times10^{-12}$ F/m.'''
+answer = 5
+tolerance = 0.05
+explain = '''$E=\dfrac{P\cos\alpha}{\varepsilon_0}=\dfrac{8{,}85\times10^{-6}\times0{,}5}{8{,}85\times10^{-12}}=5\times10^5$ V/m.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Le champ créé par la plaque est non nul à l'extérieur de la plaque.'''
+answer = false
+explain = '''Comme pour un condensateur plan infini, les champs des deux plans chargés s'annulent à l'extérieur.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Si $\vec P$ est parallèle aux faces ($\alpha=90^\circ$), le champ dans la plaque est nul.'''
+answer = true
+explain = '''$\cos90^\circ=0$ : plus de charges de surface, donc plus de champ.'''
+
+[[concept]]
+id = 'e1-sphere'
+label = '''Sphère uniformément polarisée (TD 1, exo 2)'''
+sheet = '''
+Sphère de rayon $R$, $\vec P=P_0\vec u_z$ uniforme.
+
+- $\rho_{\rm pol}=0$ et $\sigma_{\rm pol}=\vec P\cdot\vec n=P_0\cos\theta$.
+- Les symétries ne suffisent pas pour Gauss : on résout **Laplace** ($l=1$ seul).
+
+$$\phi=\begin{cases}\dfrac{P_0}{3\varepsilon_0}\,r\cos\theta&r<R\\[3mm]\dfrac{P_0}{3\varepsilon_0}\,\dfrac{R^3}{r^2}\cos\theta&r>R\end{cases}$$
+
+**Intérieur** : champ **uniforme**, opposé à $\vec P$ :
+
+$$\vec E_{\rm int}=-\frac{\vec P}{3\varepsilon_0}$$
+
+**Extérieur** : champ dipolaire, avec $\vec{\mathscr P}=\dfrac{4\pi R^3}{3}\vec P$ :
+
+$$\vec E=\frac{P_0R^3}{3\varepsilon_0r^3}\left(2\cos\theta\,\vec u_r+\sin\theta\,\vec u_\theta\right)$$
+
+> [!retenir]
+> Intérieur : $-\vec P/(3\varepsilon_0)$. Extérieur : celui d'un dipôle $\vec{\mathscr P}=\tfrac43\pi R^3\vec P$ au centre. Le facteur $1/3$ est un facteur **de forme** (sphère).
+
+[Voir l'annexe : conditions aux limites →](#annexe)
+'''
+annexe = '''
+Dedans : $B_l=0$ (fini en $0$). Dehors : $A_l=0$ (nul à l'infini). Continuité de $\phi$ en $r=R$ : $G_l=F_lR^{2l+1}$.
+
+Saut de $E_r$ à travers la surface chargée :
+
+$$-\partial_r\phi\big|_{R^+}+\partial_r\phi\big|_{R^-}=\frac{\sigma_{\rm pol}}{\varepsilon_0}=\frac{P_0\cos\theta}{\varepsilon_0}$$
+
+Cela donne $\sum_l(2l+1)F_lR^{l-1}P_l(\cos\theta)=\dfrac{P_0\cos\theta}{\varepsilon_0}$. Seul $l=1$ survit : $3F_1=P_0/\varepsilon_0$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quel est le champ à l'intérieur d'une sphère uniformément polarisée ?'''
+options = [
+  '$-\dfrac{\vec P}{3\varepsilon_0}$',
+  '$+\dfrac{\vec P}{3\varepsilon_0}$',
+  '$-\dfrac{\vec P}{\varepsilon_0}$',
+  '$+\dfrac{\vec P}{\varepsilon_0}$',
+]
+answer = [1]
+explain = '''Le champ de dépolarisation est opposé à $\vec P$. Le facteur $1/3$ est propre à la sphère. Pour une plaque (polarisation normale) on trouve $-\vec P/\varepsilon_0$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Sphère de rayon $R=1$ cm avec $P_0=3\times10^{-5}\ \mathrm{C\,m^{-2}}$. Quel est le moment dipolaire total $\mathscr P=\tfrac43\pi R^3P_0$, en $10^{-10}$ C·m ?'''
+answer = 1.26
+tolerance = 0.02
+explain = '''$\mathscr P=\dfrac43\pi\times10^{-6}\times3\times10^{-5}\simeq1{,}26\times10^{-10}$ C·m.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Dans la même sphère, quelle est la norme du champ intérieur, en $10^6$ V/m ? On prend $\varepsilon_0=8{,}85\times10^{-12}$ F/m.'''
+answer = 1.13
+tolerance = 0.02
+after = 'b'
+explain = '''$E=\dfrac{P_0}{3\varepsilon_0}=\dfrac{3\times10^{-5}}{3\times8{,}85\times10^{-12}}\simeq1{,}13\times10^6$ V/m.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''À l'extérieur de la sphère polarisée, le champ est celui d'un dipôle placé au centre.'''
+answer = true
+explain = '''Le potentiel extérieur $\propto\cos\theta/r^2$ est exactement celui d'un dipôle $\vec{\mathscr P}=\tfrac43\pi R^3\vec P$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Pourquoi ne peut-on pas utiliser le théorème de Gauss pour la sphère polarisée ?'''
+options = [
+  '''Les symétries ne permettent pas de choisir une surface où $E$ est constant''',
+  '''La charge totale de polarisation est nulle, donc le flux est nul''',
+  '''Le champ intérieur est uniforme, donc la surface est mal choisie''',
+  '''La densité volumique $\rho_{\rm pol}$ est non nulle''',
+]
+answer = [1]
+explain = '''Il manque la symétrie sphérique : $\sigma_{\rm pol}\propto\cos\theta$. Le champ n'est constant sur aucune surface simple. La charge totale est bien nulle, mais cela ne suffit pas. Ici $\rho_{\rm pol}=0$.'''

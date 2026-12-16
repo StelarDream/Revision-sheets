@@ -1,0 +1,440 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '5-magnetisme'
+kicker = 'Poly · Chap 5 (suite)'
+title = 'Aspects microscopiques du magnétisme'
+
+[[concept]]
+id = 'g5-orbital'
+label = '''Moment magnétique orbital et magnéton de Bohr'''
+sheet = '''
+Électron (masse $m_e$, charge $-e$) en orbite : le mouvement est plan, $\vec L=\vec r\times m_e\vec v$ est constant.
+
+Courant équivalent : $I=\dfrac{e}{T}=\dfrac{ev}{2\pi r}$. Surface $S=\pi r^2$. Le moment est opposé à $\vec L$ (charge négative) :
+
+$$\vec m_L=-IS\,\vec n=-\frac{evr}{2}\vec n\quad\Rightarrow\quad\boxed{\vec m_L=\gamma_e\vec L}\qquad\gamma_e=-\frac{e}{2m_e}$$
+
+$\gamma_e$ est le **rapport gyromagnétique**.
+
+**Quantification** : $L_z=n\hbar$, avec $\hbar=1{,}05\times10^{-34}$ J·s. Donc :
+
+$$m_{L_z}=-n\,\mu_B\qquad\boxed{\mu_B=|\gamma_e|\hbar=\frac{e\hbar}{2m_e}}$$
+
+$\mu_B\simeq9{,}27\times10^{-24}$ J/T est le **magnéton de Bohr**.
+
+Le proton donne $\mu_n=e\hbar/(2m_p)$, environ $2000$ fois plus petit : le magnétisme de la matière vient surtout des **électrons**.
+
+> [!retenir]
+> $\vec m_L=-\dfrac{e}{2m_e}\vec L$, et $m_{L_z}=-n\mu_B$. Le signe $-$ vient de la charge négative.
+
+> [!piege]
+> Pour le proton, le signe est $+$ ($m_{L_z}=+n\mu_n$). Ne pas oublier ce signe pour l'électron.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quel est le rapport gyromagnétique $\gamma_e$ orbital de l'électron ?'''
+options = [
+  '$-\dfrac{e}{2m_e}$',
+  '$+\dfrac{e}{2m_e}$',
+  '$-\dfrac{e}{m_e}$',
+  '$+\dfrac{e}{m_e}$',
+]
+answer = [1]
+explain = '''$I=ev/(2\pi r)$ et $S=\pi r^2$ donnent $m=evr/2$ et $L=m_evr$. Le rapport $m/L=e/(2m_e)$ a le facteur $\tfrac12$, et le signe $-$ vient de $q=-e$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Quelle est la valeur de $|\gamma_e|=e/(2m_e)$, en $10^{10}$ C/kg ? On prend $e=1{,}602\times10^{-19}$ C et $m_e=9{,}109\times10^{-31}$ kg.'''
+answer = 8.79
+tolerance = 0.02
+explain = '''$\dfrac{1{,}602\times10^{-19}}{2\times9{,}109\times10^{-31}}\simeq8{,}79\times10^{10}$ C/kg.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Calculer $\mu_B=|\gamma_e|\hbar$, en $10^{-24}$ J/T. On prend $|\gamma_e|=8{,}79\times10^{10}$ C/kg et $\hbar=1{,}055\times10^{-34}$ J·s.'''
+answer = 9.27
+tolerance = 0.03
+after = 'b'
+explain = '''$8{,}79\times10^{10}\times1{,}055\times10^{-34}\simeq9{,}27\times10^{-24}$ J/T.'''
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Électron sur la première orbite de Bohr : $r=0{,}529\times10^{-10}$ m et $v=2{,}19\times10^6$ m/s. Calculer $m_L=evr/2$, en $10^{-24}$ J/T. On prend $e=1{,}602\times10^{-19}$ C.'''
+answer = 9.28
+tolerance = 0.05
+explain = '''$m_L=\dfrac{1{,}602\times10^{-19}\times2{,}19\times10^6\times0{,}529\times10^{-10}}{2}\simeq9{,}28\times10^{-24}$ J/T. On retrouve $\mu_B$ : c'est le cas $L=\hbar$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''Les effets magnétiques de la matière sont essentiellement dus aux électrons, et non aux noyaux.'''
+answer = true
+explain = '''Le magnéton nucléaire $\mu_n$ est plus petit que $\mu_B$ du rapport $m_e/m_p\simeq1/1840$.'''
+
+[[concept]]
+id = 'g5-spin'
+label = '''Spin, moment cinétique total, facteur de Landé'''
+sheet = '''
+**Spin** : l'électron a un moment cinétique intrinsèque, mis en évidence par l'expérience de Stern et Gerlach (1922). Des atomes sans moment orbital sont déviés par un champ magnétique.
+
+Selon $Oz$, deux valeurs possibles :
+
+$$m_{S_z}=\mp\mu_B=\pm\gamma_e\hbar$$
+
+**Moment cinétique total** : $\vec J=\vec L+\vec S$.
+
+$$m_{J_z}=-m_j\,g\,\mu_B$$
+
+$g$ est le **facteur de Landé**. Il est sans dimension et tient compte des effets orbitaux **et** de spin.
+
+> [!retenir]
+> Orbite et spin se combinent dans $\vec J$. Le moment d'un atome s'écrit avec $g\mu_B$.
+
+> [!piege]
+> Le spin n'est pas une rotation classique de l'électron sur lui-même. C'est un moment cinétique intrinsèque, d'origine quantique.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Qu'a montré l'expérience de Stern et Gerlach (1922) ?'''
+options = [
+  '''Des atomes sans moment cinétique orbital sont déviés par un champ magnétique : le spin existe''',
+  '''Les électrons orbitent autour du noyau''',
+  '''Le diamagnétisme est un effet d'induction''',
+  '''Le champ magnétique est quantifié''',
+]
+answer = [1]
+explain = '''Sans moment orbital, la déviation ne peut venir que d'un moment intrinsèque : le spin.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Que représente le facteur de Landé $g$ ?'''
+options = [
+  '''Un nombre sans dimension qui combine effets orbitaux et effets de spin''',
+  '''Le rapport $m_e/m_p$''',
+  '''Le nombre d'atomes par unité de volume''',
+  '''Le rapport gyromagnétique en C/kg''',
+]
+answer = [1]
+explain = '''$g$ est sans dimension. Il apparaît dans $m_{J_z}=-m_jg\mu_B$. Le nombre d'atomes par volume est noté $n$ dans le cours.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Selon un axe $Oz$, la composante du moment de spin de l'électron ne peut prendre que deux valeurs, $\pm\mu_B$.'''
+answer = true
+explain = '''Le cours donne $m_{S_z}=\mp\mu_B$ : deux orientations possibles.'''
+
+[[concept.question]]
+id = 'd'
+type = 'fill'
+text = '''Le moment cinétique total est $\vec J=\vec L+\vec S$ : somme de l'orbite et du ... .'''
+answer = ['spin']
+explain = '''$\vec L$ est orbital, $\vec S$ est intrinsèque.'''
+
+[[concept]]
+id = 'g5-energie'
+label = '''Énergie d'une boucle dans $\vec B$ (complément 2)'''
+sheet = '''
+Travail des forces de Laplace sur une boucle qui se déplace (courant $I$ constant) :
+
+$$dW=I\,d\phi_C\qquad W_{1\to2}=I\,\vec B\cdot(\vec S_2-\vec S_1)=\vec B\cdot(\vec{\mathcal M}_2-\vec{\mathcal M}_1)$$
+
+Le flux coupé vérifie $\phi_C=\phi_2-\phi_1$ car $\operatorname{div}\vec B=0$. L'énergie potentielle ($dE_p=-dW$) est :
+
+$$\boxed{\mathcal E_{p,m}=-\vec{\mathcal M}\cdot\vec B=-\mathcal MB\cos\theta}$$
+
+- Minimale pour $\theta=0$ : **équilibre stable**, $\vec{\mathcal M}\parallel\vec B$ (même sens).
+- Nulle pour $\theta=\pi/2$. Maximale pour $\theta=\pi$.
+- Dans un champ non uniforme, les forces de Laplace attirent la boucle vers les zones de champ fort (vers l'aimant).
+
+> [!retenir]
+> Même forme que pour le dipôle électrique : $E_p=-\vec p\cdot\vec E$ devient $-\vec{\mathcal M}\cdot\vec B$.
+
+> [!piege]
+> $\mathcal E_{p,m}=-\vec{\mathcal M}\cdot\vec B$ est un produit **scalaire**. Le couple est $\vec{\mathcal M}\times\vec B$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est l'énergie d'interaction d'un moment $\vec{\mathcal M}$ avec un champ $\vec B$ ?'''
+options = [
+  '$-\vec{\mathcal M}\cdot\vec B$',
+  '$+\vec{\mathcal M}\cdot\vec B$',
+  '$-\vec{\mathcal M}\times\vec B$',
+  '$+\vec{\mathcal M}\times\vec B$',
+]
+answer = [1]
+explain = '''L'énergie est un scalaire et elle est minimale quand les deux vecteurs sont alignés : signe $-$ et produit scalaire.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Une boucle de moment $\mathcal M=0{,}5\ \mathrm{A\,m^2}$ est dans $B=0{,}2$ T, avec $\theta=0$. Quelle est son énergie, en joules ?'''
+answer = -0.1
+tolerance = 0.001
+explain = '''$E_p=-\mathcal MB\cos0=-0{,}5\times0{,}2=-0{,}1$ J.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Même boucle. Quelle énergie faut-il fournir pour la retourner de $\theta=0$ à $\theta=\pi$, en joules ?'''
+answer = 0.2
+tolerance = 0.002
+after = 'b'
+explain = '''$\Delta E_p=+\mathcal MB-(-\mathcal MB)=2\mathcal MB=2\times0{,}5\times0{,}2=0{,}2$ J.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Une boucle de courant tend à s'aligner de sorte que $\vec{\mathcal M}$ et $\vec B$ soient parallèles et de même sens.'''
+answer = true
+explain = '''C'est la position d'énergie minimale ($\theta=0$).'''
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Quelle propriété de $\vec B$ sert à montrer que $\phi_C=\phi_2-\phi_1$ ?'''
+options = [
+  '''$\operatorname{div}\vec B=0$ : le flux sortant d'une surface fermée est nul''',
+  '''$\overrightarrow{\rm rot}\,\vec B=\mu_0\vec\jmath$ : le théorème d'Ampère''',
+  '''$\vec B$ est uniforme dans tout l'espace''',
+  '''Le courant $I$ est nul pendant le déplacement''',
+]
+answer = [1]
+explain = '''Le flux total à travers $S_1$, $S_2$ et la surface coupée $S_C$ est nul car $\operatorname{div}\vec B=0$. Il faut aussi que $I$ soit constant et que $\vec B$ varie peu entre les positions proches.'''
+
+[[concept]]
+id = 'g5-para'
+label = '''Paramagnétisme : loi de Curie'''
+sheet = '''
+Le paramagnétisme vient de l'**orientation** des moments par un champ $\vec B$ extérieur. L'**agitation thermique** s'y oppose. Si $\vec B=\vec0$ : $\langle\vec m_J\rangle=\vec0$.
+
+Résultat admis (physique statistique), pour $B$ faible et $T$ élevée, avec $n$ atomes par $\mathrm{m^3}$ :
+
+$$M=\frac{n\,g^2\mu_B^{\,2}\,j(j+1)}{3k_BT}\,B$$
+
+Avec $\vec M=\chi_m\vec H$ et $\vec B=\mu_0(1+\chi_m)\vec H$, la **loi de Curie** est :
+
+$$\boxed{\chi_m=\frac{\mu_0\,n\,g^2\mu_B^{\,2}\,j(j+1)}{3k_BT-\mu_0\,n\,g^2\mu_B^{\,2}\,j(j+1)}}\ \simeq\ \frac{C}{T}$$
+
+Pour $\chi_m\ll1$ : $\chi_m\propto1/T$.
+
+> [!retenir]
+> $\chi_m>0$ et $\chi_m\propto1/T$. Plus il fait chaud, moins l'alignement est efficace.
+
+> [!piege]
+> Le poly écrit $\mu_B$ (au lieu de $\mu_B^2$) dans ces formules. C'est une coquille : sans le carré, $M$ n'aurait pas la dimension $\mathrm{A\,m^{-1}}$. Il faut $\mu_B^2$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Comment varie la susceptibilité paramagnétique ($\chi_m\ll1$) avec la température ?'''
+options = [
+  '''Elle décroît en $1/T$''',
+  '''Elle croît en $T$''',
+  '''Elle est indépendante de $T$''',
+  '''Elle croît en $1/T$''',
+]
+answer = [1]
+explain = '''L'agitation thermique désordonne les moments. Plus $T$ est grand, plus $\chi_m$ est petit : c'est la loi de Curie. L'indépendance de $T$ est la propriété du diamagnétisme.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Calculer $\chi_m$ pour $n=10^{28}\ \mathrm{m^{-3}}$, $g=2$, $j=\tfrac12$ à $T=300$ K, en $10^{-4}$. On prend $\mu_B=9{,}274\times10^{-24}$ J/T, $k_B=1{,}381\times10^{-23}$ J/K, $\mu_0=4\pi\times10^{-7}$.'''
+answer = 2.61
+tolerance = 0.05
+hint = '''Calculer $a=\dfrac{ng^2\mu_B^2j(j+1)}{3k_BT}$, puis $\chi_m=\dfrac{\mu_0a}{1-\mu_0a}$.'''
+explain = '''$ng^2\mu_B^2j(j+1)=10^{28}\times4\times8{,}6\times10^{-47}\times0{,}75\simeq2{,}58\times10^{-18}$. Divisé par $3k_BT=1{,}243\times10^{-20}$ : $a\simeq207{,}7$ A/m/T. Alors $\mu_0a=2{,}61\times10^{-4}$ et $\chi_m\simeq2{,}61\times10^{-4}$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Pour le même matériau, par quel facteur $\chi_m(100\ \mathrm{K})/\chi_m(300\ \mathrm{K})$ est multipliée la susceptibilité quand on passe de $300$ K à $100$ K ?'''
+answer = 3
+tolerance = 0.02
+after = 'b'
+explain = '''$\chi_m\propto1/T$ pour $\chi_m\ll1$. Le rapport est $300/100=3$ (exactement $3{,}001$ avec la formule complète).'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Sans champ extérieur, l'aimantation moyenne d'un paramagnétique est nulle.'''
+answer = true
+explain = '''L'agitation thermique oriente les moments au hasard : $\langle\vec m_J\rangle=\vec0$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Quelle grandeur la formule $M=\dfrac{ng^2\mu_B^{\,2}j(j+1)}{3k_BT}B$ donne-t-elle en unités SI ? (c'est le test de la coquille)'''
+options = [
+  '''$\mathrm{A\,m^{-1}}$''',
+  '''$\mathrm{m^{-3}}$ (c'est ce qu'on obtient si $\mu_B$ n'est pas au carré)''',
+  '''$\mathrm{A\,m^{-1}\,J}$''',
+  '''Sans dimension''',
+]
+answer = [1]
+explain = '''Avec $\mu_B^2$ : $n\mu_B^2B/(k_BT)$ vaut $\mathrm{m^{-3}}\cdot(\mathrm{J/T})^2\cdot\mathrm{T}/\mathrm{J}=\mathrm{m^{-3}}\cdot\mathrm{J/T}=\mathrm{A\,m^{-1}}$, car $\mathrm{J/T}=\mathrm{A\,m^2}$. Sans le carré, il resterait $\mathrm{m^{-3}}$ : ce n'est pas une aimantation.'''
+
+[[concept]]
+id = 'g5-dia'
+label = '''Diamagnétisme'''
+sheet = '''
+On pourrait croire à de l'induction (loi de Lenz). En réalité c'est un phénomène **purement quantique**. La théorie donne un moment induit :
+
+$$m_{L_z}=-\frac{Ze^2B\,\langle R^2\rangle}{6m_e}\qquad M=n\,m_{L_z}$$
+
+$Z$ : nombre d'électrons de l'atome ; $R$ : rayon de l'atome.
+
+On pose $\vec M=\chi_m^*\,\dfrac{\vec B}{\mu_0}$, avec :
+
+$$\chi_m^*=-\frac{n\,Z\,e^2\langle R^2\rangle\,\mu_0}{6m_e}\qquad\chi_m=\frac{\chi_m^*}{1-\chi_m^*}$$
+
+- $\chi_m^*<0$ : $\vec M$ et $\vec B$ sont **opposés**.
+- **Indépendant de la température.**
+- Toujours présent, mais souvent masqué par le paramagnétisme (plus intense).
+
+> [!retenir]
+> Dia : $\chi_m<0$, très faible ($\sim-10^{-5}$), indépendant de $T$.
+
+> [!piege]
+> $\chi_m^*$ (lié à $\vec B/\mu_0$) n'est pas $\chi_m$ (lié à $\vec H$). Ils sont presque égaux car $|\chi_m^*|\ll1$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est la caractéristique du diamagnétisme ?'''
+options = [
+  '''$\chi_m<0$ et indépendant de la température''',
+  '''$\chi_m<0$ et proportionnel à $1/T$''',
+  '''$\chi_m>0$ et indépendant de la température''',
+  '''$\chi_m>0$ et proportionnel à $1/T$''',
+]
+answer = [1]
+explain = '''Diamagnétisme : $\vec M$ opposé à $\vec B$ ($\chi_m<0$), sans dépendance en $T$. Le cas $\chi_m>0$ et $1/T$ est le paramagnétisme.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Calculer $\chi_m^*$ avec $n=5\times10^{28}\ \mathrm{m^{-3}}$, $Z=10$, $\langle R^2\rangle=10^{-20}\ \mathrm{m^2}$, en $10^{-5}$. On prend $e=1{,}602\times10^{-19}$ C, $m_e=9{,}109\times10^{-31}$ kg, $\mu_0=4\pi\times10^{-7}$.'''
+answer = -2.95
+tolerance = 0.05
+explain = '''$\chi_m^*=-\dfrac{5\times10^{28}\times10\times(1{,}602\times10^{-19})^2\times10^{-20}\times4\pi\times10^{-7}}{6\times9{,}109\times10^{-31}}\simeq-2{,}95\times10^{-5}$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Le diamagnétisme est présent dans tous les matériaux, même quand le paramagnétisme le masque.'''
+answer = true
+explain = '''Le poly le dit : ce phénomène est toujours présent, mais sa susceptibilité est faible.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Le diamagnétisme s'explique correctement par la loi de Lenz appliquée à l'échelle macroscopique.'''
+answer = false
+explain = '''C'est tentant, mais le poly insiste : le phénomène est purement quantique.'''
+
+[[concept.question]]
+id = 'e'
+type = 'numeric'
+text = '''Si le rayon $R$ de l'atome double (même $n$, $Z$), par quel facteur est multiplié $|\chi_m^*|$ ?'''
+answer = 4
+tolerance = 0.01
+explain = '''$\chi_m^*\propto\langle R^2\rangle$. Doubler $R$ multiplie $\langle R^2\rangle$ par $4$.'''
+
+[[concept]]
+id = 'g5-ferro'
+label = '''Ferromagnétisme : Curie, hystérésis, domaines'''
+sheet = '''
+Certains solides s'aimantent **très fortement** sous $B_{\rm ext}$, et gardent l'aimantation sans champ.
+
+- Exemples : fer, cobalt, nickel, alliages. $\chi_m\sim10^4$ (de $10^2$ à $10^6$). Usage : électroaimants.
+- **Température de Curie** $T_C$ : au-dessus, le ferro devient paramagnétique. Pour le fer, $T_C\approx770\ {}^{\circ}\mathrm{C}$.
+- $M(T)$ : saturation $M_{\rm sat}$ à $T=0$ (ordre), décroissance, puis $M=0$ à $T_C$ (désordre total).
+- **Hystérésis** : $M(H)$ dépend de l'histoire. Courbe de première aimantation, puis cycle.
+- Origine : moments alignés **par domaines** (physique quantique), pas seulement des interactions entre moments. Les domaines se réorientent sous $\vec B$ ou $T$.
+
+Expériences du cours :
+
+- Noyau de fer dans un solénoïde : le champ $B$ augmente fortement.
+- Écrou de fer chauffé au-dessus de $T_C$ : il n'est plus attiré, puis il l'est de nouveau en refroidissant.
+- $\mathrm{O_2}$ **liquide** (para, $\chi_m\simeq10^{-3}$) en lévitation près d'un aimant. $\mathrm{N_2}$ est diamagnétique, repoussé par $\vec B$.
+
+> [!retenir]
+> Ferro : $\chi_m$ énorme, non linéaire, hystérésis, $T_C$, domaines.
+
+> [!piege]
+> Le gaz $\mathrm{O_2}$ a $\chi_m\simeq10^{-6}$ mais $\mathrm{O_2}$ liquide $10^{-3}$ : la densité $n$ est plus grande (loi de Curie, $\chi_m\propto n$).
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Que se passe-t-il quand on chauffe un ferromagnétique au-dessus de $T_C$ ?'''
+options = [
+  '''Il devient paramagnétique : l'ordre est détruit par l'agitation thermique''',
+  '''Il devient diamagnétique''',
+  '''Il garde son aimantation spontanée''',
+  '''Il devient ferroélectrique''',
+]
+answer = [1]
+explain = '''Au-dessus de la température de Curie, $M=0$ en champ nul : désordre total (isotropie). L'écrou de fer n'est plus attiré par l'aimant.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Pourquoi $\mathrm{O_2}$ liquide lévite-t-il près d'un aimant alors que $\mathrm{O_2}$ gazeux ne le fait pas ?'''
+options = [
+  '''Sa susceptibilité ($\simeq10^{-3}$) est bien plus grande que celle du gaz ($\simeq10^{-6}$) : plus de moments par unité de volume''',
+  '''Il est ferromagnétique à basse température''',
+  '''Il est diamagnétique, donc repoussé par l'aimant''',
+  '''Sa température est inférieure à $T_C$''',
+]
+answer = [1]
+explain = '''$\mathrm{O_2}$ est paramagnétique (attiré). Le liquide est $\sim1000$ fois plus dense que le gaz. Par la loi de Curie $\chi_m\propto n$, la force magnétique compense alors le poids.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Le diazote $\mathrm{N_2}$ est diamagnétique : il est repoussé par un champ $\vec B$.'''
+answer = true
+explain = '''Diamagnétique : $\vec M$ opposé à $\vec B$ : le matériau est repoussé vers les zones de champ faible.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Quelle est l'origine du fort $\chi_m$ des ferromagnétiques ?'''
+options = [
+  '''Un alignement par domaines, effet quantique''',
+  '''Un alignement par domaines, effet purement classique''',
+  '''Une orientation individuelle des moments, effet quantique''',
+  '''Une orientation individuelle des moments, effet purement classique''',
+]
+answer = [1]
+explain = '''Le poly précise que les interactions entre moments ne suffisent pas : il faut la physique quantique, qui décrit des moments alignés par domaines. L'orientation individuelle des moments par $\vec B$ est celle du paramagnétisme.'''
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''Dans un cycle d'hystérésis, l'aimantation en champ $H=0$ peut être non nulle.'''
+answer = true
+explain = '''C'est l'aimantation rémanente : le matériau garde sa mémoire (les clous aimantés du cours).'''
+
+[[concept.question]]
+id = 'f'
+type = 'numeric'
+text = '''Un ferromagnétique linéarisé a $\chi_m=10^4$. Quelle est son $\mu_r$ ?'''
+answer = 10001
+tolerance = 1
+explain = '''$\mu_r=1+\chi_m=10001$. Dans ce régime, $\mu_r\simeq\chi_m$.'''

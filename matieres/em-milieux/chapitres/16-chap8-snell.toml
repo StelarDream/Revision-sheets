@@ -1,0 +1,155 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '8'
+kicker = 'Poly · Chap 8 (optionnel)'
+title = 'Réflexion et réfraction : lois de Snell–Descartes'
+extra = true
+
+[[concept]]
+id = 'sn-cl'
+label = '''Relations de passage à une interface'''
+sheet = '''
+Deux milieux (indices $n_1,n_2$), non magnétiques ($\mu_r=1$). On décompose $\vec E=\vec E_t+\vec E_n$ (tangentielle, normale). On applique Maxwell sur un petit contour ou cylindre de hauteur $dz\to0$ :
+
+| Équation | Résultat |
+|---|---|
+| $\overrightarrow{\rm rot}\,\vec E=-\partial_t\vec B$ | $E_{t1}=E_{t2}$ |
+| $\operatorname{div}\vec D=\rho_\ell$ | $\varepsilon_1E_{n1}-\varepsilon_2E_{n2}=\sigma_\ell$ |
+| $\operatorname{div}\vec B=0$ | $B_{n1}=B_{n2}$ |
+| $\overrightarrow{\rm rot}\,\vec H=\vec\jmath_\ell+\partial_t\vec D$ | $B_{t1}=B_{t2}$ ($\mu_r=1$) |
+
+- $\vec E_t$ est **continue**. $\vec D_n$ est continue si $\sigma_\ell=0$ (diélectrique parfait).
+- Le flux de $\partial_t\vec B$ (et de $\partial_t\vec D$) à travers le contour tend vers $0$ quand $dz\to0$.
+
+> [!retenir]
+> Continues : $E_t$ et $B_n$ toujours. $D_n$ si $\sigma_\ell=0$. $B_t$ si $\mu_r=1$.
+
+> [!piege]
+> $E_n$ **n'est pas** continue : c'est $\varepsilon E_n$ qui l'est (à $\sigma_\ell=0$).
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle composante est toujours continue à l'interface, même s'il y a des charges libres ?'''
+options = [
+  '''La composante tangentielle de $\vec E$''',
+  '''La composante normale de $\vec E$''',
+  '''La composante tangentielle de $\vec D$''',
+  '''La composante normale de $\vec D$''',
+]
+answer = [1]
+explain = '''Avec $\overrightarrow{\rm rot}\,\vec E=-\partial_t\vec B$, la circulation sur un contour fin donne $E_{t1}L-E_{t2}L\to0$. $E_n$ saute si $\varepsilon_1\neq\varepsilon_2$. $D_t=\varepsilon E_t$ saute aussi. $D_n$ saute de $\sigma_\ell$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Interface air–verre sans charge libre ($\varepsilon_{r1}=1$, $\varepsilon_{r2}=4$). Dans l'air, $E_{n1}=2\times10^4$ V/m. Quelle est $E_{n2}$ dans le verre, en $10^3$ V/m ?'''
+answer = 5
+tolerance = 0.05
+explain = '''$\varepsilon_1E_{n1}=\varepsilon_2E_{n2}$ donc $E_{n2}=E_{n1}\,\varepsilon_{r1}/\varepsilon_{r2}=2\times10^4/4=5\times10^3$ V/m.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Si l'un des milieux est un diélectrique parfait, la densité de charges libres à l'interface est nulle.'''
+answer = true
+explain = '''C'est la remarque du cours : un diélectrique parfait n'a pas de charges libres, donc $\sigma_\ell=0$ et $D_n$ est continue.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Pourquoi $B_t$ est-elle continue (milieux non magnétiques) ?'''
+options = [
+  '''Le flux de $\partial_t\vec D$ à travers le contour tend vers $0$ quand $dz\to0$, et $\vec B=\mu_0\vec H$''',
+  '''Parce que $\operatorname{div}\vec B=0$''',
+  '''Parce que $\overrightarrow{\rm rot}\,\vec E=-\partial_t\vec B$''',
+  '''Parce que $\varepsilon_1=\varepsilon_2$''',
+]
+answer = [1]
+explain = '''On applique Ampère–Maxwell au contour : $\oint\vec B\cdot d\vec l=\mu_0\varepsilon\iint\partial_t\vec E\cdot d\vec S\to0$. La continuité de $B_n$, elle, vient de $\operatorname{div}\vec B=0$.'''
+
+[[concept]]
+id = 'sn-lois'
+label = '''Lois de Snell–Descartes'''
+sheet = '''
+Onde incidente ($i$), réfléchie ($r$) et transmise ($t$) à l'interface $z=0$ :
+
+$$\vec E_j=\vec E_{0j}\,e^{i(\vec k_j\cdot\vec r-\omega_jt)}\qquad j=i,r,t$$
+
+avec $k_i=k_r=k_1$ et $k_t=k_2$. Le poly écrit $e^{j(\dots)}$ avec $j$ au lieu de $i$.
+
+La continuité de $E_t$ doit être vraie **à tout instant** :
+
+- $\omega_1=\omega_2=\omega$ : même fréquence dans les deux milieux.
+- Elle doit aussi être vraie **en tout point $y$** : $k_{iy}=k_{ry}=k_{ty}$.
+
+Avec $k_1=n_1\omega/c$ et $k_2=n_2\omega/c$ :
+
+$$\boxed{\theta_i=\theta_r}\qquad\boxed{n_1\sin\theta_1=n_2\sin\theta_2}$$
+
+($\theta_2=\theta_t$.)
+
+**Conséquence** (pas dans le manuscrit) : si $n_1>n_2$, il y a un angle critique $\sin\theta_c=n_2/n_1$. Au-delà : réflexion totale.
+
+> [!retenir]
+> Même $\omega$ dans les deux milieux, et $k_y$ continu. $k=n\omega/c$ donne $n_1\sin\theta_1=n_2\sin\theta_2$.
+
+> [!piege]
+> Les angles se mesurent par rapport à la **normale** à l'interface, pas par rapport à la surface.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est la loi de Snell–Descartes pour la réfraction ?'''
+options = [
+  '$n_1\sin\theta_1=n_2\sin\theta_2$',
+  '$n_1\cos\theta_1=n_2\cos\theta_2$',
+  '$n_2\sin\theta_1=n_1\sin\theta_2$',
+  '$n_2\cos\theta_1=n_1\cos\theta_2$',
+]
+answer = [1]
+explain = '''La continuité de $k_y=k\sin\theta$ donne $k_1\sin\theta_1=k_2\sin\theta_2$ avec $k_j=n_j\omega/c$. On mesure les angles par rapport à la normale : sinus, et indices à leur place.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Un rayon passe de l'air ($n_1=1$) dans du verre ($n_2=1{,}5$) avec $\theta_1=30^\circ$. Quel est $\theta_2$, en degrés ?'''
+answer = 19.47
+tolerance = 0.05
+explain = '''$\sin\theta_2=\dfrac{\sin30^\circ}{1{,}5}=0{,}3333$ donc $\theta_2\simeq19{,}47^\circ$. Le rayon se rapproche de la normale dans le milieu le plus réfringent.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''La fréquence de l'onde change quand elle passe d'un milieu à l'autre.'''
+answer = false
+explain = '''La continuité de $E_t$ pour tout $t$ impose $\omega_1=\omega_2$. C'est la longueur d'onde et la vitesse qui changent.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Que donne la loi de réflexion ?'''
+options = [
+  '''$\theta_i=\theta_r$ : les angles d'incidence et de réflexion sont égaux''',
+  '''$\theta_i=\theta_t$''',
+  '''$\theta_i+\theta_r=\pi/2$''',
+  '''$n_1\theta_i=n_2\theta_r$''',
+]
+answer = [1]
+explain = '''L'onde réfléchie reste dans le milieu 1 : $k_r=k_i$, et $k_{iy}=k_{ry}$ donne $\sin\theta_i=\sin\theta_r$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'numeric'
+text = '''Verre ($n_1=1{,}5$) vers air ($n_2=1$). Quel est l'angle critique de réflexion totale, en degrés ?'''
+answer = 41.81
+tolerance = 0.05
+explain = '''$\sin\theta_c=n_2/n_1=1/1{,}5=0{,}6667$ donc $\theta_c\simeq41{,}81^\circ$. Cet angle n'est pas dans le manuscrit : c'est une conséquence de la loi de Snell.'''
+
+[[concept.question]]
+id = 'f'
+type = 'tf'
+text = '''La loi $n_1\sin\theta_1=n_2\sin\theta_2$ exprime la continuité de la composante de $\vec k$ **parallèle** à l'interface.'''
+answer = true
+explain = '''$k\sin\theta$ est la composante de $\vec k$ le long de l'interface, et $k=n\omega/c$ avec $\omega$ commun. La composante normale de $\vec k$ n'est pas conservée : elle change avec $n$.'''

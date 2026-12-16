@@ -1,0 +1,429 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '4'
+kicker = 'Poly · Chap 4'
+title = 'Susceptibilité, permittivité, perméabilité'
+
+[[concept]]
+id = 'z4-chie'
+label = '''Susceptibilité électrique et permittivité'''
+sheet = '''
+Pour $\vec E$ pas trop intense, la réponse est **linéaire**. Dans un milieu isotrope :
+
+$$\boxed{\vec P=\varepsilon_0\chi_e\vec E}$$
+
+- $\chi_e$ : **susceptibilité électrique**, sans dimension et $>0$ ($\vec P\parallel\vec E$, même sens).
+- Alors :
+
+$$\vec D=\varepsilon_0(1+\chi_e)\vec E=\varepsilon\vec E\qquad\boxed{\varepsilon_r=\frac{\varepsilon}{\varepsilon_0}=1+\chi_e}$$
+
+$\varepsilon_r$ est la **permittivité relative** (constante diélectrique).
+
+Exemples : eau $\varepsilon_r\simeq80$ ; plexiglas $\varepsilon_r\simeq3{,}4$ ; vide $\varepsilon_r=1$.
+
+En régime variable, il peut y avoir un **déphasage** entre $\vec P$ et $\vec E$ : $\chi_e$ devient complexe (chap. 5 et 6).
+
+> [!retenir]
+> $\varepsilon_r=1+\chi_e\geq1$. Dans le vide $\chi_e=0$.
+
+> [!piege]
+> $\chi_e$ est sans dimension, mais $\varepsilon$ s'exprime en F/m. Ne pas confondre $\varepsilon$ et $\varepsilon_r$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle relation lie $\varepsilon_r$ et $\chi_e$ ?'''
+options = [
+  '$\varepsilon_r=1+\chi_e$',
+  '$\varepsilon_r=1-\chi_e$',
+  '$\varepsilon_r=\dfrac{1}{1+\chi_e}$',
+  '$\varepsilon_r=\dfrac{1}{1-\chi_e}$',
+]
+answer = [1]
+explain = '''$\vec D=\varepsilon_0\vec E+\varepsilon_0\chi_e\vec E=\varepsilon_0(1+\chi_e)\vec E$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Quelle est la susceptibilité électrique de l'eau, de permittivité relative $\varepsilon_r\simeq80$ ?'''
+answer = 79
+tolerance = 0.5
+explain = '''$\chi_e=\varepsilon_r-1=79$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Un diélectrique avec $\chi_e=2$ est soumis à $E=10^4$ V/m. Quelle est la norme de $P$, en $10^{-7}\ \mathrm{C\,m^{-2}}$ ? On prend $\varepsilon_0=8{,}85\times10^{-12}$ F/m.'''
+answer = 1.77
+tolerance = 0.02
+explain = '''$P=\varepsilon_0\chi_eE=8{,}85\times10^{-12}\times2\times10^4=1{,}77\times10^{-7}\ \mathrm{C\,m^{-2}}$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''$\chi_e$ est toujours positive dans un milieu linéaire statique, car $\vec P$ et $\vec E$ sont de même sens.'''
+answer = true
+explain = '''C'est l'énoncé du cours. Donc $\varepsilon_r=1+\chi_e>1$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Quelle est l'unité de la permittivité $\varepsilon$ ?'''
+options = [
+  '''Farad par mètre''',
+  '''Sans dimension''',
+  '''Henry par mètre''',
+  '''Volt par mètre''',
+]
+answer = [1]
+explain = '''$\varepsilon=D/E$ : $\mathrm{C\,m^{-2}}/(\mathrm{V\,m^{-1}})=\mathrm{F\,m^{-1}}$. Seule $\varepsilon_r$ est sans dimension.'''
+
+[[concept]]
+id = 'z4-ferroe'
+label = '''Ferroélectriques et piézoélectriques'''
+sheet = '''
+**Ferroélectriques** : très grande constante diélectrique $\varepsilon_r$, qui dépend de la température.
+
+- Ils ont une polarisation **même sans** champ extérieur.
+- Température critique $T_c$ : pour $T<T_c$ ferroélectrique, pour $T>T_c$ non.
+- Exemple : $\mathrm{BaTiO_3}$, $T_c=393$ K. Sel de Seignette.
+- Cycle d'**hystérésis** de $P(E_{\rm ext})$. Usage : microélectronique, stockage.
+- « Ferro » par analogie avec le ferromagnétisme : il n'y a pas de fer.
+
+**Piézoélectriques** : la polarisation change sous une **contrainte** mécanique (et réciproquement, déformation sous champ).
+
+- Exemples : quartz $\mathrm{SiO_2}$, $\mathrm{BaTiO_3}$ (aussi ferroélectrique).
+- Usage : capteurs de force, allume-gaz.
+
+> [!retenir]
+> Ferroélectrique : $P\neq0$ à $E=0$ si $T<T_c$. Piézoélectrique : $P\leftrightarrow$ contrainte.
+
+> [!piege]
+> Un ferroélectrique ne contient pas de fer, et il n'est pas forcément ferromagnétique.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle propriété définit un matériau ferroélectrique ?'''
+options = [
+  '''Une polarisation spontanée en l'absence de champ, en dessous de $T_c$''',
+  '''Une polarisation qui apparaît sous une contrainte mécanique''',
+  '''Une aimantation spontanée en dessous de $T_c$''',
+  '''Une très grande conductivité''',
+]
+answer = [1]
+explain = '''La polarisation sous contrainte est la piézoélectricité. L'aimantation spontanée, c'est le ferromagnétisme.'''
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''Le titanate de baryum $\mathrm{BaTiO_3}$ est à la fois ferroélectrique et piézoélectrique.'''
+answer = true
+explain = '''Le cours le cite comme exemple des deux propriétés.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Au-dessus de $T_c$, un matériau ferroélectrique garde sa polarisation spontanée.'''
+answer = false
+explain = '''Au-dessus de $T_c$ (393 K pour $\mathrm{BaTiO_3}$), il n'est plus ferroélectrique : la polarisation spontanée disparaît.'''
+
+[[concept.question]]
+id = 'd'
+type = 'fill'
+text = '''Le quartz est un cristal ... : une force appliquée fait apparaître une différence de potentiel.'''
+answer = ['piézoélectrique']
+explain = '''C'est le principe de l'allume-gaz : un choc mécanique crée une tension.'''
+
+[[concept]]
+id = 'z4-chim'
+label = '''Susceptibilité magnétique et perméabilité'''
+sheet = '''
+La plupart des corps acquièrent une aimantation **induite** sous un champ $\vec B$ extérieur. Pour des raisons historiques, on lie $\vec M$ à $\vec H$ :
+
+$$\boxed{\vec M=\chi_m\vec H}\qquad\vec B=\mu_0(\vec H+\vec M)=\mu_0(1+\chi_m)\vec H=\mu\vec H$$
+
+$$\boxed{\mu=\mu_0(1+\chi_m)}\qquad\boxed{\mu_r=\frac{\mu}{\mu_0}=1+\chi_m}$$
+
+Ordres de grandeur :
+
+| Matériau | $\chi_m$ |
+|---|---|
+| Paramagnétique | $\simeq10^{-3}$ (>0) |
+| Diamagnétique | $\simeq-10^{-5}$ (<0) |
+| Ferromagnétique | $10^2$ à $10^6$ (non linéaire) |
+
+- $\chi_m$ est sans dimension. Il peut être **négatif** (contrairement à $\chi_e$).
+- Si $\vec M$ est faible, le champ créé par $\vec M$ est négligeable devant $\vec B_0$.
+
+> [!retenir]
+> $\mu_r=1+\chi_m$. Para : $\mu_r$ légèrement $>1$. Dia : légèrement $<1$. Ferro : $\mu_r\gg1$.
+
+> [!piege]
+> On définit $\vec M=\chi_m\vec H$ (pas $\vec M=\chi\vec B$). Les deux sont reliés par $\chi_m^*=\chi_m/(1+\chi_m)$ (voir chap 5).
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est la relation entre $\mu_r$ et $\chi_m$ ?'''
+options = [
+  '$\mu_r=1+\chi_m$',
+  '$\mu_r=1-\chi_m$',
+  '$\mu_r=\dfrac{1}{1+\chi_m}$',
+  '$\mu_r=\dfrac{1}{1-\chi_m}$',
+]
+answer = [1]
+explain = '''$\vec B=\mu_0(\vec H+\vec M)=\mu_0(1+\chi_m)\vec H$. C'est la même structure que $\varepsilon_r=1+\chi_e$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Quel signe a $\chi_m$ pour un matériau diamagnétique ?'''
+options = [
+  '''Négatif : $\vec M$ est opposé à $\vec B_0$''',
+  '''Positif : $\vec M$ est opposé à $\vec B_0$''',
+  '''Négatif : $\vec M$ est dans le sens de $\vec B_0$''',
+  '''Positif : $\vec M$ est dans le sens de $\vec B_0$''',
+]
+answer = [1]
+explain = '''Diamagnétique : $\vec M$ et $\vec B_0$ de sens contraires, donc $\chi_m<0$. Paramagnétique : même sens, $\chi_m>0$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Un paramagnétique a $\chi_m=10^{-3}$. Quelle est sa perméabilité relative ?'''
+answer = 1.001
+tolerance = 0.0001
+explain = '''$\mu_r=1+\chi_m=1{,}001$. Pour les para et dia, $\mu_r$ est quasiment égal à $1$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Un ferromagnétique a $\chi_m=10^4$ (linéarisé). Dans $H=100\ \mathrm{A\,m^{-1}}$, quelle est la norme de $B$, en tesla ?'''
+answer = 1.26
+tolerance = 0.02
+explain = '''$B=\mu_0(1+\chi_m)H=4\pi\times10^{-7}\times10001\times100\simeq1{,}26$ T. Le matériau amplifie fortement le champ.'''
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''Pour un ferromagnétique, la relation entre $\vec M$ et $\vec H$ est en général non linéaire.'''
+answer = true
+explain = '''On observe de l'hystérésis et une saturation. $\chi_m$ n'est défini en bonne approximation que pour de faibles champs.'''
+
+[[concept]]
+id = 'z4-synthese'
+label = '''Synthèse des formules et test bilan (chap. 3-4)'''
+sheet = '''
+**Sources liées** : $\rho_{\rm pol}=-\operatorname{div}\vec P$, $\sigma_{\rm pol}=\vec P\cdot\vec n$, $\vec\jmath_{\rm pol}=\partial_t\vec P$, $\vec\jmath_{\rm amp}=\overrightarrow{\rm rot}\,\vec M$, $\vec\jmath^{\,s}_{\rm amp}=\vec M\times\vec n$.
+
+**Définitions** : $\vec D=\varepsilon_0\vec E+\vec P$ et $\vec H=\vec B/\mu_0-\vec M$.
+
+**Maxwell** : $\operatorname{div}\vec D=\rho_\ell$ ; $\operatorname{div}\vec B=0$ ; $\overrightarrow{\rm rot}\,\vec E=-\partial_t\vec B$ ; $\overrightarrow{\rm rot}\,\vec H=\vec\jmath_\ell+\partial_t\vec D$.
+
+**Milieux linéaires** :
+
+| | Électrique | Magnétique |
+|---|---|---|
+| Réponse | $\vec P=\varepsilon_0\chi_e\vec E$ | $\vec M=\chi_m\vec H$ |
+| Induction | $\vec D=\varepsilon\vec E$ | $\vec B=\mu\vec H$ |
+| Constante | $\varepsilon=\varepsilon_0(1+\chi_e)$ | $\mu=\mu_0(1+\chi_m)$ |
+| Relative | $\varepsilon_r=1+\chi_e$ | $\mu_r=1+\chi_m$ |
+
+**Test bilan** (6 questions du poly) :
+
+1. Sources : libres + liées.
+2. Définir $\vec D$ et $\vec H$.
+3. Écrire les quatre équations.
+4. Relation $\vec E\leftrightarrow\vec P$ : $\vec P=\varepsilon_0\chi_e\vec E$.
+5. Relation $\vec M\leftrightarrow\vec H$ : $\vec M=\chi_m\vec H$.
+6. Définir $\varepsilon_r$ et $\mu_r$.
+
+> [!retenir]
+> Électrique et magnétique sont **parallèles** : $P\leftrightarrow M$, $D\leftrightarrow B$, $E\leftrightarrow H$. Mais $\chi_m$ peut être négatif et $\chi_e$ jamais (statique).
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Question de cours (CC1 2025) : la relation $\vec E$–$\vec P$ dans un milieu linéaire est :'''
+options = [
+  '$\vec P=\varepsilon_0\chi_e\vec E$',
+  '$\vec P=\dfrac{\chi_e}{\varepsilon_0}\vec E$',
+  '$\vec P=\dfrac{\varepsilon_0}{\chi_e}\vec E$',
+  '$\vec P=\dfrac{\vec E}{\varepsilon_0\chi_e}$',
+]
+answer = [1]
+explain = '''$\chi_e$ est sans dimension : il faut $\varepsilon_0$ pour avoir des $\mathrm{C\,m^{-2}}$ à partir d'un champ en V/m. On a $\varepsilon_0\chi_e$, pas $\chi_e/\varepsilon_0$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Dans un milieu linéaire, comment s'écrit $\vec B$ en fonction de $\vec H$ ?'''
+options = [
+  '$\mu_0(1+\chi_m)\vec H$',
+  '$\mu_0(1-\chi_m)\vec H$',
+  '$\dfrac{1+\chi_m}{\mu_0}\vec H$',
+  '$\dfrac{1-\chi_m}{\mu_0}\vec H$',
+]
+answer = [1]
+explain = '''$\vec B=\mu_0(\vec H+\vec M)$ avec $\vec M=\chi_m\vec H$. La perméabilité $\mu=\mu_0(1+\chi_m)$ multiplie $\vec H$, elle ne la divise pas.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Un milieu a $\varepsilon_r=4$ et $\mu_r=1$. Quelle est la valeur de $\chi_e$ ?'''
+answer = 3
+tolerance = 0.01
+explain = '''$\chi_e=\varepsilon_r-1=3$. Comme $\mu_r=1$, $\chi_m=0$ : le milieu n'est pas magnétique.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''CC1 2025, QCM 1 : l'unité du module du vecteur polarisation est le :'''
+options = [
+  '''Coulomb par mètre carré''',
+  '''Coulomb par mètre''',
+  '''Coulomb mètre''',
+  '''Coulomb mètre carré''',
+]
+answer = [1]
+explain = '''Une charge par unité de surface : $\mathrm{C\,m^{-2}}$. La bonne réponse est « c » au CC1. Attention : une mauvaise réponse coûtait $-1$ point.'''
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''CC1 2025, QCM 2 : l'unité du module du vecteur aimantation est le :'''
+options = [
+  '''Ampère par mètre''',
+  '''Ampère mètre''',
+  '''Ampère par mètre carré''',
+  '''Ampère mètre carré''',
+]
+answer = [1]
+explain = '''Un moment ($\mathrm{A\,m^2}$) par unité de volume : $\mathrm{A\,m^{-1}}$. La bonne réponse est « a » au CC1.'''
+
+[[concept]]
+id = 'z4-condo'
+label = '''Condensateur avec diélectrique (CC1 2025, ex. 3)'''
+sheet = '''
+Armature $+\sigma_0$ en haut, $-\sigma_0$ en bas, distance $d$, tension $U$. Axe $\vec u_z$ vers le haut.
+
+1. **À l'air** : $\vec E_0=-\dfrac{U}{d}\vec u_z=-\dfrac{\sigma_0}{\varepsilon_0}\vec u_z$ (vers le bas).
+2. On introduit un diélectrique, en gardant **la même tension $U$**. $\vec P\parallel\vec E$ : $\vec P=-P\vec u_z$ (vers le bas).
+3. Charges de polarisation : $\rho_{\rm pol}=0$. $\sigma_{\rm pol}=-P$ sur la face haute et $+P$ sur la face basse.
+4. Champ créé par la polarisation : $\vec E_{\rm pol}=+\dfrac{P}{\varepsilon_0}\vec u_z$ (il **s'oppose** au champ libre).
+5. Même $U$ donc même $E_{\rm tot}=U/d$ :
+
+$$-\frac{\sigma_{\rm lib}}{\varepsilon_0}+\frac{P}{\varepsilon_0}=-\frac{U}{d}=-\frac{\sigma_0}{\varepsilon_0}\quad\Rightarrow\quad\boxed{\sigma_{\rm lib}=\sigma_0+P}$$
+
+Les armatures portent **plus** de charges libres. Avec $P=\varepsilon_0\chi_eE$ et $E=\sigma_0/\varepsilon_0$ : $\sigma_{\rm lib}=\sigma_0(1+\chi_e)=\varepsilon_r\sigma_0$. La capacité est multipliée par $\varepsilon_r$.
+
+> [!retenir]
+> À $U$ fixé : $\sigma_{\rm lib}=\varepsilon_r\sigma_0$ et $C=\varepsilon_rC_0$. Le diélectrique « permet de stocker plus de charge » pour la même tension.
+
+> [!piege]
+> $\vec E_{\rm pol}$ est opposé à $\vec E_{\rm lib}$. Le champ total diminue à charges libres constantes, et reste constant à tension fixée.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est la nouvelle densité de charges libres $\sigma_{\rm lib}$ à tension $U$ constante ?'''
+options = [
+  '$\sigma_0+P$',
+  '$\sigma_0-P$',
+  '$\sigma_0P$',
+  '$\sigma_0/P$',
+]
+answer = [1]
+explain = '''$E_{\rm tot}=(\sigma_{\rm lib}-P)/\varepsilon_0$ doit rester égal à $\sigma_0/\varepsilon_0$ (même $U$ et même $d$). Donc $\sigma_{\rm lib}=\sigma_0+P$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''Le champ $\vec E_{\rm pol}$ créé par les charges de polarisation est de sens opposé à $\vec P$ dans le diélectrique.'''
+answer = true
+explain = '''C'est le champ de dépolarisation. Il est dirigé de la face $+\sigma_{\rm pol}$ vers la face $-\sigma_{\rm pol}$, soit dans le sens inverse de $\vec P$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Le diélectrique a $\varepsilon_r=5$. Par quel facteur $\sigma_{\rm lib}/\sigma_0$ est multipliée la charge libre à $U$ fixé ?'''
+answer = 5
+tolerance = 0.01
+explain = '''$\sigma_{\rm lib}=\sigma_0+P=\sigma_0(1+\chi_e)=\varepsilon_r\sigma_0$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Condensateur plan à air : $C_0=100$ pF. On le remplit d'un diélectrique $\varepsilon_r=3{,}4$ (plexiglas). Quelle est la nouvelle capacité, en pF ?'''
+answer = 340
+tolerance = 1
+explain = '''$C=\varepsilon_rC_0=3{,}4\times100=340$ pF.'''
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''Quand on insère le diélectrique en gardant la tension constante, le champ total entre les plaques ne change pas.'''
+answer = true
+explain = '''$E=U/d$ avec $U$ et $d$ inchangés. Ce sont les charges libres sur les armatures qui augmentent.'''
+
+[[concept]]
+id = 'z4-energie-dip'
+label = '''Énergie d'un dipôle électrique dans un champ (complément 1)'''
+sheet = '''
+Dipôle $\vec p=q\vec d$ ($+q$ en $B$, $-q$ en $A$) dans un champ **uniforme** $\vec E_0$.
+
+- Résultante des forces : $q\vec E_0-q\vec E_0=\vec0$.
+- Énergie potentielle $E_p=q\,[V(B)-V(A)]=-q\,\vec E_0\cdot\vec d$ :
+
+$$\boxed{E_p=-\vec p\cdot\vec E_0=-pE_0\cos\theta}$$
+
+- Minimum en $\theta=0$ : **équilibre stable** quand $\vec p\parallel\vec E_0$ (même sens).
+- Maximum en $\theta=\pi$ : équilibre instable.
+- Valeur en $\theta=\pi/2$ : $E_p=0$.
+
+Le champ **aligne** les dipôles. C'est l'origine microscopique de $\vec P\parallel\vec E$.
+
+> [!retenir]
+> $E_p=-\vec p\cdot\vec E$. Le dipôle s'aligne sur le champ pour minimiser son énergie.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est l'énergie potentielle d'un dipôle dans un champ uniforme $\vec E_0$ ?'''
+options = [
+  '$-\vec p\cdot\vec E_0$',
+  '$+\vec p\cdot\vec E_0$',
+  '$-\vec p\times\vec E_0$',
+  '$+\vec p\times\vec E_0$',
+]
+answer = [1]
+explain = '''$E_p=-pE_0\cos\theta$ est minimale pour $\theta=0$ : le dipôle s'aligne. Le produit vectoriel donne le moment des forces (le couple), pas l'énergie.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Dipôle $p=6\times10^{-30}$ C·m (ordre de grandeur de l'eau) dans $E_0=10^6$ V/m, avec $\theta=0$. Quelle est son énergie, en $10^{-24}$ J ?'''
+answer = -6
+tolerance = 0.05
+explain = '''$E_p=-pE_0\cos0=-6\times10^{-30}\times10^6=-6\times10^{-24}$ J.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Dans un champ uniforme, un dipôle subit une force résultante nulle.'''
+answer = true
+explain = '''Les deux forces $\pm q\vec E_0$ sont opposées. Il subit seulement un couple $\vec p\times\vec E_0$, qui tend à l'aligner.'''
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Quelle est l'énergie d'un dipôle perpendiculaire au champ ($\theta=\pi/2$), en unités de $pE_0$ ?'''
+answer = 0
+tolerance = 0.001
+explain = '''$E_p=-pE_0\cos(\pi/2)=0$.'''
