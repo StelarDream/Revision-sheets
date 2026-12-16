@@ -1,0 +1,267 @@
+#:schema ../../../schema/chapitre.schema.json
+id = 'annexe-dispersion'
+kicker = 'Annexe · Milieux dispersifs'
+title = '''Milieux dispersifs et paquet d'ondes'''
+extra = true
+
+[[concept]]
+id = 'dis-phase'
+label = '''Vitesse de phase et relation de dispersion'''
+sheet = '''
+Onde plane progressive harmonique : $F(x,t)=F_0\cos(\omega t-kx)$. Sa phase est $\varphi=\omega t-kx$.
+
+Le plan de phase nulle se déplace à la **vitesse de phase** :
+
+$$v_\varphi=\frac\omega k$$
+
+La relation $\omega=f(k)$ s'appelle la **relation de dispersion**.
+
+- **d'Alembert** : $\omega=kv$, droite de pente $v$. Donc $v_\varphi=v$ ne dépend pas de $k$ : milieu **non dispersif**.
+- **Corde avec raideur** : $\omega^2=v^2k^2+\beta k^4$. Alors $v_\varphi=v\sqrt{1+\beta k^2/v^2}$ dépend de $k$ : milieu **dispersif**.
+
+> [!retenir]
+> Milieu non dispersif $\Leftrightarrow$ $v_\varphi$ indépendante de $\omega$ et de $k$. Sinon dispersif.
+
+> [!piege]
+> La raideur de la corde garde une équation linéaire : on peut toujours superposer des ondes. Elle ajoute seulement une dépendance en $k$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'numeric'
+text = '''Une onde $F=F_0\cos(\omega t-kx)$ a $\omega=200$ rad/s et $k=0{,}5$ rad/m. Que vaut sa vitesse de phase, en m/s ?'''
+answer = 400
+tolerance = 1
+explain = '''$v_\varphi=\omega/k=200/0{,}5=400$ m/s.'''
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''Pour l'équation de d'Alembert, la vitesse de phase est la même pour toutes les ondes : le milieu est non dispersif.'''
+answer = true
+explain = '''La relation de dispersion est $\omega=kv$ : une droite. Donc $v_\varphi=v$ pour toutes les ondes.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Corde avec raideur : $v_\varphi=v\sqrt{1+\beta k^2/v^2}$. Pour une onde telle que $\beta k^2/v^2=3$, que vaut $v_\varphi/v$ ?'''
+answer = 2
+tolerance = 0.01
+explain = '''$v_\varphi/v=\sqrt{1+3}=2$. Cette vitesse dépend de $k$ : le milieu est dispersif.'''
+
+[[concept.question]]
+id = 'd'
+type = 'fill'
+text = '''La relation qui lie $\omega$ à $k$ s'appelle la relation de... ?'''
+answer = ['dispersion']
+explain = '''C'est la relation de dispersion $\omega=f(k)$.'''
+
+[[concept]]
+id = 'dis-groupe'
+label = '''Vitesse de groupe $v_g=d\omega/dk$'''
+sheet = '''
+Deux ondes d'amplitude $A$, de pulsations $\omega_m\pm\Delta\omega$ et nombres d'onde $k_m\pm\Delta k$ :
+
+$$F=2A\cos(k_mx-\omega_mt)\;\cos(\Delta k\,x-\Delta\omega\,t)$$
+
+Le second cosinus est l'**enveloppe**. Elle avance à $\Delta\omega/\Delta k$. À la limite :
+
+$$v_g=\frac{d\omega}{dk}$$
+
+Avec $\omega=v_\varphi k$ et $k=2\pi/\lambda$ :
+
+$$v_g=v_\varphi-\lambda\frac{dv_\varphi}{d\lambda}$$
+
+- $v_\varphi$ constante : $v_g=v_\varphi$ (non dispersif).
+- $v_\varphi=a/\lambda$ (vibrations d'une tige) : $v_g=2v_\varphi$.
+- Plasma $\omega^2=\omega_p^2+k^2c^2$ : $v_\varphi\,v_g=c^2$.
+
+> [!retenir]
+> $v_\varphi$ : vitesse des plans d'onde. $v_g$ : vitesse de l'enveloppe, donc de l'énergie.
+
+> [!piege]
+> Le signe de la formule est $v_g=v_\varphi-\lambda\,dv_\varphi/d\lambda$. Avec $v_\varphi=a/\lambda$, la dérivée est négative : $v_g>v_\varphi$.
+
+[Voir l'annexe : la dérivation →](#annexe)
+'''
+annexe = '''
+On part de $\omega=v_\varphi k$ :
+
+$$v_g=\frac{d\omega}{dk}=v_\varphi+k\frac{dv_\varphi}{dk}$$
+
+Avec $k=2\pi/\lambda$, on a $dk=-\dfrac{2\pi}{\lambda^2}d\lambda$. Donc :
+
+$$k\frac{dv_\varphi}{dk}=\frac{2\pi}{\lambda}\,\frac{dv_\varphi}{d\lambda}\,\left(-\frac{\lambda^2}{2\pi}\right)=-\lambda\frac{dv_\varphi}{d\lambda}$$
+
+Pour $v_\varphi=a/\lambda$ : $\dfrac{dv_\varphi}{d\lambda}=-\dfrac{a}{\lambda^2}$, donc $v_g=\dfrac a\lambda+\dfrac a\lambda=2v_\varphi$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est l'expression de la vitesse de groupe en fonction de $v_\varphi(\lambda)$ ?'''
+options = [
+  '$v_\varphi-\lambda\dfrac{dv_\varphi}{d\lambda}$',
+  '$v_\varphi+\lambda\dfrac{dv_\varphi}{d\lambda}$',
+  '$v_\varphi-2\pi\lambda\dfrac{dv_\varphi}{d\lambda}$',
+  '$v_\varphi+2\pi\lambda\dfrac{dv_\varphi}{d\lambda}$',
+]
+answer = [1]
+explain = '''$v_g=v_\varphi+k\,dv_\varphi/dk$. Avec $k=2\pi/\lambda$, on a $k\,\dfrac{d}{dk}=-\lambda\dfrac{d}{d\lambda}$. Le $2\pi$ se simplifie et le signe devient négatif.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Vibrations d'une tige : $v_\varphi=a/\lambda$. Pour une onde avec $v_\varphi=100$ m/s, que vaut $v_g$, en m/s ?'''
+answer = 200
+tolerance = 1
+explain = '''$v_g=v_\varphi-\lambda\dfrac{dv_\varphi}{d\lambda}=\dfrac a\lambda+\dfrac a\lambda=2v_\varphi=200$ m/s.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Milieu avec $\omega=ak^2$. Que vaut le rapport $v_g/v_\varphi$ ?'''
+answer = 2
+tolerance = 0.01
+explain = '''$v_\varphi=\omega/k=ak$ et $v_g=d\omega/dk=2ak$. Le rapport vaut $2$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Si $v_\varphi$ est constante, alors $v_g=v_\varphi$.'''
+answer = true
+explain = '''Dans $v_g=v_\varphi-\lambda\,dv_\varphi/d\lambda$, le second terme est nul. Le milieu est non dispersif.'''
+
+[[concept]]
+id = 'dis-paquet'
+label = '''Paquet d'ondes : localisation, énergie, information'''
+sheet = '''
+Une seule OPPH est infinie et ne transporte pas d'information. Pour localiser l'onde, on **superpose** des OPPH :
+
+$$F(x,t)=\int a(k)\cos(\omega t-kx)\,dk$$
+
+- Plus on superpose d'ondes, plus l'enveloppe est fine et l'onde localisée.
+- À $t=0$, $F$ est la **transformée de Fourier** du spectre $a(k)$.
+- Sans dispersion : le paquet garde sa forme ($v_\varphi=v_g$).
+- Avec dispersion : le paquet se déforme. Si $\Delta\omega\ll\omega_m$, il avance quand même à $v_g$.
+
+**Spectre rectangulaire** ($a=A_0/\Delta\omega$ sur $\omega_m\pm\Delta\omega/2$) :
+
+$$F(x,t)=A_0\cos(\omega_mt-k_mx)\;\operatorname{sinc}\!\left[\frac{\Delta\omega}{2}\left(t-\frac{x}{v_g}\right)\right]$$
+
+L'enveloppe (le sinus cardinal) est une fonction de $t-x/v_g$ : elle avance à $v_g$.
+
+L'énergie est proportionnelle à l'amplitude au carré, donc elle suit l'enveloppe, à $v_g$. L'information aussi : $v_g\le c$.
+
+> [!retenir]
+> Énergie et information se propagent à la vitesse de groupe, qui ne peut pas dépasser $c$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = '''Une seule OPPH peut transporter de l'information.'''
+answer = false
+explain = '''Une OPPH est infinie en espace et en temps. Pour transporter un signal, il faut un paquet d'ondes localisé.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''L'énergie d'un paquet d'ondes de faible largeur spectrale se propage à la vitesse de groupe. Quelle est son expression ?'''
+options = [
+  '$\dfrac{d\omega}{dk}$',
+  '$\dfrac{\omega}{k}$',
+  '$\dfrac{dk}{d\omega}$',
+  '$\dfrac{k}{\omega}$',
+]
+answer = [1]
+explain = '''L'énergie est proportionnelle à l'amplitude au carré, gouvernée par l'enveloppe. L'enveloppe avance à $v_g=d\omega/dk$. Le rapport $\omega/k$ est la vitesse de phase.'''
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Pour un spectre rectangulaire en $\omega$, quelle fonction module la porteuse ?'''
+options = [
+  '''Un sinus cardinal''',
+  '''Une gaussienne''',
+  '''Une exponentielle décroissante''',
+  '''Une fonction créneau''',
+]
+answer = [1]
+explain = '''L'intégrale d'un spectre rectangulaire donne un $\sin(x)/x$. C'est la transformée de Fourier d'un créneau.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Dans un milieu non dispersif, un paquet d'ondes garde la même forme au cours de sa propagation.'''
+answer = true
+explain = '''Toutes les ondes vont à la même vitesse $v_\varphi=v_g$. Le paquet ne se déforme pas.'''
+
+[[concept]]
+id = 'dis-chaine'
+label = '''Chaîne d'oscillateurs : coupure et $v_g=0$'''
+sheet = '''
+Atomes de masse $m$ aux positions $x_n=na$, reliés par des ressorts de raideur $\alpha$. PFD sur la particule $n$ :
+
+$$\alpha(u_{n+1}-2u_n+u_{n-1})=m\ddot u_n$$
+
+Solution en onde $u_n=u\,e^{i(kx_n-\omega t)}$ :
+
+$$\omega^2=\frac{4\alpha}{m}\sin^2\frac{ka}{2}\qquad\omega=2\sqrt{\frac\alpha m}\left|\sin\frac{ka}{2}\right|$$
+
+On limite l'étude à $|k|<\pi/a$.
+
+- Propagation seulement si $\omega<\omega_M=2\sqrt{\alpha/m}$ : **filtre passe-bas**.
+- $v_\varphi=a\sqrt{\dfrac\alpha m}\;\operatorname{sinc}\dfrac{ka}2$ et $v_g=a\sqrt{\dfrac\alpha m}\cos\dfrac{ka}2$.
+- $ka\ll1$ : $v_\varphi\simeq v_g\simeq a\sqrt{\alpha/m}$ (milieu continu, non dispersif).
+- $k=\pi/a$ : $v_g=0$, voisins en opposition de phase.
+
+> [!retenir]
+> Aux grands $k$ (proches de $\pi/a$), la chaîne est dispersive et $v_g\to0$.
+
+> [!piege]
+> On a $\sin(ka/2)$, pas $\sin(ka)$. Cela change $\omega_M$ et la position où $v_g=0$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est la relation de dispersion de la chaîne infinie d'oscillateurs ?'''
+options = [
+  '$\omega^2=\dfrac{4\alpha}{m}\sin^2\dfrac{ka}{2}$',
+  '$\omega^2=\dfrac{4\alpha}{m}\sin^2(ka)$',
+  '$\omega^2=\dfrac{\alpha}{m}\sin^2\dfrac{ka}{2}$',
+  '$\omega^2=\dfrac{\alpha}{m}\sin^2(ka)$',
+]
+answer = [1]
+explain = '''On injecte $u_{n\pm1}=e^{\pm ika}u_n$ : $-m\omega^2=\alpha(2\cos ka-2)$. Avec $1-\cos ka=2\sin^2(ka/2)$, on obtient $\omega^2=\dfrac{4\alpha}{m}\sin^2\dfrac{ka}2$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Chaîne avec $\alpha/m=10^{27}$ $\mathrm{s}^{-2}$. Que vaut la pulsation de coupure $\omega_M=2\sqrt{\alpha/m}$, en $10^{13}$ rad/s ?'''
+answer = 6.32
+tolerance = 0.05
+explain = '''$\sqrt{10^{27}}=3{,}16\times10^{13}$ rad/s, donc $\omega_M=6{,}32\times10^{13}$ rad/s.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Pour $ka/2=\pi/3$, que vaut $v_g/(a\sqrt{\alpha/m})$ ?'''
+answer = 0.5
+tolerance = 0.01
+explain = '''$v_g=a\sqrt{\alpha/m}\cos(ka/2)=a\sqrt{\alpha/m}\cos(\pi/3)$ et $\cos(\pi/3)=0{,}5$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Pour $k=\pi/a$, la vitesse de groupe est nulle : deux atomes voisins vibrent en opposition de phase.'''
+answer = true
+explain = '''$v_g=a\sqrt{\alpha/m}\cos(\pi/2)=0$. De plus $u_n\propto(-1)^n$ : les voisins sont en opposition de phase. On a une onde stationnaire.'''
+
+[[concept.question]]
+id = 'e'
+type = 'fill'
+text = '''Cette chaîne ne laisse passer que les basses fréquences : c'est un filtre passe-... ?'''
+answer = ['bas']
+explain = '''Il n'y a propagation que pour $\omega<\omega_M$ : c'est un filtre passe-bas.'''

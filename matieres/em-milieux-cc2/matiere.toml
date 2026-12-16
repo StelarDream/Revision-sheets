@@ -1,0 +1,15 @@
+#:schema ../../schema/matiere.schema.json
+id = 'em-milieux-cc2'
+title = 'Électromagnétisme des milieux'
+subtitle = 'L3 PFA/PC · Université de Lorraine · 2026/2027 · de quoi réviser le CC2'
+
+# Pour ajouter un chapitre plus tard (Chap 0 à 4, Chap 8…) :
+# 1. créer un fichier chapitres/NN-nom.toml avec un id de chapitre nouveau ;
+# 2. ajouter son chemin dans la liste ci-dessous, à la bonne place (l'ordre = la frise).
+chapters = [
+  'chapitres/01-chap5-polarisabilite.toml',
+  'chapitres/02-chap0bis-vide.toml',
+  'chapitres/03-chap6-dielectriques.toml',
+  'chapitres/04-chap7-conducteurs.toml',
+  'chapitres/05-annexe-dispersion.toml',
+]

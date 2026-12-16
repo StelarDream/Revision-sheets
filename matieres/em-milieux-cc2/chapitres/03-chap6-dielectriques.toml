@@ -1,0 +1,540 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '6'
+kicker = 'Poly · Chap 6'
+title = 'OEM dans les milieux diélectriques'
+
+[[concept]]
+id = 'd6-onde'
+label = '''Équation d'onde et relation de dispersion'''
+sheet = '''
+Milieu diélectrique **linéaire, homogène, isotrope** (LHI), idéal : $\rho=0$ et $\vec j=\vec0$.
+
+$$\operatorname{div}\vec D=0\quad\operatorname{div}\vec B=0\quad\vec{\operatorname{rot}}\,\vec E=-\frac{\partial\vec B}{\partial t}\quad\vec{\operatorname{rot}}\,\vec H=\frac{\partial\vec D}{\partial t}$$
+
+Avec $\vec D=\varepsilon\vec E$ et $\vec B=\mu\vec H$, on trouve d'Alembert :
+
+$$\Delta\vec E-\mu\varepsilon\frac{\partial^2\vec E}{\partial t^2}=\vec0\qquad\mu\varepsilon=\frac{\mu_r\varepsilon_r}{c^2}$$
+
+Pour $\vec E=\vec E_0e^{i(\vec k\cdot\vec r-\omega t)}$ :
+
+$$\omega^2=\frac{k^2c^2}{\mu_r\varepsilon_r}\qquad\text{indice : }n^2=\mu_r\varepsilon_r$$
+
+Milieu non magnétique ($\mu_r=1$) : $n=\sqrt{\varepsilon_r}$ et $k^2=\varepsilon_r\dfrac{\omega^2}{c^2}$.
+
+> [!retenir]
+> Différence avec le vide : $\varepsilon_r$ et $\mu_r$ dépendent a priori de $\omega$.
+
+> [!piege]
+> L'indice est $n=\sqrt{\varepsilon_r}$, pas $\varepsilon_r$. Oublier la racine donne un facteur faux dans $k$ et $v_\varphi$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Milieu diélectrique non magnétique : quelle est la relation de dispersion ?'''
+options = [
+  '$k^2=\varepsilon_r\,\dfrac{\omega^2}{c^2}$',
+  '$k^2=\dfrac{1}{\varepsilon_r}\,\dfrac{\omega^2}{c^2}$',
+  '$k=\varepsilon_r\,\dfrac{\omega}{c}$',
+  '$k=\dfrac{1}{\varepsilon_r}\,\dfrac{\omega}{c}$',
+]
+answer = [1]
+explain = '''On injecte l'OPPM dans $\Delta\vec E-\dfrac{\varepsilon_r}{c^2}\partial_t^2\vec E=\vec0$ : $-k^2+\varepsilon_r\omega^2/c^2=0$. Les formes sans carré oublient la racine dans $n=\sqrt{\varepsilon_r}$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Quelle équation d'onde vérifie $\vec E$ dans un diélectrique non magnétique idéal ?'''
+options = [
+  '$\Delta\vec E-\dfrac{\varepsilon_r}{c^2}\dfrac{\partial^2\vec E}{\partial t^2}=\vec0$',
+  '$\Delta\vec E-\dfrac{c^2}{\varepsilon_r}\dfrac{\partial^2\vec E}{\partial t^2}=\vec0$',
+  '$\Delta\vec E+\dfrac{\varepsilon_r}{c^2}\dfrac{\partial^2\vec E}{\partial t^2}=\vec0$',
+  '$\Delta\vec E+\dfrac{c^2}{\varepsilon_r}\dfrac{\partial^2\vec E}{\partial t^2}=\vec0$',
+]
+answer = [1]
+explain = '''Le coefficient est $\mu\varepsilon=\mu_0\varepsilon_0\varepsilon_r=\varepsilon_r/c^2$, avec le signe moins de l'équation de d'Alembert. On l'appelle l'équation de d'Alembert.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Diélectrique non magnétique avec $\varepsilon_r=9$. Quelle est la vitesse de phase, en $10^8$ m/s ? On prend $c=3\times10^8$ m/s.'''
+answer = 1
+tolerance = 0.02
+explain = '''$v_\varphi=\dfrac{c}{n}=\dfrac{c}{\sqrt{\varepsilon_r}}=\dfrac{3\times10^8}{3}=10^8$ m/s.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Dans un milieu matériel, $\varepsilon_r$ et $\mu_r$ dépendent a priori de la pulsation $\omega$.'''
+answer = true
+explain = '''C'est ce qui distingue le milieu du vide. Le milieu est alors en général dispersif.'''
+
+[[concept]]
+id = 'd6-opph'
+label = '''Structure de l'onde et champ $\vec B$ dans le milieu'''
+sheet = '''
+Dans le diélectrique, $\operatorname{div}\vec D=0$ donne $\vec k\cdot\vec E=0$ et $\operatorname{div}\vec B=0$ donne $\vec k\cdot\vec B=0$.
+
+De $\vec{\operatorname{rot}}\,\vec E=-\partial_t\vec B$, on tire $\vec k\wedge\vec E=\omega\vec B$ : le trièdre $(\vec k,\vec E,\vec B)$ est direct.
+
+$$\vec B=\frac{k}{\omega}\,\vec u\wedge\vec E=\frac{n}{c}\,\vec u\wedge\vec E$$
+
+(milieu transparent : $n$ réel). Les champs $\vec E$ et $\vec B$ sont **en phase**.
+
+Pour un milieu non magnétique : $\vec H=\vec B/\mu_0$ et $\vec D=\varepsilon_0\varepsilon_r\vec E$.
+
+> [!retenir]
+> $B_0=nE_0/c$ : à champ $E$ égal, $B$ est $n$ fois plus grand que dans le vide.
+
+> [!piege]
+> Le facteur est $n/c$, pas $1/(nc)$. Ne pas confondre avec $v_\varphi=c/n$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Dans un milieu transparent d'indice $n$, que vaut $\vec B$ en fonction de $\vec E$ ?'''
+options = [
+  '$\dfrac{n}{c}\,\vec u\wedge\vec E$',
+  '$\dfrac{1}{nc}\,\vec u\wedge\vec E$',
+  '$\dfrac{n}{c}\,\vec E\wedge\vec u$',
+  '$\dfrac{1}{nc}\,\vec E\wedge\vec u$',
+]
+answer = [1]
+explain = '''$\vec B=\dfrac{k}{\omega}\vec u\wedge\vec E$ avec $k=n\omega/c$, soit $\dfrac nc\vec u\wedge\vec E$. L'ordre du produit vectoriel fixe le signe.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Diélectrique $\varepsilon_r=9$, $\mu_r=1$. Le champ électrique a une amplitude $E_0=0{,}3$ V/m. Quelle est l'amplitude de $\vec B$, en nT ? On prend $c=3\times10^8$ m/s.'''
+answer = 3
+tolerance = 0.05
+hint = '''$n=\sqrt9=3$ et $B_0=nE_0/c$.'''
+explain = '''$B_0=\dfrac{3\times0{,}3}{3\times10^8}=3\times10^{-9}$ T, soit $3$ nT.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Même onde, $B_0=3\times10^{-9}$ T dans un milieu non magnétique. Que vaut l'amplitude de $\vec H$, en mA/m ? On prend $\mu_0=4\pi\times10^{-7}$ H/m.'''
+answer = 2.39
+tolerance = 0.05
+explain = '''$H_0=\dfrac{B_0}{\mu_0}=\dfrac{3\times10^{-9}}{4\pi\times10^{-7}}\simeq2{,}39\times10^{-3}$ A/m, soit $2{,}39$ mA/m.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Dans un milieu transparent, $\vec E$ et $\vec B$ sont transverses et en phase.'''
+answer = true
+explain = '''Avec $n$ réel, $\vec B=\dfrac nc\vec u\wedge\vec E$ est proportionnel à $\vec E$ : même phase. Dans un milieu absorbant, ils ne sont plus en phase.'''
+
+[[concept]]
+id = 'd6-regimes'
+label = '''Modèle de l'électron lié : régimes de $\omega$'''
+sheet = '''
+Rappel du modèle (chap 5), avec $\omega_p^2=\dfrac{Nq^2}{\varepsilon_0m}$ :
+
+$$\chi'=\omega_p^2\frac{\omega_0^2-\omega^2}{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}\qquad\chi''=\omega_p^2\frac{\gamma\omega}{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}$$
+
+$\varepsilon_r=1+\chi$, donc $\varepsilon_r'=1+\chi'$ et $\varepsilon_r''=\chi''$.
+
+- **$\omega\ll\omega_0$** (et $\gamma\ll\omega_0$) : $\chi''\to0$, $\varepsilon_r$ réel, $\varepsilon_r\simeq1+\dfrac{\omega_p^2}{\omega_0^2}>1$. Milieu transparent.
+- **$\omega$ proche de $\omega_0$** : $\chi''$ maximal, forte absorption.
+- **$\omega\gg\omega_0$** : $\chi',\chi''\to0$. Les électrons ne suivent plus le champ.
+
+Exemples : verre et diamant ont $\omega_0$ dans l'ultraviolet (transparents au visible). $\text{CO}_2$ a $\omega_0$ dans l'infrarouge.
+
+> [!retenir]
+> Un milieu est transparent loin de ses résonances. Il est opaque (absorbant) près de $\omega_0$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = '''Le verre est transparent au visible car sa pulsation propre $\omega_0$ est dans l'ultraviolet, loin du visible.'''
+answer = true
+explain = '''Pour le visible, $\omega\ll\omega_0$ : $\varepsilon_r''\simeq0$ et le milieu n'absorbe pas. Le verre absorbe les UV, proches de $\omega_0$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''On a $\omega\ll\omega_0$ et $\omega_p^2/\omega_0^2=1{,}25$. Quel est l'indice $n$ du milieu ?'''
+answer = 1.5
+tolerance = 0.01
+hint = '''$\varepsilon_r\simeq1+\omega_p^2/\omega_0^2$ puis $n=\sqrt{\varepsilon_r}$.'''
+explain = '''$\varepsilon_r\simeq1+1{,}25=2{,}25$, donc $n=\sqrt{2{,}25}=1{,}5$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Pour $\omega\gg\omega_0$, vers quelle valeur tend $\varepsilon_r$ ?'''
+options = [
+  '$1$',
+  '$0$',
+  '$1+\dfrac{\omega_p^2}{\omega_0^2}$',
+  '$+\infty$',
+]
+answer = [1]
+explain = '''À haute fréquence, $\chi'\to-\omega_p^2/\omega^2\to0$ et $\chi''\to0$. Donc $\varepsilon_r\to1$ : les électrons n'ont plus le temps de suivre le champ. La valeur $1+\omega_p^2/\omega_0^2$ est le cas $\omega\ll\omega_0$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Dans le modèle de l'électron lié, la partie imaginaire $\chi''$ est maximale à $\omega=\omega_0$ environ.'''
+answer = true
+explain = '''À $\omega_0$, le dénominateur est minimal : $\chi''=\omega_p^2/(\gamma\omega_0)$ est maximale. C'est la zone d'absorption.'''
+
+[[concept]]
+id = 'd6-transparent'
+label = '''Milieu transparent : $n$, $\lambda$ et $k$'''
+sheet = '''
+Si $\varepsilon_r$ est réel, le milieu est **transparent** (non absorbant). Alors $n=\sqrt{\varepsilon_r}$ est réel et $n>1$.
+
+$$v_\varphi=\frac cn<c\qquad k=n\frac\omega c\qquad\lambda=\frac{2\pi}{k}=\frac{\lambda_0}{n}$$
+
+$\lambda_0$ est la longueur d'onde dans le vide, $\omega=2\pi c/\lambda_0$.
+
+Régime « lentement variable » ($\omega,\gamma\ll\omega_0$) : $\varepsilon_r\simeq1+\dfrac{\omega_p^2}{\omega_0^2}$.
+
+> [!retenir]
+> La fréquence ne change pas à l'entrée du milieu. La longueur d'onde est divisée par $n$.
+
+> [!piege]
+> $k=n\omega/c$ : $n$ au numérateur. Ne pas écrire $k=\omega/(nc)$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Dans un milieu transparent d'indice $n$, quel est le nombre d'onde ?'''
+options = [
+  '$\dfrac{n\,\omega}{c}$',
+  '$\dfrac{\omega}{n\,c}$',
+  '$\dfrac{n\,c}{\omega}$',
+  '$\dfrac{c}{n\,\omega}$',
+]
+answer = [1]
+explain = '''$k=\omega/v_\varphi$ avec $v_\varphi=c/n$, donc $k=n\omega/c$. Les deux formes avec $c/\omega$ n'ont pas la bonne dimension (un nombre d'onde est en $\mathrm{m}^{-1}$).'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Une lumière de longueur d'onde $\lambda_0=600$ nm dans le vide entre dans un verre d'indice $n=1{,}5$. Quelle est sa longueur d'onde dans le verre, en nm ?'''
+answer = 400
+tolerance = 1
+explain = '''$\lambda=\lambda_0/n=600/1{,}5=400$ nm. La fréquence est inchangée.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Dans un milieu transparent, $n>1$ et donc la vitesse de phase est inférieure à $c$.'''
+answer = true
+explain = '''Avec $\varepsilon_r=1+\omega_p^2/\omega_0^2>1$, on a $n>1$ et $v_\varphi=c/n<c$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Quand une onde passe du vide à un verre, sa fréquence est divisée par $n$.'''
+answer = false
+explain = '''La fréquence est fixée par la source. C'est la vitesse et la longueur d'onde qui sont divisées par $n$.'''
+
+[[concept]]
+id = 'd6-cauchy'
+label = '''Transparent peu dispersif : formule de Cauchy'''
+sheet = '''
+Loin de $\omega_0$, avec $\gamma\ll|\omega_0^2-\omega^2|$ et $\omega<\omega_0$, on garde $\varepsilon_r''\simeq0$ :
+
+$$n^2=\varepsilon_r=1+\frac{\omega_p^2}{\omega_0^2-\omega^2}\simeq1+\frac{\omega_p^2}{\omega_0^2}\left(1+\frac{\omega^2}{\omega_0^2}\right)$$
+
+Avec $\omega=2\pi c/\lambda_0$, on obtient la **loi de Cauchy** :
+
+$$n\simeq n_0+\frac{C}{\lambda_0^2}$$
+
+$n$ dépend de $\lambda_0$ : le milieu est **dispersif**. Entre le rouge et le violet :
+
+- le violet a le $\omega$ le plus grand, donc le $n$ le plus grand ;
+- le violet est **plus réfracté** que le rouge.
+
+> [!retenir]
+> Dans le visible, $n$ augmente quand $\lambda_0$ diminue. Le violet est plus dévié que le rouge.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Pour $\omega<\omega_0$, loin de $\omega_0$ (donc $\varepsilon_r''\simeq0$), quel est l'indice $n(\omega)$ ?'''
+options = [
+  '$\sqrt{1+\dfrac{\omega_p^2}{\omega_0^2-\omega^2}}$',
+  '$\sqrt{1-\dfrac{\omega_p^2}{\omega_0^2-\omega^2}}$',
+  '$\sqrt{1+\dfrac{\omega_p^2}{\omega_0^2+\omega^2}}$',
+  '$\sqrt{1-\dfrac{\omega_p^2}{\omega_0^2+\omega^2}}$',
+]
+answer = [1]
+explain = '''Avec $\gamma\ll|\omega_0^2-\omega^2|$ : $\varepsilon_r'\simeq1+\omega_p^2\dfrac{\omega_0^2-\omega^2}{(\omega_0^2-\omega^2)^2}=1+\dfrac{\omega_p^2}{\omega_0^2-\omega^2}$. Puis $n=\sqrt{\varepsilon_r}$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Dans ce régime, entre le rouge et le violet, quelle couleur est la plus réfractée ?'''
+options = [
+  '''Le violet, car $\omega$ est plus grand donc $\omega_0^2-\omega^2$ est plus petit et $n$ plus grand''',
+  '''Le rouge, car $\omega$ est plus petit donc $\omega_0^2-\omega^2$ est plus petit et $n$ plus grand''',
+  '''Le violet, car $\omega$ est plus grand donc $\omega_0^2-\omega^2$ est plus grand et $n$ plus grand''',
+  '''Aucune : $n$ ne dépend pas de $\omega$ dans ce régime''',
+]
+answer = [1]
+explain = '''$\omega_{\rm violet}>\omega_{\rm rouge}$, donc $\omega_0^2-\omega_{\rm violet}^2<\omega_0^2-\omega_{\rm rouge}^2$. Alors $\dfrac{\omega_p^2}{\omega_0^2-\omega^2}$ est plus grand pour le violet : $n_{\rm violet}>n_{\rm rouge}$. Le milieu est dispersif.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Loi de Cauchy : $n=n_0+C/\lambda_0^2$ avec $n_0=1{,}50$ et $C=5000$ $\mathrm{nm}^{2}$. Que vaut $n$ pour $\lambda_0=500$ nm ?'''
+answer = 1.52
+tolerance = 0.002
+explain = '''$\dfrac{C}{\lambda_0^2}=\dfrac{5000}{250000}=0{,}02$. Donc $n=1{,}52$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Dans la loi de Cauchy, l'indice $n$ augmente quand la longueur d'onde dans le vide $\lambda_0$ augmente.'''
+answer = false
+explain = '''$n=n_0+C/\lambda_0^2$ avec $C>0$ : $n$ diminue quand $\lambda_0$ augmente. Le bleu a un indice plus grand que le rouge.'''
+
+[[concept.question]]
+id = 'e'
+type = 'tf'
+text = '''Le milieu de Cauchy est dispersif car sa vitesse de phase dépend de la longueur d'onde.'''
+answer = true
+explain = '''$v_\varphi=c/n$ avec $n=n(\lambda_0)$. Deux ondes de longueurs d'onde différentes ne vont pas à la même vitesse.'''
+
+[[concept]]
+id = 'd6-absorbant'
+label = '''Milieu absorbant : indice complexe'''
+sheet = '''
+En général $\varepsilon_r=\varepsilon_r'+i\varepsilon_r''$ est complexe. Alors $k^2=\mu_0\omega^2\varepsilon$ est complexe :
+
+$$k=k'+ik''\qquad n=n'+in''\qquad n^2=\varepsilon_r$$
+
+$$\begin{cases}n'^2-n''^2=\varepsilon_r'\\[2pt]2n'n''=\varepsilon_r''\end{cases}\qquad k'=n'\frac\omega c,\quad k''=n''\frac\omega c$$
+
+Pour une onde selon $+x$ :
+
+$$\vec E=\vec E_0\,e^{-k''x}\,e^{i(k'x-\omega t)}$$
+
+- $n'$ : indice de **réfraction**. Vitesse de phase $v_\varphi=\omega/k'=c/n'$.
+- $n''$ : indice d'**extinction**. L'amplitude décroît en $e^{-k''x}$.
+- $\varepsilon_r''=0\Rightarrow n''=0$ : pas d'absorption.
+
+> [!retenir]
+> Partie imaginaire de $\varepsilon_r$, de $n$ ou de $k$ = absorption de l'onde.
+
+> [!piege]
+> $n'^2-n''^2=\varepsilon_r'$ avec un signe moins. Ce n'est pas $n'^2+n''^2$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''On pose $n=n'+in''$ et $\varepsilon_r=\varepsilon_r'+i\varepsilon_r''$. Quelles relations lient ces grandeurs ?'''
+options = [
+  '''$n'^2-n''^2=\varepsilon_r'$ et $2n'n''=\varepsilon_r''$''',
+  '''$n'^2+n''^2=\varepsilon_r'$ et $2n'n''=\varepsilon_r''$''',
+  '''$n'^2-n''^2=\varepsilon_r'$ et $n'n''=\varepsilon_r''$''',
+  '''$n'^2+n''^2=\varepsilon_r'$ et $n'n''=\varepsilon_r''$''',
+]
+answer = [1]
+explain = '''On développe $(n'+in'')^2=n'^2-n''^2+2in'n''$ et on identifie parties réelle et imaginaire.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Un milieu a $\varepsilon_r=8+6i$. Que vaut $n'$ ?'''
+answer = 3
+tolerance = 0.02
+hint = '''Cherche $n=n'+in''$ avec $n'^2-n''^2=8$ et $2n'n''=6$. Essaie des valeurs entières.'''
+explain = '''$|\varepsilon_r|=10$. Donc $n'^2=\dfrac{10+8}{2}=9$ et $n'=3$. On vérifie : $n''=1$, $9-1=8$ et $2\times3\times1=6$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Même milieu ($\varepsilon_r=8+6i$). Que vaut l'indice d'extinction $n''$ ?'''
+answer = 1
+tolerance = 0.02
+after = 'b'
+explain = '''$n''=\dfrac{\varepsilon_r''}{2n'}=\dfrac{6}{6}=1$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'fill'
+text = '''La partie imaginaire $n''$ de l'indice s'appelle l'indice d'... ?'''
+answer = ['extinction']
+explain = '''$n''$ est l'indice d'extinction. $n'$ est l'indice de réfraction.'''
+
+[[concept.question]]
+id = 'e'
+type = 'mcq'
+text = '''Quelle est la vitesse de phase dans un milieu absorbant d'indice $n=n'+in''$ ?'''
+options = [
+  '''$\dfrac{c}{n'}$''',
+  '''$\dfrac{c}{n''}$''',
+  '''$c\,n'$''',
+  '''$c\,n''$''',
+]
+answer = [1]
+explain = '''$v_\varphi=\omega/k'$ avec $k'=n'\omega/c$, soit $c/n'$. Seule la partie réelle de $k$ fait propager l'onde ; la partie imaginaire l'atténue.'''
+
+[[concept]]
+id = 'd6-energie'
+label = '''Absorption : Poynting, extinction, puissance cédée'''
+sheet = '''
+Milieu absorbant, onde selon $+x$ : $\vec E_{\rm réel}=\vec E_0\,e^{-k''x}\cos(k'x-\omega t)$.
+
+Flux d'énergie moyen :
+
+$$\langle\vec R\rangle=\vec u\;c\,n'\,\frac{\varepsilon_0E_0^2}{2}\;e^{-2k''x}=\vec u\;c\,n'\,\frac{\varepsilon_0E_0^2}{2}\;e^{-2n''\omega x/c}$$
+
+- Le flux décroît en $e^{-2k''x}$ : **le carré de l'amplitude**.
+- Coefficient d'extinction : $\dfrac{2n''\omega}{c}$ (en $\mathrm{m}^{-1}$).
+- Profondeur de pénétration : $\dfrac{c}{2n''\omega}$.
+
+Puissance moyenne cédée au milieu par l'onde (courant de polarisation $\vec j_{\rm pol}=\partial_t\vec P=-i\omega\varepsilon_0\chi\vec E$) :
+
+$$P_{\rm diss}=\frac12\operatorname{Re}\left(\vec j_{\rm pol}\cdot\vec E^*\right)=\frac12\,\omega\,\varepsilon_0\,\chi''\,E_0^2$$
+
+> [!retenir]
+> La puissance dissipée est proportionnelle à $\chi''$. L'absorption est maximale près de $\omega_0$.
+
+> [!piege]
+> L'amplitude décroît en $e^{-k''x}$, mais le **flux d'énergie** décroît en $e^{-2k''x}$.
+
+[Voir l'annexe : le calcul de $\langle R\rangle$ →](#annexe)
+'''
+annexe = '''
+Avec $\vec B=\dfrac{n}{c}\vec u\wedge\vec E$ et $n=n'+in''$, la partie réelle donne :
+
+$$\vec E_{\rm réel}=\vec E_0\,e^{-k''x}\cos(k'x-\omega t)$$
+
+$$\vec B_{\rm réel}=\frac{\vec u\wedge\vec E_0}{c}\,e^{-k''x}\left[n'\cos(k'x-\omega t)-n''\sin(k'x-\omega t)\right]$$
+
+Puis $\vec R=\vec E_{\rm réel}\wedge\vec B_{\rm réel}/\mu_0$. On moyenne sur une période :
+
+- $\langle\cos^2\rangle=\frac12$ ;
+- $\langle\sin\cos\rangle=0$ (c'est $\frac12\sin2(\cdot)$).
+
+Le terme en $n''$ disparaît. Il reste $\langle\vec R\rangle=\vec u\,c\,n'\dfrac{\varepsilon_0E_0^2}{2}e^{-2k''x}$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'tf'
+text = '''Dans un milieu absorbant, le flux d'énergie moyen décroît en $e^{-k''x}$.'''
+answer = false
+explain = '''C'est l'amplitude du champ qui décroît en $e^{-k''x}$. Le flux est proportionnel au carré de l'amplitude : il décroît en $e^{-2k''x}$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Dans un milieu, $k''=50$ $\mathrm{m}^{-1}$. Sur quelle distance le flux d'énergie est-il divisé par $e$, en cm ?'''
+answer = 1
+tolerance = 0.02
+hint = '''Le flux décroît en $e^{-2k''x}$.'''
+explain = '''On veut $2k''x=1$, donc $x=\dfrac{1}{2k''}=\dfrac{1}{100}$ m $=1$ cm.'''
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Quelle est la puissance moyenne dissipée par l'onde dans un diélectrique ?'''
+options = [
+  '''$\dfrac12\,\omega\,\varepsilon_0\,\chi''\,E_0^2$''',
+  '''$\dfrac12\,\omega\,\varepsilon_0\,\chi'\,E_0^2$''',
+  '''$\dfrac12\,\varepsilon_0\,\chi''\,E_0^2$''',
+  '''$\dfrac12\,\varepsilon_0\,\chi'\,E_0^2$''',
+]
+answer = [1]
+explain = '''$\vec j_{\rm pol}=-i\omega\varepsilon_0\chi\vec E$. Alors $\operatorname{Re}[-i\omega\varepsilon_0(\chi'+i\chi'')]=\omega\varepsilon_0\chi''$. Seule la partie en quadrature dissipe, et le facteur $\omega$ vient de la dérivée.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''L'absorption de l'onde est la plus forte pour $\omega$ proche de $\omega_0$.'''
+answer = true
+explain = '''$P_{\rm diss}\propto\chi''$, maximal à la résonance $\omega\simeq\omega_0$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'fill'
+text = '''Le coefficient d'extinction de l'onde (en $\mathrm{m}^{-1}$) vaut $2n''\omega/c$. Son inverse est la profondeur de... ?'''
+answer = ['pénétration', 'penetration']
+explain = '''La profondeur de pénétration est $\dfrac{c}{2n''\omega}$.'''
+
+[[concept]]
+id = 'd6-longi'
+label = '''TD 4 : $\varepsilon_r=0$ et onde longitudinale'''
+sheet = '''
+Modèle de l'électron lié, loin de la résonance ($\gamma\ll|\omega-\omega_0|$) :
+
+$$\varepsilon_r=1+\frac{\omega_p^2}{\omega_0^2-\omega^2}$$
+
+- $\varepsilon_r=0$ pour $\omega_\ell^2=\omega_0^2+\omega_p^2$.
+- Entre $\omega_0$ et $\omega_\ell$, $\varepsilon_r<0$ : pas de propagation transverse.
+
+**Cas $\varepsilon_r=0$.** On a $\operatorname{div}\vec D=\varepsilon_0\varepsilon_r\operatorname{div}\vec E=0$, satisfait si $\varepsilon_r=0$.
+
+- Maxwell–Ampère : $\vec{\operatorname{rot}}\,\vec B=\mu_0\varepsilon_0\varepsilon_r\,\partial_t\vec E=\vec0$, donc $\vec B=\vec0$.
+- Alors $\vec k\wedge\vec E=\omega\vec B=\vec0$, donc $\vec k\parallel\vec E$ : onde **longitudinale**, purement électrique.
+
+**Relation de dispersion** ($k^2c^2=\varepsilon_r\omega^2$) :
+
+$$\omega^4-\omega^2\left(k^2c^2+\omega_0^2+\omega_p^2\right)+k^2c^2\omega_0^2=0$$
+
+Deux branches $\omega_\pm(k)$, avec une bande interdite entre $\omega_0$ et $\omega_\ell$.
+
+- $k\ll\omega_0/c$ (grande longueur d'onde) : $\omega_+\simeq\omega_\ell$, $\omega_-\simeq0$.
+- $k\gg\omega_0/c$ (petite longueur d'onde) : $\omega_+\simeq ck$ (non dispersif), $\omega_-\simeq\omega_0$ (dispersif).
+
+> [!retenir]
+> $\omega_\ell^2=\omega_0^2+\omega_p^2$ : pulsation où $\varepsilon_r=0$. À cette pulsation, l'onde est longitudinale.
+
+> [!piege]
+> On somme les carrés : $\omega_\ell^2=\omega_0^2+\omega_p^2$. Ce n'est ni $\omega_0+\omega_p$ ni une différence.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Pour quelle pulsation $\omega_\ell$ a-t-on $\varepsilon_r=0$ ?'''
+options = [
+  '$\omega_\ell^2=\omega_0^2+\omega_p^2$',
+  '$\omega_\ell^2=\omega_0^2-\omega_p^2$',
+  '$\omega_\ell=\omega_0+\omega_p$',
+  '$\omega_\ell=\omega_0-\omega_p$',
+]
+answer = [1]
+explain = '''$0=1+\dfrac{\omega_p^2}{\omega_0^2-\omega_\ell^2}$ donne $\omega_0^2-\omega_\ell^2=-\omega_p^2$. Donc $\omega_\ell^2=\omega_0^2+\omega_p^2$. On additionne les carrés.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''On a $\omega_0=3\times10^{15}$ rad/s et $\omega_p=4\times10^{15}$ rad/s. Que vaut $\omega_\ell$, en $10^{15}$ rad/s ?'''
+answer = 5
+tolerance = 0.02
+explain = '''$\omega_\ell=\sqrt{9+16}\times10^{15}=5\times10^{15}$ rad/s.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Pour $\varepsilon_r=0$, l'onde est transverse et son champ magnétique est non nul.'''
+answer = false
+explain = '''$\varepsilon_r=0$ impose $\vec{\operatorname{rot}}\,\vec B=\vec0$, donc $\vec B=\vec0$. Puis $\vec k\wedge\vec E=\vec0$ : l'onde est longitudinale et purement électrique.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Dans la limite $k\ll\omega_0/c$ (grande longueur d'onde), que valent les deux branches $\omega_\pm(k)$ ?'''
+options = [
+  '$\omega_+\simeq\omega_\ell$ et $\omega_-\simeq0$',
+  '$\omega_+\simeq ck$ et $\omega_-\simeq\omega_0$',
+  '$\omega_+\simeq\omega_0$ et $\omega_-\simeq\omega_\ell$',
+  '$\omega_+\simeq ck$ et $\omega_-\simeq0$',
+]
+answer = [1]
+explain = '''Pour $k\to0$, l'équation du second degré en $\omega^2$ a pour racines $\omega_\ell^2$ et $0$. La limite $\omega_+\simeq ck$, $\omega_-\simeq\omega_0$ est celle des petites longueurs d'onde.'''

@@ -1,0 +1,223 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '0bis'
+kicker = 'Poly · Chap 0 bis'
+title = 'Rappels : OEM dans le vide'
+
+[[concept]]
+id = 'v-dalembert'
+label = '''Équation de d'Alembert dans le vide'''
+sheet = '''
+Dans le vide : $\rho=0$ et $\vec j=\vec0$. Les équations de Maxwell sont :
+
+$$\operatorname{div}\vec E=0\qquad\operatorname{div}\vec B=0\qquad\vec{\operatorname{rot}}\,\vec E=-\frac{\partial\vec B}{\partial t}\qquad\vec{\operatorname{rot}}\,\vec B=\mu_0\varepsilon_0\frac{\partial\vec E}{\partial t}$$
+
+On prend le rotationnel de la 3e équation. Avec $\vec{\operatorname{rot}}\,\vec{\operatorname{rot}}\,\vec E=\vec\nabla(\operatorname{div}\vec E)-\Delta\vec E$ :
+
+$$\Delta\vec E-\mu_0\varepsilon_0\frac{\partial^2\vec E}{\partial t^2}=\vec0\qquad\text{avec}\qquad c=\frac{1}{\sqrt{\mu_0\varepsilon_0}}$$
+
+> [!retenir]
+> $\vec B$ vérifie la même équation. La lumière est une onde électromagnétique de vitesse $c$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Équation d'onde sur $\vec E$ dans le vide :'''
+options = [
+  '$\Delta\vec E-\dfrac{1}{c^2}\dfrac{\partial^2\vec E}{\partial t^2}=\vec0$',
+  '$\Delta\vec E+\dfrac{1}{c^2}\dfrac{\partial^2\vec E}{\partial t^2}=\vec0$',
+  '$\Delta\vec E-c^2\dfrac{\partial^2\vec E}{\partial t^2}=\vec0$',
+  '$\Delta\vec E+c^2\dfrac{\partial^2\vec E}{\partial t^2}=\vec0$',
+]
+answer = [1]
+explain = '''On obtient $\Delta\vec E-\mu_0\varepsilon_0\,\partial_t^2\vec E=\vec0$ avec $\mu_0\varepsilon_0=1/c^2$. Le signe moins et le $1/c^2$ sont tous deux nécessaires.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Avec $\varepsilon_0=8{,}85\times10^{-12}$ F/m et $\mu_0=4\pi\times10^{-7}$ H/m, que vaut $c=1/\sqrt{\mu_0\varepsilon_0}$, en $10^8$ m/s ?'''
+answer = 3.0
+tolerance = 0.02
+explain = '''$\mu_0\varepsilon_0=1{,}2566\times10^{-6}\times8{,}85\times10^{-12}\simeq1{,}112\times10^{-17}$. Donc $c\simeq3{,}0\times10^8$ m/s.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Dans le vide, $\vec B$ vérifie la même équation de d'Alembert que $\vec E$.'''
+answer = true
+explain = '''On prend le rotationnel de l'équation de Maxwell–Ampère. On obtient $\Delta\vec B-\mu_0\varepsilon_0\,\partial_t^2\vec B=\vec0$.'''
+
+[[concept]]
+id = 'v-oppm'
+label = '''OPPM : relation de dispersion et vitesses'''
+sheet = '''
+Onde plane progressive monochromatique : $\vec E=\vec E_0\,e^{i(\vec k\cdot\vec r-\omega t)}$.
+
+On injecte dans d'Alembert :
+
+$$-k^2\vec E+\frac{\omega^2}{c^2}\vec E=\vec0\ \Rightarrow\ \omega^2=k^2c^2$$
+
+- Vitesse de phase : $v_\varphi=\dfrac\omega k=c$.
+- Vitesse de groupe : $v_g=\dfrac{d\omega}{dk}=c$.
+
+Les deux sont égales à $c$ : le vide est un milieu **non dispersif**.
+
+> [!retenir]
+> Relation de dispersion linéaire $\omega=kc$, donc pas de dispersion.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est la relation de dispersion d'une OPPM dans le vide ?'''
+options = [
+  '$\omega^2=k^2c^2$',
+  '$\omega^2=\dfrac{k^2}{c^2}$',
+  '$\omega=k^2c$',
+  '$\omega=\dfrac{c}{k^2}$',
+]
+answer = [1]
+explain = '''On injecte $e^{i(kz-\omega t)}$ dans d'Alembert : $-k^2+\omega^2/c^2=0$. Donc $\omega=kc$, soit $v_\varphi=\omega/k=c$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Une onde du vide a pour longueur d'onde $\lambda=1{,}5$ cm. Que vaut son nombre d'onde $k$, en rad/m ?'''
+answer = 419
+tolerance = 1
+hint = '''$k=2\pi/\lambda$.'''
+explain = '''$k=\dfrac{2\pi}{0{,}015}\simeq419$ rad/m. On en déduit $\omega=kc\simeq1{,}26\times10^{11}$ rad/s.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Le vide est un milieu dispersif pour les ondes électromagnétiques.'''
+answer = false
+explain = '''$v_\varphi=c$ ne dépend pas de $\omega$, et $v_g=c$ aussi. Le vide est non dispersif.'''
+
+[[concept]]
+id = 'v-struct'
+label = '''Structure de l'OPPM : $\vec B=\vec u\wedge\vec E/c$'''
+sheet = '''
+Avec $\vec E=\vec E_0e^{i(\vec k\cdot\vec r-\omega t)}$, les équations de Maxwell donnent :
+
+- $\operatorname{div}\vec E=0\Rightarrow\vec k\perp\vec E$ ;
+- $\operatorname{div}\vec B=0\Rightarrow\vec k\perp\vec B$ ;
+- $\vec k\wedge\vec E=\omega\vec B$ : le trièdre $(\vec k,\vec E,\vec B)$ est direct.
+
+Avec $\vec k=k\vec u$ :
+
+$$\vec B=\frac{\vec u\wedge\vec E}{c}\qquad\Rightarrow\qquad B=\frac Ec$$
+
+$\vec E$ et $\vec B$ sont transverses, perpendiculaires entre eux et **en phase**.
+
+> [!retenir]
+> $B=E/c$ dans le vide, et $(\vec u,\vec E,\vec B)$ forme un trièdre direct.
+
+> [!piege]
+> Si $\vec E\parallel\vec e_y$ et $\vec u=\vec e_z$, alors $\vec e_z\wedge\vec e_y=-\vec e_x$. Donc $\vec B$ est selon $-\vec e_x$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Dans le vide, quelle est l'expression de $\vec B$ pour une OPPM de direction $\vec u$ ?'''
+options = [
+  '$\dfrac{\vec u\wedge\vec E}{c}$',
+  '$\dfrac{\vec E\wedge\vec u}{c}$',
+  '$c\,\vec u\wedge\vec E$',
+  '$c\,\vec E\wedge\vec u$',
+]
+answer = [1]
+explain = '''De $\vec k\wedge\vec E=\omega\vec B$ avec $\vec k=(\omega/c)\vec u$, on tire $\vec B=\vec u\wedge\vec E/c$. L'ordre du produit vectoriel fixe le signe, et $1/c$ fixe la norme $B=E/c$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Dans le vide, l'amplitude du champ électrique est $E_0=300$ V/m. Quelle est l'amplitude de $\vec B$, en microteslas ?'''
+answer = 1
+tolerance = 0.02
+hint = '''$B_0=E_0/c$ avec $c=3\times10^8$ m/s.'''
+explain = '''$B_0=\dfrac{300}{3\times10^8}=10^{-6}$ T, soit $1\ \mu$T.'''
+
+[[concept.question]]
+id = 'c'
+type = 'mcq'
+text = '''Une onde se propage selon $\vec e_z$ avec $\vec E=E_0\cos(\omega t-kz)\,\vec e_y$. Selon quelle direction est $\vec B$ ?'''
+options = [
+  '$-\vec e_x$',
+  '$+\vec e_x$',
+  '$+\vec e_y$',
+  '$-\vec e_z$',
+]
+answer = [1]
+explain = '''$\vec B=\vec e_z\wedge\vec E/c=(E_0/c)\cos(\omega t-kz)\,\vec e_z\wedge\vec e_y$. Or $\vec e_z\wedge\vec e_y=-\vec e_x$. $\vec B$ est transverse, donc sans composante en $\vec e_z$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Dans une OPPM du vide, $\vec E$ et $\vec B$ sont en quadrature de phase.'''
+answer = false
+explain = '''$\vec B=\vec u\wedge\vec E/c$ avec $c$ réel : $\vec B$ est proportionnel à $\vec E$, donc en phase avec lui.'''
+
+[[concept]]
+id = 'v-poynting'
+label = '''Énergie et vecteur de Poynting'''
+sheet = '''
+Une charge $q$ de vitesse $\vec v$ reçoit la puissance $q\vec E\cdot\vec v$. Pour un volume : $\vec j\cdot\vec E\,d\tau$.
+
+Densité d'énergie et vecteur de Poynting :
+
+$$u_{\rm em}=\frac{\varepsilon_0E^2}{2}+\frac{B^2}{2\mu_0}\qquad\vec R=\frac{\vec E\wedge\vec B}{\mu_0}$$
+
+Identité de Poynting (conservation locale de l'énergie) :
+
+$$\frac{\partial u_{\rm em}}{\partial t}+\operatorname{div}\vec R+\vec j\cdot\vec E=0$$
+
+Pour une OPPM dans le vide, $B=E/c$ donne $u_{\rm em}=\varepsilon_0E^2$ et $\vec R=c\,\varepsilon_0E^2\,\vec u$. En moyenne :
+
+$$\langle\vec R\rangle=\frac12\,c\,\varepsilon_0E_0^2\,\vec u$$
+
+> [!retenir]
+> $\vec R$ est une puissance par unité de surface ($\mathrm{W/m}^{2}$). Il est dirigé selon la propagation.
+
+> [!piege]
+> Le facteur $\frac12$ vient de la moyenne $\langle\cos^2\rangle=\frac12$. Il disparaît si on parle du maximum.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est l'identité de Poynting, avec $\vec j$ le courant des charges libres ?'''
+options = [
+  '$\dfrac{\partial u_{\rm em}}{\partial t}+\operatorname{div}\vec R+\vec j\cdot\vec E=0$',
+  '$\dfrac{\partial u_{\rm em}}{\partial t}-\operatorname{div}\vec R+\vec j\cdot\vec E=0$',
+  '$\dfrac{\partial u_{\rm em}}{\partial t}+\operatorname{div}\vec R-\vec j\cdot\vec E=0$',
+  '$\dfrac{\partial u_{\rm em}}{\partial t}-\operatorname{div}\vec R-\vec j\cdot\vec E=0$',
+]
+answer = [1]
+explain = '''L'énergie du champ décroît par flux sortant ($\operatorname{div}\vec R$) et par transfert aux charges ($\vec j\cdot\vec E$). Les deux termes ont le même signe que $\partial_tu_{\rm em}$ dans le membre de gauche.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''OPPM dans le vide avec $E_0=100$ V/m. Que vaut $\langle R\rangle=\frac12c\varepsilon_0E_0^2$, en $\mathrm{W/m}^{2}$ ? On prend $c=3\times10^8$ m/s et $\varepsilon_0=8{,}85\times10^{-12}$ F/m.'''
+answer = 13.3
+tolerance = 0.2
+explain = '''$\langle R\rangle=\dfrac12\times3\times10^8\times8{,}85\times10^{-12}\times10^4\simeq13{,}3$ $\mathrm{W/m}^{2}$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Une antenne de $10$ kW rayonne comme une source ponctuelle. À $1$ km, l'onde est quasi plane. Quelle est l'amplitude $E_0$ du champ électrique, en V/m ?'''
+answer = 0.77
+tolerance = 0.02
+hint = '''$\langle R\rangle=P/(4\pi r^2)$, puis $\langle R\rangle=\frac12c\varepsilon_0E_0^2$.'''
+explain = '''$\langle R\rangle=\dfrac{10^4}{4\pi\times10^6}\simeq7{,}96\times10^{-4}$ $\mathrm{W/m}^{2}$. Donc $E_0=\sqrt{\dfrac{2\langle R\rangle}{c\varepsilon_0}}\simeq0{,}77$ V/m.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Dans une OPPM du vide, l'énergie électrique et l'énergie magnétique ont la même densité.'''
+answer = true
+explain = '''Avec $B=E/c$ : $\dfrac{B^2}{2\mu_0}=\dfrac{E^2}{2\mu_0c^2}=\dfrac{\varepsilon_0E^2}{2}$.'''

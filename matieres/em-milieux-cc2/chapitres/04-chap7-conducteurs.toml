@@ -1,0 +1,566 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '7'
+kicker = 'Poly · Chap 7'
+title = 'OEM dans les conducteurs'
+
+[[concept]]
+id = 'c7-drude'
+label = '''Modèle de Drude et conductivité complexe'''
+sheet = '''
+Les charges libres ont une masse $m$, une charge $q$, et subissent des collisions (frottement $-m\gamma\vec v$). On néglige la force magnétique ($v\ll c$).
+
+$$m\frac{d\vec v}{dt}=q\vec E-m\gamma\vec v$$
+
+**Statique** ($d\vec v/dt=0$) : $\vec v_0=\dfrac{q}{m\gamma}\vec E_0$, d'où $\vec j=\sigma_0\vec E_0$ avec :
+
+$$\sigma_0=\frac{Nq^2}{m\gamma}=\frac{\varepsilon_0\omega_p^2}{\gamma}$$
+
+**Dynamique** ($e^{-i\omega t}$) : $-i\omega m\vec v=q\vec E-m\gamma\vec v$, soit $\vec v=\dfrac{q}{m(\gamma-i\omega)}\vec E$.
+
+$$\vec j=Nq\vec v=\sigma\vec E\qquad\sigma=\frac{\sigma_0}{1-i\omega/\gamma}$$
+
+> [!retenir]
+> $\sigma$ est complexe. Pour $\omega\ll\gamma$, $\sigma\simeq\sigma_0$ est réelle : $\vec j$ et $\vec E$ sont en phase.
+
+> [!piege]
+> Le signe de $i\omega/\gamma$ vient de la convention $e^{-i\omega t}$ du poly. Avec $e^{+i\omega t}$, il serait $+i\omega/\gamma$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Avec la convention $e^{-i\omega t}$, quelle est la conductivité complexe de Drude ?'''
+options = [
+  '$\dfrac{\sigma_0}{1-i\omega/\gamma}$',
+  '$\dfrac{\sigma_0}{1+i\omega/\gamma}$',
+  '$\dfrac{\sigma_0}{1-i\omega\gamma}$',
+  '$\dfrac{\sigma_0}{1+i\omega\gamma}$',
+]
+answer = [1]
+explain = '''$\vec v=\dfrac{q}{m(\gamma-i\omega)}\vec E=\dfrac{q}{m\gamma}\dfrac{1}{1-i\omega/\gamma}\vec E$. Le rapport $\omega/\gamma$ est sans dimension. Avec $\omega\gamma$ on n'aurait pas la bonne dimension.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Cuivre modélisé par Drude : $\omega_p=1{,}5\times10^{16}$ rad/s et $\gamma=4\times10^{13}$ $\mathrm{s}^{-1}$. Que vaut $\sigma_0=\varepsilon_0\omega_p^2/\gamma$, en $10^7$ S/m ? On prend $\varepsilon_0=8{,}85\times10^{-12}$ F/m.'''
+answer = 4.98
+tolerance = 0.05
+explain = '''$\sigma_0=\dfrac{8{,}85\times10^{-12}\times2{,}25\times10^{32}}{4\times10^{13}}\simeq4{,}98\times10^7$ S/m.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Dans le modèle de Drude, on néglige la force magnétique devant la force électrique car $v\ll c$ pour des particules non relativistes.'''
+answer = true
+explain = '''Le rapport des forces est $qvB/(qE)\sim v/c\ll1$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Pour $\omega\ll\gamma$, la conductivité de Drude est réelle et vaut $\sigma_0$.'''
+answer = true
+explain = '''$\sigma=\sigma_0/(1-i\omega/\gamma)\to\sigma_0$ quand $\omega/\gamma\to0$. Les collisions dominent l'inertie.'''
+
+[[concept]]
+id = 'c7-relax'
+label = '''Neutralité : temps de relaxation $\tau=\varepsilon_0/\sigma$'''
+sheet = '''
+Les charges mobiles éliminent tout excès de charge. On combine :
+
+$$\frac{\partial\rho}{\partial t}+\operatorname{div}\vec j=0\qquad\vec j=\sigma\vec E\qquad\operatorname{div}\vec E=\frac{\rho}{\varepsilon_0}$$
+
+$$\frac{\partial\rho}{\partial t}+\frac{\sigma}{\varepsilon_0}\rho=0\ \Rightarrow\ \rho(t)=\rho_0\,e^{-t/\tau_{\rm relax}}\qquad\tau_{\rm relax}=\frac{\varepsilon_0}{\sigma}$$
+
+Pour le cuivre, $\tau_{\rm relax}\simeq10^{-19}$ s : la relaxation est très rapide. Pour un milieu de permittivité $\varepsilon=\varepsilon_0\varepsilon_r$, on prend $\tau=\varepsilon/\sigma$.
+
+> [!retenir]
+> Dans un bon conducteur : $\rho\simeq0$ dans le volume, donc $\operatorname{div}\vec E\simeq0$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quel est le temps de relaxation de la densité de charge dans un conducteur de conductivité $\sigma$ ?'''
+options = [
+  '$\dfrac{\varepsilon_0}{\sigma}$',
+  '$\dfrac{\sigma}{\varepsilon_0}$',
+  '$\varepsilon_0\,\sigma$',
+  '$\dfrac{1}{\varepsilon_0\,\sigma}$',
+]
+answer = [1]
+explain = '''On obtient $\dot\rho+\dfrac{\sigma}{\varepsilon_0}\rho=0$, de solution $e^{-\sigma t/\varepsilon_0}$. Le temps caractéristique est $\varepsilon_0/\sigma$ : plus $\sigma$ est grand, plus la relaxation est rapide.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Eau de mer : $\varepsilon=81\,\varepsilon_0$ et $\sigma=4{,}5$ S/m. Que vaut $\tau=\varepsilon/\sigma$, en $10^{-10}$ s ? On prend $\varepsilon_0=8{,}85\times10^{-12}$ F/m.'''
+answer = 1.6
+tolerance = 0.05
+explain = '''$\tau=\dfrac{81\times8{,}85\times10^{-12}}{4{,}5}\simeq1{,}6\times10^{-10}$ s. C'est très court devant la période des ondes hertziennes.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Dans un bon conducteur, on peut admettre $\rho\simeq0$ dans le volume après un temps très court.'''
+answer = true
+explain = '''La densité de charge décroît en $e^{-t/\tau_{\rm relax}}$ avec $\tau_{\rm relax}$ très petit. Les charges en excès migrent vers la surface.'''
+
+[[concept]]
+id = 'c7-bc'
+label = '''Bon conducteur : équation de diffusion'''
+sheet = '''
+Maxwell–Ampère : $\vec{\operatorname{rot}}\,\vec B=\mu_0(\vec j+\vec j_d)$ avec $\vec j=\sigma\vec E$ et $\vec j_d=\varepsilon_0\partial_t\vec E$.
+
+$$\frac{|\vec j_d|}{|\vec j|}\simeq\frac{\varepsilon_0\omega}{\sigma}=\omega\,\tau_{\rm relax}$$
+
+**Bon conducteur** : $\omega\tau_{\rm relax}\ll1$, donc on néglige $\vec j_d$ : $\vec{\operatorname{rot}}\,\vec B\simeq\mu_0\sigma\vec E$.
+
+Avec $\rho\simeq0$ :
+
+$$\frac{\partial\vec E}{\partial t}=\frac{1}{\mu_0\sigma}\Delta\vec E$$
+
+C'est une **équation de diffusion**, avec $D=\dfrac1{\mu_0\sigma}$ (de l'ordre de $10^{-2}$ $\mathrm{m}^{2}$/s pour le cuivre). Pour $e^{i(kz-\omega t)}$ :
+
+$$k^2=i\,\mu_0\,\sigma\,\omega$$
+
+> [!retenir]
+> Bon conducteur : équation de **diffusion**, pas de propagation de type d'Alembert. $k$ est complexe.
+
+> [!piege]
+> Ne pas confondre : dans un métal, $\vec j_d$ est négligeable. Dans l'eau de mer, cette approximation n'est valable que jusqu'à $\nu\ll1$ GHz.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Dans un bon conducteur, quelle est la relation de dispersion de $\vec E=\vec E_0e^{i(kz-\omega t)}$ ?'''
+options = [
+  '$k^2=i\mu_0\sigma\omega$',
+  '$k^2=-i\mu_0\sigma\omega$',
+  '$k^2=\dfrac{i\mu_0\sigma}{\omega}$',
+  '$k^2=-\dfrac{i\mu_0\sigma}{\omega}$',
+]
+answer = [1]
+explain = '''On a $\partial_t\vec E=-i\omega\vec E$ et $\Delta\vec E=-k^2\vec E$. L'équation de diffusion devient $-i\omega=-k^2/(\mu_0\sigma)$, donc $k^2=i\mu_0\sigma\omega$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''Dans un bon conducteur à basse fréquence, le champ $\vec E$ vérifie une équation de d'Alembert.'''
+answer = false
+explain = '''On néglige le courant de déplacement. L'équation obtenue est $\partial_t\vec E=\dfrac{1}{\mu_0\sigma}\Delta\vec E$ : une équation de diffusion, avec un terme du premier ordre en temps.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Eau de mer : $\sigma=4{,}5$ S/m et $\varepsilon=81\varepsilon_0$. L'approximation du bon conducteur impose $\nu\ll\sigma/(2\pi\varepsilon)$. Quelle est cette fréquence limite, en GHz ?'''
+answer = 1
+tolerance = 0.1
+hint = '''Calcule $\sigma/\varepsilon$ puis divise par $2\pi$.'''
+explain = '''$\dfrac{\sigma}{2\pi\varepsilon}=\dfrac{4{,}5}{2\pi\times81\times8{,}85\times10^{-12}}\simeq1{,}0\times10^9$ Hz $=1$ GHz.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Le rapport entre courant de déplacement et courant de conduction est de l'ordre de $\omega\tau_{\rm relax}$.'''
+answer = true
+explain = '''$\dfrac{\varepsilon_0\omega|E|}{\sigma|E|}=\dfrac{\varepsilon_0}{\sigma}\omega=\omega\tau_{\rm relax}$.'''
+
+[[concept]]
+id = 'c7-peau'
+label = '''Effet de peau : épaisseur $\delta$'''
+sheet = '''
+Pour $\omega\ll\gamma\ll\omega_p$ : $\sigma\simeq\sigma_0$ réelle. De $k^2=i\mu_0\sigma_0\omega$ :
+
+$$k=\frac{1+i}{\delta}\qquad\delta=\sqrt{\frac{2}{\mu_0\,\sigma_0\,\omega}}$$
+
+Alors $\vec E=\vec E_0\,e^{-z/\delta}\,e^{i(z/\delta-\omega t)}$.
+
+- $k'=k''=1/\delta$ : l'amplitude est divisée par $e$ sur $\delta$.
+- Vitesse de phase : $v_\varphi=\omega/k'=\omega\delta$.
+- Le champ magnétique : $\vec B=\dfrac{k}{\omega}\vec u\wedge\vec E=\dfrac{\sqrt2}{\omega\delta}e^{i\pi/4}\,\vec u\wedge\vec E$ (déphasé de $\pi/4$).
+- Conducteur parfait ($\sigma_0\to\infty$) : $\delta\to0$.
+
+Exemples : cuivre à $50$ Hz, $\delta\simeq9$ mm. Eau de mer à $1$ kHz, $\delta\simeq8$ m. À $1$ MHz, $\delta\simeq25$ cm.
+
+> [!retenir]
+> Plus $\omega$ ou $\sigma$ sont grands, plus $\delta$ est petit. Pour atteindre un sous-marin, il faut de très basses fréquences.
+
+> [!piege]
+> $\delta$ est la distance d'atténuation de l'**amplitude** ($e^{-1}$). La puissance, elle, est atténuée en $e^{-2z/\delta}$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est l'épaisseur de peau d'un bon conducteur ?'''
+options = [
+  '$\sqrt{\dfrac{2}{\mu_0\sigma_0\omega}}$',
+  '$\sqrt{\dfrac{1}{\mu_0\sigma_0\omega}}$',
+  '$\sqrt{2\mu_0\sigma_0\omega}$',
+  '$\sqrt{\mu_0\sigma_0\omega}$',
+]
+answer = [1]
+explain = '''$k=\sqrt{i}\sqrt{\mu_0\sigma_0\omega}=\dfrac{1+i}{\sqrt2}\sqrt{\mu_0\sigma_0\omega}$. Donc $k''=\sqrt{\mu_0\sigma_0\omega/2}=1/\delta$, ce qui donne $\delta=\sqrt{2/(\mu_0\sigma_0\omega)}$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Cuivre ($\sigma_0=5{,}8\times10^7$ S/m) à $50$ Hz. Quelle est l'épaisseur de peau, en mm ? On prend $\mu_0=4\pi\times10^{-7}$ H/m.'''
+answer = 9.3
+tolerance = 0.2
+explain = '''$\delta=\sqrt{\dfrac{2}{4\pi\times10^{-7}\times5{,}8\times10^7\times2\pi\times50}}\simeq9{,}3\times10^{-3}$ m, soit $9{,}3$ mm.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Eau de mer ($\sigma=4{,}5$ S/m) à $1$ MHz. Quelle est l'épaisseur de peau, en cm ? On prend $\mu_0=4\pi\times10^{-7}$ H/m.'''
+answer = 24
+tolerance = 1
+explain = '''$\delta=\sqrt{\dfrac{2}{4\pi\times10^{-7}\times4{,}5\times2\pi\times10^6}}\simeq0{,}24$ m, soit $24$ cm.'''
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Même eau de mer à $1$ MHz, avec $\delta=0{,}237$ m. Quelle est la vitesse de phase $v_\varphi=\omega\delta$, en $10^6$ m/s ?'''
+answer = 1.5
+tolerance = 0.05
+after = 'c'
+explain = '''$k'=1/\delta$, donc $v_\varphi=\omega\delta=2\pi\times10^6\times0{,}237\simeq1{,}5\times10^6$ m/s. C'est bien inférieur à $c$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'numeric'
+text = '''On quadruple la fréquence d'une onde dans un bon conducteur. Par quel facteur $\delta$ est-il multiplié ?'''
+answer = 0.5
+tolerance = 0.01
+explain = '''$\delta\propto1/\sqrt\omega$. Avec $\omega\to4\omega$, $\delta$ est divisé par $\sqrt4=2$, soit un facteur $0{,}5$.'''
+
+[[concept.question]]
+id = 'f'
+type = 'numeric'
+text = '''Quelle fraction de l'amplitude du champ $\vec E$ reste-t-il à la profondeur $z=3\delta$ ?'''
+answer = 0.05
+tolerance = 0.003
+explain = '''L'amplitude vaut $E_0e^{-z/\delta}$. À $z=3\delta$ : $e^{-3}\simeq0{,}050$, soit $5\ \%$.'''
+
+[[concept.question]]
+id = 'g'
+type = 'mcq'
+text = '''Pour communiquer avec un sous-marin en immersion par ondes électromagnétiques, que faut-il choisir ?'''
+options = [
+  '''Une très basse fréquence (kHz), car $\delta$ est plus grand''',
+  '''Une haute fréquence (MHz), car $\delta$ est plus grand''',
+  '''Une très basse fréquence (kHz), car $\delta$ est plus petit''',
+  '''Une haute fréquence (MHz), car $\delta$ est plus petit''',
+]
+answer = [1]
+explain = '''$\delta\propto1/\sqrt\omega$. Pour pénétrer l'eau de mer, il faut un grand $\delta$, donc une basse fréquence : $\delta\simeq8$ m à $1$ kHz contre $25$ cm à $1$ MHz.'''
+
+[[concept]]
+id = 'c7-hf'
+label = '''Haute fréquence : plasma, indice et onde évanescente'''
+sheet = '''
+Pour $\omega,\omega_p\gg\gamma$ (plasma peu dense, frottements négligés) :
+
+$$\sigma=\frac{i\varepsilon_0\omega_p^2}{\omega}\qquad k^2=\frac{\omega^2-\omega_p^2}{c^2}\qquad\boxed{\omega^2=\omega_p^2+k^2c^2}$$
+
+**Cas $\omega>\omega_p$** : $k$ est réel, le milieu est transparent.
+
+$$n=\sqrt{1-\frac{\omega_p^2}{\omega^2}}<1\qquad v_\varphi=\frac cn>c\qquad v_g=c\sqrt{1-\frac{\omega_p^2}{\omega^2}}<c\qquad v_\varphi\,v_g=c^2$$
+
+**Cas $\omega<\omega_p$** : $k=i\kappa$ imaginaire pur, avec $\kappa=\dfrac{\sqrt{\omega_p^2-\omega^2}}{c}$.
+
+$$\vec E=\vec E_0\,e^{-\kappa z}\cos\omega t$$
+
+C'est une **onde évanescente** : pas de propagation.
+
+**Ionosphère** ($10^{10}<N<10^{12}$ $\mathrm{m}^{-3}$) : $\nu_p\simeq9$ MHz pour $N=10^{12}$ $\mathrm{m}^{-3}$. Les grandes ondes sont réfléchies. Les ondes vers les satellites ($\nu>\nu_p$) traversent.
+
+> [!retenir]
+> $\omega<\omega_p$ : évanescente. $\omega>\omega_p$ : propagation, avec $v_\varphi>c$ mais $v_g<c$.
+
+> [!piege]
+> $v_\varphi>c$ n'est pas un problème : l'énergie et l'information vont à $v_g<c$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est la relation de dispersion d'un plasma sans frottement ?'''
+options = [
+  '$\omega^2=\omega_p^2+k^2c^2$',
+  '$\omega^2=\omega_p^2-k^2c^2$',
+  '$\omega=\omega_p+kc$',
+  '$\omega=\omega_p-kc$',
+]
+answer = [1]
+explain = '''$k^2=\dfrac{\omega^2}{c^2}-\dfrac{\omega_p^2}{c^2}$ donc $\omega^2=\omega_p^2+k^2c^2$. On additionne les carrés, comme pour une particule massive.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Plasma avec $\omega=2\omega_p$. Que vaut l'indice $n=\sqrt{1-\omega_p^2/\omega^2}$ ?'''
+answer = 0.87
+tolerance = 0.01
+explain = '''$n=\sqrt{1-\dfrac14}=\sqrt{0{,}75}\simeq0{,}866$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Dans un plasma, la vitesse de phase vaut $v_\varphi=1{,}25\,c$. Que vaut $v_g/c$ ?'''
+answer = 0.8
+tolerance = 0.01
+hint = '''Utilise $v_\varphi\,v_g=c^2$.'''
+explain = '''$v_g=\dfrac{c^2}{v_\varphi}=\dfrac{c}{1{,}25}=0{,}8\,c$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Ionosphère avec $N=10^{12}$ $\mathrm{m}^{-3}$. Quelle est la fréquence plasma $\nu_p=\omega_p/2\pi$, en MHz ? On prend $e=1{,}6\times10^{-19}$ C, $m=9{,}1\times10^{-31}$ kg, $\varepsilon_0=8{,}85\times10^{-12}$ F/m.'''
+answer = 9.0
+tolerance = 0.1
+explain = '''$\omega_p^2=\dfrac{Ne^2}{\varepsilon_0m}=\dfrac{10^{12}\times2{,}56\times10^{-38}}{8{,}85\times10^{-12}\times9{,}1\times10^{-31}}\simeq3{,}18\times10^{15}$. Donc $\omega_p\simeq5{,}6\times10^7$ rad/s et $\nu_p\simeq9{,}0$ MHz.'''
+
+[[concept.question]]
+id = 'e'
+type = 'numeric'
+text = '''Une onde de $14$ MHz arrive dans un plasma de fréquence plasma $\nu_p=9$ MHz. Que vaut l'indice $n$ ?'''
+answer = 0.77
+tolerance = 0.01
+explain = '''$n=\sqrt{1-(9/14)^2}=\sqrt{1-0{,}413}=\sqrt{0{,}587}\simeq0{,}77$.'''
+
+[[concept.question]]
+id = 'f'
+type = 'tf'
+text = '''Pour $\omega<\omega_p$, l'onde se propage dans le plasma en s'atténuant.'''
+answer = false
+explain = '''Pour $\omega<\omega_p$, $k$ est imaginaire pur : l'onde est évanescente, sans propagation. Le champ décroît en $e^{-\kappa z}$ avec un facteur $\cos\omega t$ stationnaire.'''
+
+[[concept.question]]
+id = 'g'
+type = 'tf'
+text = '''Dans un plasma, $v_\varphi>c$ viole la relativité car l'information va plus vite que la lumière.'''
+answer = false
+explain = '''L'énergie et l'information se propagent à la vitesse de groupe $v_g=c^2/v_\varphi<c$. La vitesse de phase ne transporte pas d'information.'''
+
+[[concept]]
+id = 'c7-reflexion'
+label = '''Ionosphère : réflexion totale et fréquence $\nu_0$'''
+sheet = '''
+Interface air ($n=1$) / ionosphère (indice $n<1$). Loi de Descartes : $\sin i=n\sin t$.
+
+Il y a réflexion totale si $\sin i>n$ :
+
+$$\sin^2 i>1-\frac{\nu_p^2}{\nu^2}\ \Rightarrow\ \nu<\frac{\nu_p}{\cos i}\equiv\nu_0$$
+
+- Incidence normale ($i=0$) : $\nu_0=\nu_p$.
+- Incidence oblique : $\nu_0=\nu_p/\cos i>\nu_p$.
+- Pour traverser l'ionosphère : $\nu>\nu_0$.
+
+> [!retenir]
+> Grandes ondes (quelques MHz) : réfléchies, liaison terrestre. Satellites : fréquences bien plus hautes, qui traversent.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Une onde arrive sur l'ionosphère sous incidence $i$. En dessous de quelle fréquence $\nu_0$ est-elle totalement réfléchie ?'''
+options = [
+  '$\dfrac{\nu_p}{\cos i}$',
+  '$\nu_p\cos i$',
+  '$\dfrac{\nu_p}{\sin i}$',
+  '$\nu_p\sin i$',
+]
+answer = [1]
+explain = '''Réflexion totale si $\sin i>n=\sqrt{1-\nu_p^2/\nu^2}$, soit $\nu_p^2/\nu^2>\cos^2i$. Donc $\nu<\nu_p/\cos i$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Fréquence plasma $\nu_p=9$ MHz et incidence $i=30^\circ$. Que vaut $\nu_0$, en MHz ?'''
+answer = 10.4
+tolerance = 0.1
+explain = '''$\nu_0=\dfrac{9}{\cos30^\circ}=\dfrac{9}{0{,}866}\simeq10{,}4$ MHz.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Pour communiquer avec un satellite, il faut une fréquence supérieure à $\nu_0$ pour traverser l'ionosphère.'''
+answer = true
+explain = '''Si $\nu>\nu_0$, il n'y a pas réflexion totale : l'onde est transmise. Les grandes ondes ($\nu<\nu_0$) sont réfléchies.'''
+
+[[concept]]
+id = 'c7-sigma-chi'
+label = '''Un même milieu, conducteur ou isolant selon $\omega$'''
+sheet = '''
+Aux fréquences élevées, la distinction conducteur/isolant disparaît. Le courant de conduction est le courant de polarisation $\vec j_{\rm pol}=\partial_t\vec P$ :
+
+$$\sigma=-i\omega\varepsilon_0\chi=\sigma'+i\sigma''\qquad\sigma'=\varepsilon_0\omega\chi''\qquad\sigma''=-\varepsilon_0\omega\chi'$$
+
+Maxwell–Ampère s'écrit alors :
+
+$$\vec{\operatorname{rot}}\frac{\vec B}{\mu_0}=\sigma'\vec E+\varepsilon'\frac{\partial\vec E}{\partial t}\qquad\varepsilon'=\varepsilon_0(1+\chi')$$
+
+$$\frac{j_c}{j_d}=\frac{\sigma'}{\omega\varepsilon'}$$
+
+- **Conducteur** : $\sigma'\gg\omega\varepsilon'$.
+- **Isolant** : $\sigma'\ll\omega\varepsilon'$.
+
+Un milieu peut être conducteur à certaines fréquences et isolant à d'autres.
+
+**TD 5.** Diélectrique à $0{,}5$ GHz avec $\varepsilon_r'=9$ et $\sigma'=0{,}2\times10^{-12}$ S/m : $\varepsilon_r''=\sigma'/(\varepsilon_0\omega)$ est minuscule, donc $k''\simeq0$ et $k'=3\omega/c$, $v_\varphi=c/3\simeq10^8$ m/s.
+
+> [!retenir]
+> $\sigma'=\varepsilon_0\omega\chi''$ : la conductivité réelle est liée à l'absorption.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est la partie réelle $\sigma'$ de la conductivité d'un diélectrique, en fonction de la susceptibilité ?'''
+options = [
+  '''$\varepsilon_0\,\omega\,\chi''$''',
+  '''$\varepsilon_0\,\omega\,\chi'$''',
+  '''$-\varepsilon_0\,\omega\,\chi''$''',
+  '''$-\varepsilon_0\,\omega\,\chi'$''',
+]
+answer = [1]
+explain = '''$\sigma=-i\omega\varepsilon_0(\chi'+i\chi'')=\varepsilon_0\omega\chi''-i\varepsilon_0\omega\chi'$. La partie réelle est $\varepsilon_0\omega\chi''$ ; la partie imaginaire est $-\varepsilon_0\omega\chi'$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''Diélectrique à $\nu=0{,}5$ GHz avec $\varepsilon_r'=9$ et $\sigma'\simeq0$ : onde sans absorption. Que vaut $k'$ en rad/m ? On prend $c=3\times10^8$ m/s.'''
+answer = 31.4
+tolerance = 0.3
+hint = '''$k'=n\omega/c$ avec $n=\sqrt{9}$.'''
+explain = '''$\omega=2\pi\times0{,}5\times10^9=3{,}14\times10^9$ rad/s. $k'=3\omega/c=3\times3{,}14\times10^9/(3\times10^8)\simeq31{,}4$ rad/m.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Un milieu se comporte comme un isolant si $\sigma'\ll\omega\varepsilon'$ (courant de déplacement dominant).'''
+answer = true
+explain = '''Le rapport $j_c/j_d=\sigma'/(\omega\varepsilon')$ est petit : le courant de conduction est négligeable devant le courant de déplacement.'''
+
+[[concept]]
+id = 'c7-cyclo'
+label = '''Annale CC2 2025 : plasma dans $\vec B_0$, résonance cyclotron'''
+sheet = '''
+**Énoncé résumé.** Onde plane transverse selon $\vec e_z$, plasma d'électrons libres (ions négligeables, masse $m_i\gg m_e$) dans $\vec B_0=B_0\vec e_z$. Polarisation circulaire gauche :
+
+$$\vec E=E_0e^{i(\omega t-kz)}\left(\vec e_x-i\,\vec e_y\right)$$
+
+(convention de l'annale : $e^{i(\omega t-kz)}$.) On note $\omega_c=\dfrac{eB_0}{m_e}$ et $\omega_p^2=\dfrac{n_0e^2}{\varepsilon_0m_e}$.
+
+**1. Transversalité.** $\operatorname{div}\vec E=\rho/\varepsilon_0$ donne $-i\vec k\cdot\vec E=\rho/\varepsilon_0$. Or $\vec k\perp\vec E$, donc $\rho=0$.
+
+**2. Équation d'onde.** $\Delta\vec E-\dfrac1{c^2}\partial_t^2\vec E=\mu_0\partial_t\vec j$, avec $\vec j\simeq-en_0\vec v$.
+
+**3. PFD** : $m_e\dfrac{d\vec v}{dt}=-e(\vec E+\vec v\wedge\vec B_0)$. La solution est :
+
+$$\vec v=\frac{ie}{m_e(\omega-\omega_c)}\vec E\qquad\Rightarrow\qquad\vec j=-i\varepsilon_0\frac{\omega_p^2}{\omega-\omega_c}\vec E$$
+
+**4. Résonance** : si $\omega\to\omega_c$, $v\to\infty$. L'électron absorbe fortement l'onde : c'est le chauffage à résonance cyclotronique électronique. On l'excite à sa fréquence propre $\omega_c$.
+
+**5. Dispersion** :
+
+$$k^2=\frac{\omega^2}{c^2}\left(1-\frac{\omega_p^2}{\omega(\omega-\omega_c)}\right)$$
+
+**6. Propagation** ($k^2>0$) : pour $0<\omega<\omega_c$ toujours. Pour $\omega>\omega_c$, il faut $\omega>\omega_+$ avec :
+
+$$\omega_+=\frac{\omega_c+\sqrt{\omega_c^2+4\omega_p^2}}{2}$$
+
+Soit $\omega\in\,]0,\omega_c[\,\cup\,]\omega_+,+\infty[$.
+
+**7. Vitesse de phase.** $v_\varphi\to0$ pour $\omega\to\omega_c$ (pas de propagation). $v_\varphi\to c$ pour $\omega\to\infty$ : l'onde ne voit plus le plasma.
+
+**8. ITER** ($n_0=10^{20}$ $\mathrm{m}^{-3}$, $B_0=5$ T) : $\omega_p\simeq5{,}6\times10^{11}$ rad/s ($\nu_p\simeq90$ GHz). $\omega_c\simeq8{,}8\times10^{11}$ rad/s ($\nu_c\simeq140$ GHz). Les gyrotrons à $170$ GHz sont du même ordre : bonne gamme.
+
+> [!retenir]
+> Résonance en $\omega=\omega_c$. Bande propagative : $]0,\omega_c[$ et $]\omega_+,\infty[$.
+
+> [!piege]
+> Le corrigé de l'annale donne des ordres de grandeur arrondis ($\omega_p\simeq3\times10^{11}$, $\omega_c\simeq5\times10^{11}$). Les valeurs exactes sont celles ci-dessus.
+
+[Voir l'annexe : calculs et remarque sur 170 GHz →](#annexe)
+'''
+annexe = '''
+**Vérification de la solution (3).** Avec $\vec E=E_0e^{i(\omega t-kz)}(\vec e_x-i\vec e_y)$ et $\vec v\wedge\vec B_0=(B_0v_y,\,-B_0v_x,\,0)$. Selon $x$, avec $i\omega m_ev_x=-e(E_x+B_0v_y)$ :
+
+$$v_x=\frac{ieE_0}{m_e(\omega-\omega_c)}\qquad v_y=-iv_x$$
+
+$$-eE_0\left(1+\frac{\omega_c}{\omega-\omega_c}\right)=-eE_0\frac{\omega}{\omega-\omega_c}=i\omega m_ev_x\ \checkmark$$
+
+**Pulsation plasma** : $\omega_p^2=\dfrac{10^{20}\times(1{,}6\times10^{-19})^2}{8{,}85\times10^{-12}\times9{,}1\times10^{-31}}\simeq3{,}2\times10^{23}$ $\mathrm{s}^{-2}$, donc $\omega_p\simeq5{,}6\times10^{11}$ rad/s.
+
+**Remarque.** Avec les valeurs exactes, $\nu_+=\omega_+/2\pi\simeq184$ GHz. Or $\nu_c\simeq140$ GHz $<170$ GHz $<\nu_+$. Pour cette polarisation, $170$ GHz tombe donc dans la bande où $k^2<0$ (onde évanescente). Le corrigé de l'annale conclut seulement à l'ordre de grandeur.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Polarisation circulaire gauche $\vec E=E_0e^{i(\omega t-kz)}(\vec e_x-i\vec e_y)$ avec $\omega_c=eB_0/m_e$. Que vaut la relation de dispersion ?'''
+options = [
+  '$k^2=\dfrac{\omega^2}{c^2}\left(1-\dfrac{\omega_p^2}{\omega(\omega-\omega_c)}\right)$',
+  '$k^2=\dfrac{\omega^2}{c^2}\left(1+\dfrac{\omega_p^2}{\omega(\omega-\omega_c)}\right)$',
+  '$k^2=\dfrac{\omega^2}{c^2}\left(1-\dfrac{\omega_p^2}{\omega(\omega+\omega_c)}\right)$',
+  '$k^2=\dfrac{\omega^2}{c^2}\left(1+\dfrac{\omega_p^2}{\omega(\omega+\omega_c)}\right)$',
+]
+answer = [1]
+explain = '''De $\vec j=-i\varepsilon_0\dfrac{\omega_p^2}{\omega-\omega_c}\vec E$ et $\Delta\vec E-\dfrac{1}{c^2}\partial_t^2\vec E=\mu_0\partial_t\vec j$, on obtient la première forme. La forme en $\omega+\omega_c$ correspond à la polarisation circulaire opposée.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Pour quelles pulsations l'onde se propage-t-elle dans ce plasma ?'''
+options = [
+  '$\omega\in\,]0,\omega_c[\,\cup\,]\omega_+,+\infty[$',
+  '$\omega\in\,]\omega_c,\omega_+[$',
+  '$\omega\in\,]0,\omega_+[$',
+  '$\omega\in\,]\omega_c,+\infty[$',
+]
+answer = [1]
+explain = '''Pour $\omega<\omega_c$, $\omega(\omega-\omega_c)<0$ donc $k^2>0$ toujours. Pour $\omega>\omega_c$, on veut $\omega^2-\omega_c\omega-\omega_p^2>0$, soit $\omega>\omega_+$. La bande $]\omega_c,\omega_+[$ est interdite.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Pour $\omega=\omega_c$, la vitesse de l'électron diverge : c'est une résonance et l'onde chauffe le plasma.'''
+answer = true
+explain = '''$\vec v=\dfrac{ie}{m_e(\omega-\omega_c)}\vec E$ diverge. L'électron est excité à sa fréquence propre de rotation $\omega_c$ et absorbe fortement l'énergie de l'onde.'''
+
+[[concept.question]]
+id = 'd'
+type = 'numeric'
+text = '''Pour ITER, $B_0=5$ T. Quelle est la fréquence cyclotron $\nu_c=\omega_c/2\pi$, en GHz ? On prend $e=1{,}6\times10^{-19}$ C et $m_e=9{,}1\times10^{-31}$ kg.'''
+answer = 140
+tolerance = 2
+hint = '''$\omega_c=eB_0/m_e$, puis divise par $2\pi$.'''
+explain = '''$\omega_c=\dfrac{1{,}6\times10^{-19}\times5}{9{,}1\times10^{-31}}\simeq8{,}8\times10^{11}$ rad/s. Donc $\nu_c=\omega_c/2\pi\simeq1{,}4\times10^{11}$ Hz $=140$ GHz.'''
+
+[[concept.question]]
+id = 'e'
+type = 'numeric'
+text = '''Pour ITER, $n_0=10^{20}$ $\mathrm{m}^{-3}$. Quelle est la fréquence plasma $\nu_p=\omega_p/2\pi$, en GHz ?'''
+answer = 90
+tolerance = 1
+hint = '''$\omega_p^2=n_0e^2/(\varepsilon_0m_e)$.'''
+explain = '''$\omega_p^2\simeq3{,}2\times10^{23}$ donc $\omega_p\simeq5{,}6\times10^{11}$ rad/s et $\nu_p\simeq9{,}0\times10^{10}$ Hz $=90$ GHz.'''
+
+[[concept.question]]
+id = 'f'
+type = 'numeric'
+text = '''ITER : $\omega_c=8{,}8\times10^{11}$ rad/s et $\omega_p=5{,}6\times10^{11}$ rad/s. Que vaut $\nu_+=\omega_+/2\pi$, en GHz ?'''
+answer = 184
+tolerance = 2
+hint = '''$\omega_+=\dfrac{\omega_c+\sqrt{\omega_c^2+4\omega_p^2}}{2}$.'''
+explain = '''$\sqrt{\omega_c^2+4\omega_p^2}=\sqrt{77{,}4+125{,}5}\times10^{11}\simeq1{,}42\times10^{12}$. Donc $\omega_+\simeq1{,}15\times10^{12}$ rad/s et $\nu_+\simeq184$ GHz.'''
+
+[[concept.question]]
+id = 'g'
+type = 'tf'
+text = '''Pour $\omega\to+\infty$, la vitesse de phase de l'onde dans ce plasma tend vers $c$.'''
+answer = true
+explain = '''Pour $\omega\to\infty$, le terme $\omega_p^2/(\omega(\omega-\omega_c))\to0$ et $k\to\omega/c$. Ni les ions ni les électrons n'ont le temps de réagir : l'onde se propage comme dans le vide.'''

@@ -1,0 +1,345 @@
+#:schema ../../../schema/chapitre.schema.json
+id = '5'
+kicker = 'Poly · Chap 5'
+title = 'Polarisabilité et électron élastiquement lié'
+
+[[concept]]
+id = 'p5-eloc'
+label = '''Champ local et polarisabilité $\alpha$'''
+sheet = '''
+Trois champs : $\vec e$ (microscopique), $\vec E_{\rm loc}$ (vu par un atome), $\vec E$ (macroscopique).
+
+Un atome se polarise sous le champ local :
+
+$$\vec p = \alpha\,\varepsilon_0\,\vec E_{\rm loc} \qquad\qquad \vec P = N\vec p = \varepsilon_0\chi\vec E$$
+
+$N$ est le nombre d'atomes par unité de volume. $\alpha$ est un volume (en $\mathrm{m}^{3}$).
+
+- **Milieu dilué (gaz)** : $\vec E_{\rm loc}\simeq\vec E$, donc $\chi = N\alpha$.
+- **Milieu dense (Lorentz)** : $\vec E_{\rm loc}=\vec E+\dfrac{\vec P}{3\varepsilon_0}$.
+
+$$\chi=\frac{N\alpha}{1-\dfrac{N\alpha}{3}} \qquad\text{(Clausius–Mossotti)}$$
+
+> [!retenir]
+> Gaz : $\chi=N\alpha$. Milieu dense : on corrige par $1-N\alpha/3$.
+
+> [!piege]
+> Le facteur $\varepsilon_0$ est déjà dans la définition de $\alpha$. Il ne réapparaît pas dans $\chi=N\alpha$.
+
+[Voir l'annexe : la sphère de Lorentz →](#annexe)
+'''
+annexe = '''
+On creuse une petite sphère vide autour du point $M$. Elle est de taille intermédiaire.
+
+$$\vec E_{\rm loc}=\underbrace{\vec E_{\rm ext}+\vec E_{\rm pol}}_{\vec E}+\vec E_{\rm Lorentz}+\sum_{\text{dipôles}\in S}\vec e_{\rm dip}$$
+
+- Les charges de surface de la cavité donnent $\vec E_{\rm Lorentz}=+\dfrac{\vec P}{3\varepsilon_0}$ (polarisation uniforme).
+- On admet que la somme des champs des dipôles retirés est nulle.
+
+Donc $\vec E_{\rm loc}=\vec E+\dfrac{\vec P}{3\varepsilon_0}$. Puis :
+
+$$\vec P=N\alpha\varepsilon_0\left(\vec E+\frac{\vec P}{3\varepsilon_0}\right)\ \Rightarrow\ \vec P\left(1-\frac{N\alpha}{3}\right)=\varepsilon_0N\alpha\vec E$$
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Pour un gaz dilué, que vaut la susceptibilité électrique $\chi$ ?'''
+options = [
+  '$N\alpha$',
+  '$N\alpha\,\varepsilon_0$',
+  '$\alpha/N$',
+  '$\alpha\,\varepsilon_0/N$',
+]
+answer = [1]
+explain = '''$\vec P=N\vec p=N\alpha\varepsilon_0\vec E_{\rm loc}$ avec $\vec E_{\rm loc}\simeq\vec E$. Or $\vec P=\varepsilon_0\chi\vec E$, donc $\chi=N\alpha$. Le $\varepsilon_0$ est déjà dans la définition de $\alpha$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Dans un milieu dense, quel est le champ local de Lorentz ?'''
+options = [
+  '$\vec E+\dfrac{\vec P}{3\varepsilon_0}$',
+  '$\vec E-\dfrac{\vec P}{3\varepsilon_0}$',
+  '$\vec E+\dfrac{\vec P}{\varepsilon_0}$',
+  '$\vec E-\dfrac{\vec P}{\varepsilon_0}$',
+]
+answer = [1]
+explain = '''La cavité vide porte des charges de surface. Elles créent $+\vec P/(3\varepsilon_0)$ au centre. Le facteur 3 vient de la géométrie sphérique.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''Milieu dense avec $N\alpha=0{,}6$. Que vaut $\chi$ d'après Clausius–Mossotti ?'''
+answer = 0.75
+tolerance = 0.01
+hint = '''$\chi=N\alpha/(1-N\alpha/3)$.'''
+explain = '''$\chi=\dfrac{0{,}6}{1-0{,}2}=\dfrac{0{,}6}{0{,}8}=0{,}75$. Sans la correction de Lorentz, on aurait trouvé $0{,}6$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''$N\alpha$ est sans dimension, car $\alpha$ a la dimension d'un volume.'''
+answer = true
+explain = '''$\vec p=\alpha\varepsilon_0\vec E_{\rm loc}$ donne $\alpha$ en $\mathrm{m}^{3}$. $N$ est en $\mathrm{m}^{-3}$. Le produit $N\alpha$ est donc sans dimension, comme $\chi$.'''
+
+[[concept.question]]
+id = 'e'
+type = 'fill'
+text = '''La cavité sphérique imaginaire creusée autour du point où l'on calcule $\vec E_{\rm loc}$ porte le nom de sphère de... ?'''
+answer = ['Lorentz']
+explain = '''C'est la méthode de Lorentz. Elle conduit à la formule de Clausius–Mossotti.'''
+
+[[concept]]
+id = 'p5-statique'
+label = '''Électron élastiquement lié : $\alpha_0$ statique'''
+sheet = '''
+Modèle : l'électron est relié à l'ion fixe par un ressort de raideur $k$.
+
+$$\omega_0=\sqrt{\frac km}$$
+
+Dans un champ statique $E_{\rm loc}$, à l'équilibre :
+
+$$0=-kx+qE_{\rm loc}\ \Rightarrow\ x=\frac{qE_{\rm loc}}{m\omega_0^2}\ \Rightarrow\ p=qx$$
+
+On identifie $p=\alpha_0\varepsilon_0E_{\rm loc}$ :
+
+$$\alpha_0=\frac{q^2}{m\,\varepsilon_0\,\omega_0^2}$$
+
+> [!retenir]
+> Ressort raide (grand $\omega_0$) : atome peu polarisable. $\alpha_0\propto1/\omega_0^2$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Polarisabilité statique de l'électron élastiquement lié :'''
+options = [
+  '$\dfrac{e^2}{m\,\varepsilon_0\,\omega_0^2}$',
+  '$\dfrac{e^2}{m\,\varepsilon_0\,\omega_0}$',
+  '$\dfrac{e^2\,\varepsilon_0}{m\,\omega_0^2}$',
+  '$\dfrac{e^2\,\varepsilon_0}{m\,\omega_0}$',
+]
+answer = [1]
+explain = '''$x=eE/(m\omega_0^2)$, donc $p=ex=e^2E/(m\omega_0^2)$. On divise par $\varepsilon_0E$ pour obtenir $\alpha_0$. Le $\varepsilon_0$ est au dénominateur et $\omega_0$ au carré.'''
+
+[[concept.question]]
+id = 'b'
+type = 'numeric'
+text = '''On double $\omega_0$ (ressort plus raide, même électron). Par quel facteur est multiplié $\alpha_0$ ?'''
+answer = 0.25
+tolerance = 0.01
+explain = '''$\alpha_0\propto1/\omega_0^2$. Avec $\omega_0\to2\omega_0$, on divise par $4$, soit un facteur $0{,}25$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'tf'
+text = '''Plus le ressort est raide, plus l'atome est polarisable.'''
+answer = false
+explain = '''Un ressort raide limite le déplacement de l'électron. Le dipôle induit est plus petit, donc $\alpha_0$ diminue.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Dans ce modèle, le « ressort » est un vrai ressort mécanique accroché à l'électron.'''
+answer = false
+explain = '''Le ressort est une image. Il représente la force de rappel exercée par l'ion sur l'électron. On garde $\omega_0=\sqrt{k/m}$ comme pulsation propre.'''
+
+[[concept]]
+id = 'p5-dyn'
+label = '''Polarisabilité dynamique $\alpha(\omega)$'''
+sheet = '''
+Champ local oscillant, convention du poly : $e^{-i\omega t}$.
+
+PFD sur l'électron (ressort, frottement $-m\gamma\vec v$, force électrique) :
+
+$$m\ddot x+m\gamma\dot x+m\omega_0^2x=-eE_{0\,\rm loc}\,e^{-i\omega t}$$
+
+Avec $p=-ex=\alpha\varepsilon_0E_{\rm loc}$, on obtient :
+
+$$\boxed{\alpha(\omega)=\frac{e^2}{\varepsilon_0m}\,\frac{1}{\omega_0^2-\omega^2-i\gamma\omega}}$$
+
+- $m$ : masse de l'électron.
+- $\omega_0$ : pulsation propre de l'électron lié à l'ion.
+- $\gamma$ : coefficient de frottement. Une charge accélérée rayonne et perd de l'énergie.
+
+> [!retenir]
+> $\alpha$ dépend de $\omega$ et devient **complexe** à cause de $\gamma$. En $\omega=0$, on retrouve $\alpha_0$.
+
+> [!piege]
+> Le signe de $i\gamma\omega$ dépend de la convention $e^{\mp i\omega t}$. Avec $e^{-i\omega t}$ (poly), c'est $-i\gamma\omega$ au dénominateur.
+
+[Voir l'annexe : le calcul →](#annexe)
+'''
+annexe = '''
+On pose $p=-ex$. Alors $-e\ddot x-e\gamma\dot x-e\omega_0^2x=\dfrac{e^2}{m}E_{0\,\rm loc}\,e^{-i\omega t}$, soit :
+
+$$\ddot p+\gamma\dot p+\omega_0^2p=\frac{e^2}{m}E_{0\,\rm loc}\,e^{-i\omega t}$$
+
+Avec $p=\alpha\varepsilon_0E_{0\,\rm loc}e^{-i\omega t}$, on remplace $\ddot p\to-\omega^2p$ et $\dot p\to-i\omega p$ :
+
+$$\left(\omega_0^2-\omega^2-i\gamma\omega\right)p=\frac{e^2}{m}\frac{p}{\alpha\varepsilon_0}\ \Rightarrow\ \alpha=\frac{e^2}{\varepsilon_0m}\frac{1}{\omega_0^2-\omega^2-i\gamma\omega}$$
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Avec la convention $e^{-i\omega t}$, que vaut $\alpha(\omega)$ ?'''
+options = [
+  '$\dfrac{e^2}{\varepsilon_0m}\dfrac{1}{\omega_0^2-\omega^2-i\gamma\omega}$',
+  '$\dfrac{e^2}{\varepsilon_0m}\dfrac{1}{\omega_0^2-\omega^2+i\gamma\omega}$',
+  '$\dfrac{e^2}{\varepsilon_0m}\dfrac{1}{\omega_0^2+\omega^2-i\gamma\omega}$',
+  '$\dfrac{e^2}{\varepsilon_0m}\dfrac{1}{\omega_0^2+\omega^2+i\gamma\omega}$',
+]
+answer = [1]
+explain = '''$\ddot p\to-\omega^2p$ donne $\omega_0^2-\omega^2$. $\dot p\to-i\omega p$ donne $-i\gamma\omega$. Pour $\omega=0$, on retrouve bien $\alpha_0$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'mcq'
+text = '''Dans le modèle de l'électron élastiquement lié, que représente le coefficient $\gamma$ ?'''
+options = [
+  '''Un coefficient de frottement : l'électron accéléré rayonne et perd de l'énergie''',
+  '''La pulsation propre de l'électron lié à l'ion''',
+  '''La pulsation plasma du milieu''',
+  '''La masse de l'électron''',
+]
+answer = [1]
+explain = '''La force de frottement $-m\gamma\vec v$ modélise la perte d'énergie par rayonnement de la charge accélérée. La pulsation propre est $\omega_0$.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''À la résonance $\omega=\omega_0$, on donne $\omega_0=3\times10^{15}$ rad/s et $\gamma=6\times10^{13}$ rad/s. Que vaut $|\alpha(\omega_0)|/\alpha_0$ ?'''
+answer = 50
+tolerance = 0.5
+hint = '''À $\omega=\omega_0$, le dénominateur vaut $-i\gamma\omega_0$.'''
+explain = '''$|\alpha(\omega_0)|=\dfrac{e^2}{\varepsilon_0m\gamma\omega_0}$ et $\alpha_0=\dfrac{e^2}{\varepsilon_0m\omega_0^2}$. Le rapport vaut $\omega_0/\gamma=50$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'tf'
+text = '''Pour $\omega\gg\omega_0$, le dipôle $\vec p$ oscille en opposition de phase avec $\vec E_{\rm loc}$.'''
+answer = true
+explain = '''Pour $\omega\gg\omega_0$, $\alpha''\simeq0$ et $\alpha'<0$. Le dipôle est donc en opposition de phase. Pour $\omega\ll\omega_0$, il est en phase.'''
+
+[[concept]]
+id = 'p5-reim'
+label = '''Parties réelle $\alpha'$ et imaginaire $\alpha''$'''
+sheet = '''
+On sépare $\alpha=\alpha'+i\alpha''$ :
+
+$$\alpha'=\frac{e^2}{\varepsilon_0m}\frac{\omega_0^2-\omega^2}{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}\qquad \alpha''=\frac{e^2}{\varepsilon_0m}\frac{\gamma\omega}{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}$$
+
+- $\alpha'$ part de $\alpha_0$, s'annule en $\omega_0$, puis devient négative.
+- $\alpha''$ est positive, avec un pic centré près de $\omega_0$ : c'est la **résonance optique**.
+- $\omega\ll\omega_0$ : $\alpha'>0$, dipôle en phase avec le champ.
+- $\omega\gg\omega_0$ : $\alpha'<0$, dipôle en opposition de phase.
+
+> [!retenir]
+> $\alpha''$ mesure l'absorption d'énergie par le milieu. Elle est maximale près de $\omega_0$.
+
+> [!piege]
+> Ne pas échanger $\alpha'$ et $\alpha''$. Le numérateur de $\alpha''$ contient $\gamma\omega$, celui de $\alpha'$ contient $\omega_0^2-\omega^2$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est l'expression de $\alpha''$ (en unités de $e^2/\varepsilon_0m$) ?'''
+options = [
+  '$\dfrac{\gamma\omega}{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}$',
+  '$\dfrac{\omega_0^2-\omega^2}{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}$',
+  '$\dfrac{\gamma\omega}{(\omega_0^2-\omega^2)^2+\gamma\omega}$',
+  '$\dfrac{\omega_0^2-\omega^2}{(\omega_0^2-\omega^2)^2+\gamma\omega}$',
+]
+answer = [1]
+explain = '''On multiplie par le conjugué $\omega_0^2-\omega^2+i\gamma\omega$. Le dénominateur devient un module au carré : $(\omega_0^2-\omega^2)^2+\gamma^2\omega^2$. La partie imaginaire du numérateur est $\gamma\omega$.'''
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''$\alpha'$ s'annule en $\omega=\omega_0$.'''
+answer = true
+explain = '''Son numérateur est $\omega_0^2-\omega^2$, nul en $\omega_0$. C'est là que $\alpha''$ est maximale.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''On néglige $\gamma$ et on prend $\omega=\omega_0/2$. Que vaut $\alpha'/\alpha_0$ ?'''
+answer = 1.3333
+tolerance = 0.01
+hint = '''Sans $\gamma$ : $\alpha'=\dfrac{e^2}{\varepsilon_0m}\dfrac1{\omega_0^2-\omega^2}$.'''
+explain = '''$\dfrac{\alpha'}{\alpha_0}=\dfrac{\omega_0^2}{\omega_0^2-\omega^2}=\dfrac{1}{1-1/4}=\dfrac43\simeq1{,}33$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'fill'
+text = '''Le maximum de $\alpha''$, où le milieu absorbe le plus, s'appelle une résonance... ?'''
+answer = ['optique']
+explain = '''C'est la résonance optique : l'absorption d'énergie par le milieu est maximale près de $\omega_0$.'''
+
+[[concept]]
+id = 'p5-chi'
+label = '''Susceptibilité complexe $\chi$ et $\varepsilon_r$'''
+sheet = '''
+Sous $E=E_0\cos\omega t$, la polarisation est déphasée :
+
+$$P(t)=\varepsilon_0\chi'E_0\cos\omega t+\varepsilon_0\chi''E_0\sin\omega t$$
+
+- $\chi'$ : terme **en phase** avec $E$.
+- $\chi''$ : terme **en quadrature** avec $E$.
+- En complexe : $\chi=\chi'+i\chi''$ et $\vec{\mathcal P}=\varepsilon_0\chi\vec{\mathcal E}$.
+
+Milieu dilué ($E_{\rm loc}=E$) : $\chi=N\alpha$. On pose $\omega_p^2=\dfrac{Ne^2}{\varepsilon_0m}$. Alors $\varepsilon_r=1+\chi$ :
+
+$$\varepsilon_r'=1+\omega_p^2\frac{\omega_0^2-\omega^2}{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}\qquad \varepsilon_r''=\omega_p^2\frac{\gamma\omega}{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}$$
+
+> [!retenir]
+> $\varepsilon_r'=1+\chi'$ et $\varepsilon_r''=\chi''$. Si $\varepsilon_r''\neq0$, le milieu est absorbant.
+
+> [!piege]
+> Le « 1 » n'apparaît que dans $\varepsilon_r'$, pas dans $\varepsilon_r''$.
+'''
+
+[[concept.question]]
+id = 'a'
+type = 'mcq'
+text = '''Quelle est la définition de la pulsation plasma $\omega_p$ du modèle ?'''
+options = [
+  '$\omega_p^2=\dfrac{Ne^2}{\varepsilon_0m}$',
+  '$\omega_p^2=\dfrac{Ne}{\varepsilon_0m}$',
+  '$\omega_p^2=\dfrac{Ne^2\varepsilon_0}{m}$',
+  '$\omega_p^2=\dfrac{Ne\,\varepsilon_0}{m}$',
+]
+answer = [1]
+explain = '''On a $\chi=N\alpha=\dfrac{Ne^2}{\varepsilon_0m}\dfrac{1}{\omega_0^2-\omega^2-i\gamma\omega}$. Le préfacteur est $\omega_p^2$ : $e^2$ au numérateur, $\varepsilon_0$ au dénominateur.'''
+
+[[concept.question]]
+id = 'b'
+type = 'tf'
+text = '''$\chi''$ est en quadrature de phase avec le champ $E$.'''
+answer = true
+explain = '''C'est le terme en $\sin\omega t$ pour un champ en $\cos\omega t$. Il décrit la dissipation d'énergie.'''
+
+[[concept.question]]
+id = 'c'
+type = 'numeric'
+text = '''En statique ($\omega=0$), avec $\omega_p=2\omega_0$. Que vaut $\varepsilon_r$ ?'''
+answer = 5
+tolerance = 0.05
+hint = '''$\varepsilon_r(0)=1+\omega_p^2/\omega_0^2$ (à $\omega=0$, $\varepsilon_r''=0$).'''
+explain = '''En $\omega=0$ : $\varepsilon_r=1+\dfrac{\omega_p^2}{\omega_0^2}=1+4=5$.'''
+
+[[concept.question]]
+id = 'd'
+type = 'mcq'
+text = '''Quelle est la partie imaginaire de $\varepsilon_r$ dans ce modèle ?'''
+options = [
+  '$\omega_p^2\dfrac{\gamma\omega}{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}$',
+  '$1+\omega_p^2\dfrac{\gamma\omega}{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}$',
+  '$\omega_p^2\dfrac{\omega_0^2-\omega^2}{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}$',
+  '$1+\omega_p^2\dfrac{\omega_0^2-\omega^2}{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}$',
+]
+answer = [1]
+explain = '''$\varepsilon_r=1+\chi$, donc $\varepsilon_r''=\chi''$ : pas de « 1 ». Et la partie imaginaire contient $\gamma\omega$. La forme avec « 1 » et $\omega_0^2-\omega^2$ est $\varepsilon_r'$.'''
