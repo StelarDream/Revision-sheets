@@ -13,7 +13,14 @@ Un atome se polarise sous le champ local :
 
 $$\vec p = \alpha\,\varepsilon_0\,\vec E_{\rm loc} \qquad\qquad \vec P = N\vec p = \varepsilon_0\chi\vec E$$
 
-$N$ est le nombre d'atomes par unité de volume. $\alpha$ est un volume (en $\mathrm{m}^{3}$).
+**Notations :**
+
+- $\vec p$ : moment dipolaire d'un atome (en $\mathrm{C\cdot m}$).
+- $\vec P$ : polarisation du milieu, le moment dipolaire par unité de volume (en $\mathrm{C/m^2}$).
+- $N$ : nombre d'atomes par unité de volume (en $\mathrm{m}^{-3}$).
+- $\alpha$ : polarisabilité de l'atome. Elle a la dimension d'un volume (en $\mathrm{m}^{3}$).
+- $\chi$ : susceptibilité électrique du milieu, sans dimension.
+- $\varepsilon_0$ : permittivité du vide.
 
 - **Milieu dilué (gaz)** : $\vec E_{\rm loc}\simeq\vec E$, donc $\chi = N\alpha$.
 - **Milieu dense (Lorentz)** : $\vec E_{\rm loc}=\vec E+\dfrac{\vec P}{3\varepsilon_0}$.
